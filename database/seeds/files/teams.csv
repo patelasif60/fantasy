@@ -1,0 +1,11 @@
+﻿name,manager,division
+"Ben's Team",person6@example.test,"Famous Five"
+"Richard's Team",person7@example.test,"Famous Five"
+"Johan's Team",person8@example.test,"Famous Five"
+"Stuart's Team",person11@example.test,"Famous Five"
+"Matt's Team",person10@example.test,"Famous Five"
+"Ben's Novice Team",person6@example.test,Championship
+"Richard's Novice Team",person7@example.test,Championship
+"Johan's Novice Team",person8@example.test,Championship
+"Stuart's Novice Team",person11@example.test,Championship
+"Matt's Novice Team",person10@example.test,Championship
