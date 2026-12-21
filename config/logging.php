@@ -50,7 +50,7 @@ return [
             'driver' => 'daily',
             // 'path' => storage_path('logs/laravel.log'),
             // 'path' => storage_path('logs/' . php_sapi_name() . '/laravel.log'),
-            'path' => storage_path('logs/laravel-'.@posix_getpwuid(posix_geteuid())['name'].'.log'),
+            'path' => storage_path('logs/laravel-'.(function_exists('posix_getpwuid') ? @posix_getpwuid(posix_geteuid())['name'] : get_current_user()).'.log'),
             'level' => 'debug',
             'days' => 14,
         ],

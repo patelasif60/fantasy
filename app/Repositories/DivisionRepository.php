@@ -499,7 +499,7 @@ class DivisionRepository
             'monthly_free_agent_transfer_limit' => Arr::get($data, 'monthly_free_agent_transfer_limit') ? $division->package->allow_monthly_free_agent_transfer_limit == 'Yes' ? $data['monthly_free_agent_transfer_limit'] : $division->monthly_free_agent_transfer_limit : $division->monthly_free_agent_transfer_limit,
             'seal_bid_increment' => Arr::get($data, 'seal_bid_increment'),
             'seal_bid_minimum' => Arr::get($data, 'seal_bid_minimum'),
-            'seal_bid_deadline_repeat' => ! $division->isPostAuctionState() ? $division->seal_bid_deadline_repeat : Arr::get($data, 'seal_bid_deadline_repeat') ? $division->package->allow_seal_bid_deadline_repeat == 'Yes' ? $data['seal_bid_deadline_repeat'] : $division->seal_bid_deadline_repeat : $division->seal_bid_deadline_repeat,
+            'seal_bid_deadline_repeat' => (! $division->isPostAuctionState() ? $division->seal_bid_deadline_repeat : Arr::get($data, 'seal_bid_deadline_repeat')) ? $division->package->allow_seal_bid_deadline_repeat == 'Yes' ? $data['seal_bid_deadline_repeat'] : $division->seal_bid_deadline_repeat : $division->seal_bid_deadline_repeat,
             'money_back' => Arr::get($data, 'money_back'),
             'tie_preference' => ! $division->isPostAuctionState() ? $division->tie_preference : Arr::get($data, 'tie_preference'),
             'max_seal_bids_per_team_per_round' => $division->package->allow_max_bids_per_round == 'Yes' ? Arr::get($data, 'max_seal_bids_per_team_per_round') : $division->max_seal_bids_per_team_per_round,

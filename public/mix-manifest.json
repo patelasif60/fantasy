@@ -1,4 +1,6 @@
 {
+    "/frontend/css/stylesheet.css": "/frontend/css/stylesheet.css",
+    "/frontend/js/app.js": "/frontend/js/app.js",
     "/js/manager/team_lineup/index.js": "/js/manager/team_lineup/index.js",
     "/js/manager/team_lineup/index.js.map": "/js/manager/team_lineup/index.js.map",
     "/js/manager/lonauction/index.js": "/js/manager/lonauction/index.js",

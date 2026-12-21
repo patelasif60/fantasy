@@ -155,7 +155,7 @@ class Division extends Model
         if ($unPaid->count() > 0) {
             $unPaid = $this->divisionTeams()->where('is_approved', true)->whereNull('payment_id')->where('is_free', 0);
 
-            return $unPaid->count() > 0 ? false : $this->getPrize() == 0 ? true : false;
+            return ($unPaid->count() > 0 ? false : $this->getPrize() == 0) ? true : false;
         }
 
         return true;

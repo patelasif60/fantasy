@@ -21,7 +21,7 @@ class SeasonsTableSeeder extends Seeder
             $start_at = $year_start.'-08-'.rand(1, 31);
             $end_at = $year_end.'-04-'.rand(1, 30);
 
-            $season = factory(Season::class)->create(['name' => $season_name, 'start_at' => $start_at, 'end_at' => $end_at, 'default_package' => 1, 'available_packages' => ['1', '2', '3', '4']]);
+            $season = factory(Season::class)->create(['name' => $season_name, 'start_at' => $start_at, 'end_at' => $end_at, 'default_package' => 1, 'default_package_for_existing_user' => 1, 'available_packages' => ['1', '2', '3', '4']]);
         }
 
         $latestSeason = Season::find(Season::getLatestSeason());

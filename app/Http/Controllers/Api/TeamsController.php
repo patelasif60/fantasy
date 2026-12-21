@@ -306,7 +306,7 @@ class TeamsController extends Controller
         unset($lineup['division']);
         unset($lineup['formation']);
         unset($lineup['team']);
-        $ownTeam = $user->can('ownLeagues', $division) ? true : $user->can('ownTeam', $team) ? true : false;
+        $ownTeam = ($user->can('ownLeagues', $division) ? true : $user->can('ownTeam', $team)) ? true : false;
         $lineup['supersubs_config'] = config('fantasy_app.supersubs');
         $lineup['ownTeam'] = $ownTeam;
         $lineup['isSupersubDisabled'] = ($lineup['supersub_feature_live'] && ($lineup['enableSupersubs'] && $lineup['allowWeekendChanges']) && ($ownTeam && $lineup['isSupersubDisabled'])) ? true : false;
