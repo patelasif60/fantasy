@@ -14,7 +14,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        // Locally the site can be opened at several addresses, so uploaded images must use the current one
+        if ($this->app->isLocal() && ! $this->app->runningInConsole()) {
+            config(['filesystems.disks.public.url' => asset('storage')]);
+        }
     }
 
     /**
