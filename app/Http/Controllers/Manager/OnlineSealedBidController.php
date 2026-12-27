@@ -147,7 +147,7 @@ class OnlineSealedBidController extends Controller
             $positions = $this->auctionCommanService->getPositions($division);
             $clubs = $this->clubService->getPremierClubsShortCode();
             $auctionRounds = $this->auctionRoundService->getEndRounds($division);
-            $statusEnums = OnlineSealedBidStatusEnum::toSelectArray();
+            $statusEnums = OnlineSealedBidStatusEnum::asSelectArray();
             $teams = $division->divisionTeams()->approve()->get()->pluck('name', 'id');
             $teamClubsPlayer = $this->service->getClubIdWithCount($team->id, $round);
             $availablePostions = $this->validateFormationService->getEnabledPositions($division, $this->service->getTeamPlayerPositions($team, $round));
@@ -171,8 +171,8 @@ class OnlineSealedBidController extends Controller
                 'defensiveMidfields' => $defensiveMidfields,
                 'assetUrl' => asset('assets/frontend'),
                 'statusEnums' => $statusEnums,
-                'allPositionEnum' => AllPositionEnum::toArray(),
-                'events' => EventsEnum::toArray(),
+                'allPositionEnum' => AllPositionEnum::asArray(),
+                'events' => EventsEnum::asArray(),
                 'isOwnTeam' => auth()->user()->can('ownTeam', $team),
                 'isGk' => $isGk,
                 'bidIncrement' => $bidIncrement,

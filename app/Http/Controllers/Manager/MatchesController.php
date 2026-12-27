@@ -42,7 +42,7 @@ class MatchesController extends Controller
         $positions = $this->playerService->getAllPositions($division);
         $season = Season::all()->sortByDesc('start_at');
         $columns = $this->divisionService->leagueStandingColumnHideShow($division);
-        $events = EventsEnum::toArray();
+        $events = EventsEnum::asArray();
 
         JavaScript::put([
             'columns' => $columns,

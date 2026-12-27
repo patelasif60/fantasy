@@ -73,7 +73,7 @@ class DivisionsController extends Controller
      */
     public function index()
     {
-        $statuses = StatusEnum::toSelectArray();
+        $statuses = StatusEnum::asSelectArray();
         $consumers = [];
         $seasons = Season::orderBy('id','desc')->pluck('name','id');
 
@@ -147,23 +147,23 @@ class DivisionsController extends Controller
     public function edit(Division $division)
     {
         $season = $division->getSeason();
-        $yesNo = YesNoEnum::toSelectArray();
-        $auctionTypesEnum = AuctionTypesEnum::toSelectArray();
-        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::toSelectArray();
-        $moneyBackEnum = MoneyBackEnum::toSelectArray();
-        $tiePreferenceEnum = TiePreferenceEnum::toSelectArray();
-        $formation = FormationEnum::toSelectArray();
-        $transferAuthority = TransferAuthorityEnum::toSelectArray();
-        $agentTransferAfterEnum = AgentTransferAfterEnum::toSelectArray();
-        $digitalPrizeTypeEnum = DigitalPrizeTypeEnum::toSelectArray();
+        $yesNo = YesNoEnum::asSelectArray();
+        $auctionTypesEnum = AuctionTypesEnum::asSelectArray();
+        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::asSelectArray();
+        $moneyBackEnum = MoneyBackEnum::asSelectArray();
+        $tiePreferenceEnum = TiePreferenceEnum::asSelectArray();
+        $formation = FormationEnum::asSelectArray();
+        $transferAuthority = TransferAuthorityEnum::asSelectArray();
+        $agentTransferAfterEnum = AgentTransferAfterEnum::asSelectArray();
+        $digitalPrizeTypeEnum = DigitalPrizeTypeEnum::asSelectArray();
         $consumers = $this->service->getChairman($division); //$this->service->getConsumers();
         $coChairmens = $this->service->getCoChairmen($division);
         $seasons = $this->service->getSeasons();
         $packages = $this->service->getPackagesBySeason($season);
         $divisions = $this->service->getDivisions($season);
         $onlyNoEnum = YesNoEnum::NO;
-        $positionsEnum = PositionsEnum::toSelectArray();
-        $eventsEnum = EventsEnum::toSelectArray();
+        $positionsEnum = PositionsEnum::asSelectArray();
+        $eventsEnum = EventsEnum::asSelectArray();
         $key = collect([$division->id => $division->id]);
         $divisions = $divisions->diffKeys($key);
         $defaultSeason = '';

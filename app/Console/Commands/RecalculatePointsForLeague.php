@@ -73,7 +73,7 @@ class RecalculatePointsForLeague extends Command
 
                             $seasonStart = $season->start_at;
                             $contractStart = Carbon::parse($contract->start_date);
-                            $diff = $seasonStart->diffInDays($contractStart);
+                            $diff = (int) $seasonStart->diffInDays($contractStart, true);
 
                             if($diff > 0) {
                                 $newContract = TeamPlayerContract::create([

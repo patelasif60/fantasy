@@ -21,7 +21,7 @@
 
 @section('content')
 
-<form class="js-message-edit-form" action="{{ route('admin.message.update', ['key' => $key]) }}" method="post">
+<form class="js-message-edit-form" action="{{ route('admin.message.update', ['message' => $key]) }}" method="post">
     {{ method_field('PUT') }}
     {{ csrf_field() }}
     <div class="block">

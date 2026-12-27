@@ -431,8 +431,8 @@ class AuctionRepository
         $bidsLimit = $division->getOptionValue('remote_bidding_time_limit');
         $budgetRollover = $division->getOptionValue('budget_rollover');
         $tiePreference = $division->getOptionValue('tie_preference');
-        $auctionTypesEnum = AuctionTypesEnum::toArray();
-        $tiePreferenceEnum = TiePreferenceEnum::toSelectArray();
+        $auctionTypesEnum = AuctionTypesEnum::asArray();
+        $tiePreferenceEnum = TiePreferenceEnum::asSelectArray();
         $auctionRounds = $division->auctionRounds;
         $auctionMessage = 'Vestibulum rutrum quam vitae fringilla tincidunt. Suspendisse nec tortor urna. Ut laoreet sodales nisi quis iaculis nulla iaculis vitae. Donec sagittis faucibus lacus eget blandit. Mauris vitae ultricies metus, at condimentum nulla. Donec quis ornare lacus. Etiam gravida mollis tortor quis porttitor.';
 

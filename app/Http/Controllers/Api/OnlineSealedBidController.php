@@ -136,7 +136,7 @@ class OnlineSealedBidController extends Controller
                 return player_position_short($position);
             })->toArray();
             $teams = $division->divisionTeams()->approve()->get()->pluck('name', 'id');
-            $status = OnlineSealedBidStatusEnum::toSelectArray();
+            $status = OnlineSealedBidStatusEnum::asSelectArray();
         }
 
         return response()->json([

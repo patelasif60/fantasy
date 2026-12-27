@@ -78,7 +78,7 @@ class SealedBidTransferController extends Controller
         $this->authorize('isChairmanOrManagerAndOwnDivision', [$division, $team]);
 
         $round = $this->transferRoundService->getActiveRound($division);
-        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::toSelectArray();
+        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::asSelectArray();
         $endRound = $this->transferRoundService->getEndRound($division);
 
         $isRoundProcessed = $this->service->isRoundProcessed($round);
@@ -184,7 +184,7 @@ class SealedBidTransferController extends Controller
             JavaScript::put([
                 'maxClubPlayers' => $maxClubPlayers,
                 'playersData' => $playersData,
-                'moneyBackEnum' => MoneyBackEnum::toArray(),
+                'moneyBackEnum' => MoneyBackEnum::asArray(),
                 'mergeDefenders' => $mergeDefenders,
                 'defensiveMidfields' => $defensiveMidfields,
                 'moneyBack' => $moneyBack,

@@ -37,7 +37,7 @@ class PredefinedCrestsController extends Controller
     public function index()
     {
         JavaScript::put([
-            'status' => YesNoEnum::toArray(),
+            'status' => YesNoEnum::asArray(),
         ]);
 
         return view('admin.options.crests.index');

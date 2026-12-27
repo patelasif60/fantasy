@@ -62,7 +62,7 @@ class FixtureEventService
                 'event_config'      => json_encode($data['event_type_config']),
                 'event_type_rules'  => $data['event_type_rules'],
                 'player_data'       => $player_data,
-                'half_types'        => FixtureEventHalfEnum::toSelectArray(),
+                'half_types'        => FixtureEventHalfEnum::asSelectArray(),
             ]);
         } else {
             $event_types = $this->event_type->get_types();
@@ -71,7 +71,7 @@ class FixtureEventService
                 $fixture->away_team()->first(),
             ]);
             $data['event_types'] = $event_types->pluck('name', 'id')->all();
-            $data['half_types'] = FixtureEventHalfEnum::toSelectArray();
+            $data['half_types'] = FixtureEventHalfEnum::asSelectArray();
             $data['fixture'] = $fixture;
             $data['event_keys'] = $event_types->mapWithKeys(function ($item) {
                 return [$item->id => ['data-key' => $item->key]];

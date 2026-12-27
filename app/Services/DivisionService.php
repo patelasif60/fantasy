@@ -310,8 +310,8 @@ class DivisionService
             $division = Division::find($data['linkedLeague']);
         }
 
-        // $playerPositions = TeamPointsPositionEnum::toSelectArray();
-        $playerPositions = PositionsEnum::toSelectArray();
+        // $playerPositions = TeamPointsPositionEnum::asSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
         $divisionPoints = $this->getDivisionPoints($division, $playerPositions);
 
         $divisionTeams = collect();
@@ -623,8 +623,8 @@ class DivisionService
 
     public function leagueStandingColumnHideShow($division)
     {
-        $playerPositions = PositionsEnum::toSelectArray();
-        $events = EventsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
+        $events = EventsEnum::asSelectArray();
         $divisionPoints = collect($this->getDivisionPoints($division, $playerPositions));
         $packagePoints = collect($this->packageService->getPackagePoints($division->package, $playerPositions));
         $columns = [];
@@ -726,7 +726,7 @@ class DivisionService
 
     public function calculatePlayerPoints($division, $players)
     {
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
         $divisionPoints = $this->getDivisionPoints($division, $playerPositions);
 
         $players = $players->each(function ($item, $key) use ($divisionPoints) {

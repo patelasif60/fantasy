@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\OnlineSealedBidStatusEnum;
-use Illuminate\Database\Eloquent\Model;
 
 class OnlineSealedBid extends Model
 {

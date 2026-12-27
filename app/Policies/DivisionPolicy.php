@@ -219,12 +219,12 @@ class DivisionPolicy
         return $team->manager_id === $user->consumer->id;
     }
 
-    public function isChairmanOrManager(User $user, Division $division, Team $team = null)
+    public function isChairmanOrManager(User $user, Division $division, ?Team $team = null)
     {
         return $this->ownLeagues($user, $division) || ($team && $this->isTeamManager($user, $team));
     }
 
-    public function chairmanCanProcessBids(User $user, Division $division, TransferRound $round = null)
+    public function chairmanCanProcessBids(User $user, Division $division, ?TransferRound $round = null)
     {
         if ($division->is_round_process) {
             return false;
@@ -377,7 +377,7 @@ class DivisionPolicy
         return $division->isFirstManagerPaid();
     }
 
-    public function isChairmanOrManagerOrParentleague(User $user, Division $division, Team $team = null)
+    public function isChairmanOrManagerOrParentleague(User $user, Division $division, ?Team $team = null)
     {
         return $this->ownLeagues($user, $division) || $user->consumer->coChairmanOwnLeagues($division) || ($team && $this->isTeamManager($user, $team) || $this->ownTeamInParentAssociatedLeague($user, $division));
     }
@@ -398,7 +398,7 @@ class DivisionPolicy
                $this->checkIsDivisionTeam($user, $division, $team);
     }
 
-    public function isChairmanOrManagerOrParentleagueAndOwnDivision(User $user, Division $division, Team $team = null)
+    public function isChairmanOrManagerOrParentleagueAndOwnDivision(User $user, Division $division, ?Team $team = null)
     {
         return $this->checkIsDivisionTeam($user, $division, $team) && (($this->ownLeagues($user, $division) || $user->consumer->coChairmanOwnLeagues($division)) || ($team && $this->ownTeam($user, $division) || $this->ownTeamInParentAssociatedLeague($user, $division)));
     }

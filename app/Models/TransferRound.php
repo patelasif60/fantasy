@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\TransferRoundProcessEnum;
-use Illuminate\Database\Eloquent\Model;
 
 class TransferRound extends Model
 {

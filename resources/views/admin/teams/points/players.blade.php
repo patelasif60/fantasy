@@ -12,7 +12,7 @@
                 </div>
             </div>
             <div class="block-content block-content-full">
-                <table id="points-players" class="table table-striped table-vcenter table-hover admin-team-points-players-list-table" data-url="{{route('admin.team.points.players.data',['team'=>$team,'week'=>$week])}}">
+                <table id="points-players" class="table table-striped table-vcenter table-hover admin-team-points-players-list-table" data-url="{{route('admin.team.points.players.data',['team'=>$team,'point'=>$week])}}">
                     
                 </table>
             </div>

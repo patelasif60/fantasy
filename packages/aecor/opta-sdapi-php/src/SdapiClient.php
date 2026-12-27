@@ -4,7 +4,7 @@ namespace Sdapi;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Response;
-use function GuzzleHttp\Psr7\stream_for;
+use GuzzleHttp\Psr7\Utils;
 
 class SdapiClient
 {
@@ -91,7 +91,7 @@ class SdapiClient
      */
     private function handleResponse(Response $response)
     {
-        $stream = stream_for($response->getBody());
+        $stream = Utils::streamFor($response->getBody());
         $data = json_decode($stream->getContents());
         // Append status code
         $data->statusCode = $response->getStatusCode();

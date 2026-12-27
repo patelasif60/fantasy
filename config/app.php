@@ -131,7 +131,7 @@ return [
     'facebook_reg_pixel_id' => env('FACEBOOK_REG_PIXEL_ID'),
     'twitter_reg_pixel_id' => env('TWITTER_REG_PIXEL_ID'),
 
-    'supersub_guide_counter' => env('SUPERSUB_GUIDE_COUNTER'),
+    'supersub_guide_counter' => (int) env('SUPERSUB_GUIDE_COUNTER'),
 
     'meta_title' => 'Fantasy League is the original auction-based fantasy football game',
     'description' => 'Set up a league and play your first season for FREE.',
@@ -189,11 +189,8 @@ return [
         App\Providers\RouteServiceProvider::class,
         App\Providers\ViewServiceProvider::class,
         Laravel\Socialite\SocialiteServiceProvider::class,
-        StuYam\PhoneValidator\PhoneValidatorServiceProvider::class,
         ElicDev\SiteProtection\SiteProtectionServiceProvider::class,
         Barryvdh\Snappy\ServiceProvider::class,
-        Kawankoding\Fcm\FcmServiceProvider::class,
-        Meneses\LaravelMpdf\LaravelMpdfServiceProvider::class,
 
     ],
 
@@ -249,10 +246,8 @@ return [
         'Worldpay' => Worldpay\Worldpay::class,
         'WorldpayException' => Worldpay\WorldpayException::class,
         'PDF' => Barryvdh\Snappy\Facades\SnappyPdf::class,
-        'Fcm' => Kawankoding\Fcm\FcmFacade::class,
         'Profanity' => Askedio\Laravel5ProfanityFilter\ProfanityFilter::class,
         'Setting' => Anlutro\LaravelSettings\Facade::class,
-        'PDF' => Meneses\LaravelMpdf\Facades\LaravelMpdf::class,
 
     ],
 ];

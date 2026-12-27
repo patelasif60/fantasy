@@ -6,19 +6,22 @@ use Aecor\MasterPassword\Traits\HasMasterPassword;
 use App\Enums\Role\RoleEnum;
 use App\Enums\UserStatusEnum;
 use App\Notifications\MailResetPasswordNotification;
+use App\Traits\SerializesDatesAsDatabaseFormat;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Prunable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Spatie\ModelCleanup\GetsCleanedUp;
 use Spatie\Permission\Traits\HasRoles;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class User extends Authenticatable implements GetsCleanedUp, JWTSubject
+class User extends Authenticatable implements JWTSubject
 {
     use Notifiable,
         HasRoles,
-        HasMasterPassword;
+        HasMasterPassword,
+        Prunable,
+        SerializesDatesAsDatabaseFormat;
 
     /**
      * The attributes that are mass assignable.
@@ -127,9 +130,9 @@ class User extends Authenticatable implements GetsCleanedUp, JWTSubject
     /**
      * Remove user where the profile is not completed within 24 hours of creation.
      */
-    public static function cleanUp(Builder $query): Builder
+    public function prunable(): Builder
     {
-        return $query->role(RoleEnum::USER)->doesntHave('consumer')->where('created_at', '<=', Carbon::now()->subDay());
+        return static::role(RoleEnum::USER)->doesntHave('consumer')->where('created_at', '<=', Carbon::now()->subDay());
     }
 
     /**

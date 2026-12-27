@@ -3,7 +3,7 @@
 namespace App\Jobs;
 
 use App\Services\NotificationService;
-use Fcm;
+use App\Support\FcmMessage;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -39,7 +39,7 @@ class RoundStartPushNotification implements ShouldQueue
     {
         info('Push Notifications :', ['status' => 'In']);
 
-        $status = fcm()
+        $status = (new FcmMessage())
             ->to($this->team->push_registration_id)
             ->data([
                 'message' => 'Your league round is start now',

@@ -48,7 +48,7 @@
                                                 </div>
 			                                    @if($prizePack->long_description)
 				                                    <div class="cta-link-block">
-			                            				<a href="{{route('manager.division.prizepack.details', ['division' => $division, 'prizepack' => $prizePack])}}" data-prize-pack-id="{{$prizePack->id}}" class="open_modal_box link-nostyle">
+			                            				<a href="{{route('manager.division.prizepack.details', ['division' => $division, 'prizePack' => $prizePack])}}" data-prize-pack-id="{{$prizePack->id}}" class="open_modal_box link-nostyle">
 				                                      		<span><i class="fl fl-info"></i></span>
 			                            				</a>
 				                                    </div>

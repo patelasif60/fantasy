@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\EuropeanPhasesNameEnum;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
 
 class GameWeek extends Model
 {

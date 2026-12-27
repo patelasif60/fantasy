@@ -152,7 +152,7 @@ class LeagueReportRepository
 
     public function attachFreeAgentsData($freeAgents, $division)
     {
-        $playerPositions = TeamPointsPositionEnum::toSelectArray();
+        $playerPositions = TeamPointsPositionEnum::asSelectArray();
         $freeAgents->each(function ($item, $key) use ($playerPositions, $packagePointCalculation) {
             $position = strtolower($playerPositions[$item->position]);
             $goals = ($division->getOptionValue($position, 'assist')) ? $item->total_goal : 0;

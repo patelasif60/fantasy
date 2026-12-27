@@ -109,7 +109,7 @@ class AuctionService
         }
 
         $players = $this->repository->getPlayers($division, $team, $data);
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
         $divisionService = app(DivisionService::class);
         $divisionPoints = $divisionService->getDivisionPoints($division, $playerPositions);
 
@@ -161,7 +161,7 @@ class AuctionService
 
     public function getPositions($division)
     {
-        $positions = ($division->playerPositionEnum())::toSelectArray();
+        $positions = ($division->playerPositionEnum())::asSelectArray();
         $formatedPositions = [];
         $playersCollection = collect($positions)->map(function ($item, $key) use (&$formatedPositions, $division) {
             $pos = $division->getPositionShortCode(player_position_short($key));

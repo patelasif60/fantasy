@@ -12,7 +12,7 @@ class StatsController extends Controller
     {
     }
 
-    public function index(Request $request, Division $division = null)
+    public function index(Request $request, ?Division $division = null)
     {
         return view('manager.stat.index', compact('division'));
     }

@@ -82,7 +82,7 @@ class PlayerService
 
     public function getAllPositions($division)
     {
-        $positions = ($division->playerPositionEnum())::toSelectArray();
+        $positions = ($division->playerPositionEnum())::asSelectArray();
 
         return $positions;
     }
@@ -105,7 +105,7 @@ class PlayerService
 
         $historyData[] = [];
 
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
         $divisionService = app(DivisionService::class);
         $divisionPoints = $divisionService->getDivisionPoints($division, $playerPositions);
         $count = 0;

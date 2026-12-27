@@ -15,10 +15,10 @@ class CreateFixturesTable extends Migration
     {
         Schema::create('fixtures', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('season_id')->references('id')->on('seasons')->onDelete('cascade')->onUpdate('cascade');
+            $table->integer('season_id')->references('id')->on('seasons');
             $table->string('competition')->nullable();
-            $table->integer('home_club_id')->references('id')->on('clubs')->onDelete('cascade')->onUpdate('cascade');
-            $table->integer('away_club_id')->references('id')->on('clubs')->onDelete('cascade')->onUpdate('cascade');
+            $table->integer('home_club_id')->references('id')->on('clubs');
+            $table->integer('away_club_id')->references('id')->on('clubs');
             $table->string('api_id')->nullable();
             $table->enum('status', ['Fixture', 'Playing', 'Played', 'Cancelled', 'Postponed', 'Suspended', 'Awarded'])->default('Fixture');
             $table->enum('outcome', ['H', 'A', 'D'])->nullable();
@@ -28,7 +28,7 @@ class CreateFixturesTable extends Migration
             $table->unsignedInteger('ht_away_score')->nullable();
             $table->unsignedInteger('ft_home_score')->nullable();
             $table->unsignedInteger('ft_away_score')->nullable();
-            $table->integer('winner')->nullable()->references('id')->on('clubs')->onDelete('cascade')->onUpdate('cascade');
+            $table->integer('winner')->nullable()->references('id')->on('clubs');
             $table->string('stage')->nullable();
             $table->datetime('date_time')->nullable();
             $table->timestamps();

@@ -74,19 +74,19 @@ class PackagesController extends Controller
      */
     public function create()
     {
-        $yesNo = YesNoEnum::toSelectArray();
-        $auctionTypesEnum = AuctionTypesEnum::toSelectArray();
-        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::toSelectArray();
-        $moneyBackEnum = MoneyBackEnum::toSelectArray();
-        $tiePreferenceEnum = TiePreferenceEnum::toSelectArray();
-        $formation = FormationEnum::toSelectArray();
-        $transferAuthority = TransferAuthorityEnum::toSelectArray();
-        $agentTransferAfterEnum = AgentTransferAfterEnum::toSelectArray();
-        $digitalPrizeTypeEnum = DigitalPrizeTypeEnum::toSelectArray();
-        $positionsEnum = PositionsEnum::toSelectArray();
-        $eventsEnum = EventsEnum::toSelectArray();
+        $yesNo = YesNoEnum::asSelectArray();
+        $auctionTypesEnum = AuctionTypesEnum::asSelectArray();
+        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::asSelectArray();
+        $moneyBackEnum = MoneyBackEnum::asSelectArray();
+        $tiePreferenceEnum = TiePreferenceEnum::asSelectArray();
+        $formation = FormationEnum::asSelectArray();
+        $transferAuthority = TransferAuthorityEnum::asSelectArray();
+        $agentTransferAfterEnum = AgentTransferAfterEnum::asSelectArray();
+        $digitalPrizeTypeEnum = DigitalPrizeTypeEnum::asSelectArray();
+        $positionsEnum = PositionsEnum::asSelectArray();
+        $eventsEnum = EventsEnum::asSelectArray();
         $allPrizePacks = $this->prizePackService->getAll();
-        $badgeColors = BadgeColorEnum::toSelectArray();
+        $badgeColors = BadgeColorEnum::asSelectArray();
 
         return view('admin.packages.create', compact('yesNo', 'auctionTypesEnum', 'sealedBidDeadLinesEnum', 'moneyBackEnum', 'tiePreferenceEnum', 'formation', 'transferAuthority', 'agentTransferAfterEnum', 'digitalPrizeTypeEnum', 'positionsEnum', 'eventsEnum', 'allPrizePacks', 'badgeColors'));
     }
@@ -120,19 +120,19 @@ class PackagesController extends Controller
      */
     public function edit(Package $package)
     {
-        $yesNo = YesNoEnum::toSelectArray();
-        $auctionTypesEnum = AuctionTypesEnum::toSelectArray();
-        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::toSelectArray();
-        $moneyBackEnum = MoneyBackEnum::toSelectArray();
-        $tiePreferenceEnum = TiePreferenceEnum::toSelectArray();
-        $formation = FormationEnum::toSelectArray();
-        $transferAuthority = TransferAuthorityEnum::toSelectArray();
-        $agentTransferAfterEnum = AgentTransferAfterEnum::toSelectArray();
-        $digitalPrizeTypeEnum = DigitalPrizeTypeEnum::toSelectArray();
-        $positionsEnum = PositionsEnum::toSelectArray();
-        $eventsEnum = EventsEnum::toSelectArray();
+        $yesNo = YesNoEnum::asSelectArray();
+        $auctionTypesEnum = AuctionTypesEnum::asSelectArray();
+        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::asSelectArray();
+        $moneyBackEnum = MoneyBackEnum::asSelectArray();
+        $tiePreferenceEnum = TiePreferenceEnum::asSelectArray();
+        $formation = FormationEnum::asSelectArray();
+        $transferAuthority = TransferAuthorityEnum::asSelectArray();
+        $agentTransferAfterEnum = AgentTransferAfterEnum::asSelectArray();
+        $digitalPrizeTypeEnum = DigitalPrizeTypeEnum::asSelectArray();
+        $positionsEnum = PositionsEnum::asSelectArray();
+        $eventsEnum = EventsEnum::asSelectArray();
         $allPrizePacks = $this->prizePackService->getAll();
-        $badgeColors = BadgeColorEnum::toSelectArray();
+        $badgeColors = BadgeColorEnum::asSelectArray();
 
         return view('admin.packages.edit', compact('package', 'yesNo', 'auctionTypesEnum', 'sealedBidDeadLinesEnum', 'moneyBackEnum', 'tiePreferenceEnum', 'formation', 'transferAuthority', 'agentTransferAfterEnum', 'digitalPrizeTypeEnum', 'positionsEnum', 'eventsEnum', 'allPrizePacks', 'badgeColors'));
     }

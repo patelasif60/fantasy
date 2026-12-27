@@ -126,7 +126,7 @@ class PlayersController extends Controller
         $historyStats = $this->playerService->historyDataWeb($request->get('player_id'));
         $historyData[] = [];
 
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
         $divisionService = app(DivisionService::class);
         $divisionPoints = $divisionService->getDivisionPoints($division, $playerPositions);
         $count = 0;

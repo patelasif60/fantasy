@@ -46,7 +46,7 @@
 
         <div class="player-data-wrapper">
             <div class="table-responsive">
-                <table class="table text-center custom-table js-table-filter-players" data-url="{{ route('manage.auction.online.sealed.bid.json.data',['division' => $division, 'team' => $team, 'name' => 'players' ]) }}"></table>
+                <table class="table text-center custom-table js-table-filter-players" data-url="{{ route('manage.auction.online.sealed.bid.json.data',['division' => $division, 'team' => $team, 'tabs' => 'players' ]) }}"></table>
             </div>
         </div>
     </div>

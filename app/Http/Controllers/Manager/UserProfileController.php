@@ -40,7 +40,7 @@ class UserProfileController extends Controller
     public function completeProfile(\Illuminate\Http\Request $request)
     {
         $user = $request->user();
-        $status = UserStatusEnum::toSelectArray();
+        $status = UserStatusEnum::asSelectArray();
         $dob = explode('-', $user->consumer->dob);
 
         return view('manager.incompleteprofile.edit', compact('user', 'status', 'dob'));
@@ -106,7 +106,7 @@ class UserProfileController extends Controller
             $avatar = json_encode($avatar);
         }
 
-        $status = UserStatusEnum::toSelectArray();
+        $status = UserStatusEnum::asSelectArray();
         JavaScript::put([
             'user' => $user->id,
         ]);

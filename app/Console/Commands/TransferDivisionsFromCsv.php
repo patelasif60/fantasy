@@ -203,8 +203,8 @@ class TransferDivisionsFromCsv extends Command
 
     private function storeDivisionPoints($division)
     {
-        $events = EventsEnum::toSelectArray();
-        $positions = PositionsEnum::toSelectArray();
+        $events = EventsEnum::asSelectArray();
+        $positions = PositionsEnum::asSelectArray();
         $divisionPoint = [];
         foreach ($events as $eventKey => $eventValue) {
             $tempData = [];

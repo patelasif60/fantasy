@@ -80,7 +80,7 @@ class PreauctionController extends Controller
             return response()->json(['status' => 'error', 'message' => 'Not authorized.'], JsonResponse::HTTP_FORBIDDEN);
         }
 
-        $events = EventsEnum::toSelectArray();
+        $events = EventsEnum::asSelectArray();
 
         $goalkeeperSaveX5 = EventsEnum::GOALKEEPER_SAVE_X5;
         $goalkeeperSaveX5Replace = 'Goalkeeper Save';
@@ -112,7 +112,7 @@ class PreauctionController extends Controller
             'data' => [
                 'title' => $title,
                 'event' => $event,
-                'positions' => array_change_key_case(array_map('ucwords', TeamPointsPositionEnum::toArray()), CASE_LOWER),
+                'positions' => array_change_key_case(array_map('ucwords', TeamPointsPositionEnum::asArray()), CASE_LOWER),
                 'points' => $this->divisionService->getCustomDivisionPoints($division, $event),
             ],
         ]);

@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\BadgeColorEnum;
-use Illuminate\Database\Eloquent\Model;
 
 class PrizePack extends Model
 {

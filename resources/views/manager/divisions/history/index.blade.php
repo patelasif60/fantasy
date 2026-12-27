@@ -14,7 +14,7 @@ Hall of Fame
         @foreach($histories as $history)
             <li>
                 <div class="list-element">
-                    <a href="{{ route('manage.division.history.edit',['division' => $division, 'history' => $history ]) }}" class="has-stepper has-text">
+                    <a href="{{ route('manage.division.history.edit',['division' => $division, 'selectedhistory' => $history ]) }}" class="has-stepper has-text">
                         <span>{{ $history->season->name }}</span>
                         <span class="has-icon">{{ $history->name }}</span>
                     </a>

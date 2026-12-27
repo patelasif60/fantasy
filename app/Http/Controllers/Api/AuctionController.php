@@ -43,9 +43,9 @@ class AuctionController extends BaseController
         }
 
         $auctioneerData[] = null;
-        $yesNo = YesNoEnum::toSelectArray();
-        $auctionTypesEnum = AuctionTypesEnum::toSelectArray();
-        $tiePreferenceEnum = TiePreferenceEnum::toSelectArray();
+        $yesNo = YesNoEnum::asSelectArray();
+        $auctionTypesEnum = AuctionTypesEnum::asSelectArray();
+        $tiePreferenceEnum = TiePreferenceEnum::asSelectArray();
 
         //For Client comment disbaled this options
         unset($tiePreferenceEnum[TiePreferenceEnum::LOWER_LEAGUE_POSITION_WINS]);

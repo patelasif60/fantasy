@@ -50,7 +50,7 @@
                                         <div class="owl-carousel js-owl-carousel-phases-info js-phases-filter owl-theme sliding-items-info">
                                             @foreach($customCup->rounds as $key => $round)
                                                 <div class="item info-block js-phases" data-phase="{{ $round->round }}" @if($loop->last) data-round="final" @else data-round="" @endif>
-                                                         <a href="javascript:void(0)" class=" js-round-link info-block-content {{ $activeRound == $round->round ? ' is-active' :  is_now_between_dates($round->gameweeks->last()->gameweek['start'] , $round->gameweeks->last()->gameweek['end']) ? ' is-active' : '' }}" data-number="{{ $loop->iteration }}">
+                                                         <a href="javascript:void(0)" class=" js-round-link info-block-content {{ $activeRound == $round->round ? ' is-active' :  (is_now_between_dates($round->gameweeks->last()->gameweek['start'] , $round->gameweeks->last()->gameweek['end']) ? ' is-active' : '') }}" data-number="{{ $loop->iteration }}">
                                                         <div class="block-section">
                                                             <div class="title">
                                                                 Round

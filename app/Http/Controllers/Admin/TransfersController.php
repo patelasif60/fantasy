@@ -48,7 +48,7 @@ class TransfersController extends Controller
      */
     public function create($team)
     {
-        $transferType = TransferTypeEnum::toSelectArray();
+        $transferType = TransferTypeEnum::asSelectArray();
 
         return view('admin.teams.transfer.create', compact('playersIn', 'playersOut', 'transferType', 'team'));
     }
@@ -112,7 +112,7 @@ class TransfersController extends Controller
      */
     public function edit(Transfer $transfer)
     {
-        $transferType = TransferTypeEnum::toSelectArray();
+        $transferType = TransferTypeEnum::asSelectArray();
 
         return view('admin.teams.transfer.edit', compact('playersIn', 'playersOut', 'transfer', 'players', 'transferType'));
     }

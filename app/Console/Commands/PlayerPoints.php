@@ -42,7 +42,7 @@ class PlayerPoints extends Command
     public function handle()
     {
         $daysInterval = config('fantasy.point_recalculation_days');
-        $dtFrom = Carbon::now()->subDays($daysInterval)->format('Y-m-d 00:00:00');
+        $dtFrom = Carbon::now()->subDays((int) $daysInterval)->format('Y-m-d 00:00:00');
 
         $fixtureStats = FixtureStats::join('fixtures', function ($query) use ($dtFrom) {
             $query->on('fixture_stats.fixture_id', '=', 'fixtures.id')

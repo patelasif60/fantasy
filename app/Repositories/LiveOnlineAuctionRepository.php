@@ -171,7 +171,7 @@ class LiveOnlineAuctionRepository
         $maxClubPlayer = $division->getOptionValue('default_max_player_each_club');
         $defaultSquadSize = $division->getOptionValue('default_squad_size');
 
-        $positions = ($division->playerPositionEnum())::toSelectArray();
+        $positions = ($division->playerPositionEnum())::asSelectArray();
         $clubs = Club::pluck('name', 'id');
 
         $clubCounts = [];

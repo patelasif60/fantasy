@@ -62,7 +62,7 @@ class SealedBidTransferController extends Controller
         }
 
         $round = $this->transferRoundService->getActiveRound($division);
-        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::toSelectArray();
+        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::asSelectArray();
         $endRound = $this->transferRoundService->getEndRound($division);
 
         $isRoundProcessed = $this->service->isRoundProcessed($round);
@@ -173,7 +173,7 @@ class SealedBidTransferController extends Controller
             'assetUrl' => asset('assets/frontend'),
             'messages' => __('sealbid.transfer'),
             'teamClubsPlayer' => $teamClubsPlayer->toArray(),
-            'moneyBackEnum' => MoneyBackEnum::toArray(),
+            'moneyBackEnum' => MoneyBackEnum::asArray(),
             'mergeDefenders' => $mergeDefenders,
             'defensiveMidfields' => $defensiveMidfields,
             'moneyBack' => $moneyBack,

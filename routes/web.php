@@ -38,6 +38,8 @@ Route::get('/fixtures/check', 'Script\FixturesController@check')->name('fixture.
 // });
 //Route::get('/apple-app-site-association', 'Manager\HomeController@iosDeepLinking')->name('home.ios.deep.linking');
 
+Route::redirect('/docs', '/docs/1.0/overview');
+
 Auth::routes(['verify' => true]);
 
 // Social Account Auth Section

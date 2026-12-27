@@ -51,7 +51,7 @@
                         <div class="mt-4"></div>
                         <p>Now it’s time to invite your friends. Please share your unique link below.</p>
                         <div class="snippet code-copy">
-                            <span id="invite_code">{{route('manager.division.join.a.league', ['code' => $code])}}</span>
+                            <span id="invite_code">{{url('manage/division/join/a/league/'.$code)}}</span>
                         </div>
                         <div class="row gutters-md">
                             <div class="col-6">
@@ -61,7 +61,7 @@
                             </div>
                             <div class="col-6">
 
-                                <a class="btn btn-secondary btn-block has-icon"  id = "shareCode" data-url="{{route('manager.division.join.a.league', ['code' => $code])}}" data-text="Join my league with this link " data-title="Join my league">
+                                <a class="btn btn-secondary btn-block has-icon"  id = "shareCode" data-url="{{url('manage/division/join/a/league/'.$code)}}" data-text="Join my league with this link " data-title="Join my league">
                                     <i class="far fa-share-alt"></i>
                                     Share code
                                 </a>
@@ -124,7 +124,7 @@
                                 <div class="mt-4"></div>
                                 <p>Now it’s time to invite your friends. Please share your unique link below.</p>
                                 <div class="snippet code-copy">
-                                    <span id="invite_code">{{route('manager.division.join.a.league', ['code' => $code])}}</span>
+                                    <span id="invite_code">{{url('manage/division/join/a/league/'.$code)}}</span>
                                 </div>
                                 <div class="row gutters-md">
                                     <div class="col-6">
@@ -134,7 +134,7 @@
                                     </div>
                                     <div class="col-6">
 
-                                        <a class="btn btn-secondary btn-block has-icon"  id = "shareCode" data-url="{{route('manager.division.join.a.league', ['code' => $code])}}" data-text="Join my league with this link " data-title="Join my league">
+                                        <a class="btn btn-secondary btn-block has-icon"  id = "shareCode" data-url="{{url('manage/division/join/a/league/'.$code)}}" data-text="Join my league with this link " data-title="Join my league">
                                             <i class="far fa-share-alt"></i>
                                             Share code
                                         </a>
@@ -184,13 +184,13 @@
                 <div class="modal-body">
                     <div class="row gutters-md justify-content-center">
                         <div class="col-sm-6">
-                            <a class="btn btn-secondary btn-block has-icon" href="mailto:?subject=Join my league&amp;body=Join my league with this link {{route('manager.division.join.a.league', ['code' => $code])}}">
+                            <a class="btn btn-secondary btn-block has-icon" href="mailto:?subject=Join my league&amp;body=Join my league with this link {{url('manage/division/join/a/league/'.$code)}}">
                                 <i class="far fa-envelope"></i>  Email
                             </a>
                         </div>
                         @mobile
                         <div class="col-sm-6 mt-2 mt-sm-0">
-                            <a class="btn btn-secondary btn-block has-icon" href="sms:?body=Join my league with this link {{route('manager.division.join.a.league', ['code' => $code])}}">
+                            <a class="btn btn-secondary btn-block has-icon" href="sms:?body=Join my league with this link {{url('manage/division/join/a/league/'.$code)}}">
                                 <i class="fas fa-envelope"></i>  Text Message
                             </a>
                         </div>

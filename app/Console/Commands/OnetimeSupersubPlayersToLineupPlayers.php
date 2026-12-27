@@ -63,7 +63,7 @@ class OnetimeSupersubPlayersToLineupPlayers extends Command
             if ($distinctFixtures->count() > 0) {
                 foreach ($distinctFixtures as $fixture) {
                     $fixtureDate = Carbon::parse($fixture->start_date);
-                    $remTime = $fixtureDate->diffInMinutes($now);
+                    $remTime = (int) $fixtureDate->diffInMinutes($now, true);
 
                     //update cntracts if kickoff time before 1 min
                     if ($remTime > 1) {

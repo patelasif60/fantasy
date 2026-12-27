@@ -48,8 +48,8 @@ class PreauctionController extends Controller
         $team = $request->user()->consumer->ownTeamDetails($division);
         $this->authorize('isChairmanOrManager', [$division, $team]);
 
-        $yesNo = YesNoEnum::toSelectArray();
-        $events = EventsEnum::toSelectArray();
+        $yesNo = YesNoEnum::asSelectArray();
+        $events = EventsEnum::asSelectArray();
         $points = $this->divisionService->getPointsData($division);
 
         return view('manager.divisions.preauction.scoring', compact('division', 'events', 'points', 'yesNo'));
@@ -61,7 +61,7 @@ class PreauctionController extends Controller
         
         $this->authorize('isChairmanOrManager', [$division, $team]);
         
-        $positions = array_change_key_case(array_map('ucwords', TeamPointsPositionEnum::toArray()), CASE_LOWER);
+        $positions = array_change_key_case(array_map('ucwords', TeamPointsPositionEnum::asArray()), CASE_LOWER);
 
         $points = $this->divisionService->getCustomDivisionPoints($division, $event);
 

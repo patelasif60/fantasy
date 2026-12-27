@@ -99,7 +99,7 @@ class OnlineSealedBidService
         $positionOrder = $division->getPositionOrder();
 
         $division->load('package.packagePoints');
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
         $packagePointCalculation = $this->packageService->getPackagePoints($division->package, $playerPositions);
 
         $players->map(function ($item, $key) use ($packagePointCalculation, $team, $division, $positionOrder, $playersStats, $isMobile) {
@@ -369,7 +369,7 @@ class OnlineSealedBidService
         $playersPositionsSealBids = $this->repository->getSealedBidTeamPlayerPositions($team, $round)->pluck('total', 'position');
 
         $data = collect();
-        foreach (AllPositionEnum::toArray() as $position) {
+        foreach (AllPositionEnum::asArray() as $position) {
             $sum = $playersPositions->get($position, 0) + $playersPositionsSealBids->get($position, 0);
             if ($sum > 0) {
                 $data[$position] = $sum;
@@ -383,7 +383,7 @@ class OnlineSealedBidService
     {
         $teamPlayers = $this->repository->getTeamPlayers($team);
 
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
         $packagePointCalculation = $this->packageService->getPackagePoints($division->package, $playerPositions);
 
         $teamPlayers->map(function ($item, $value) use ($packagePointCalculation) {
@@ -427,7 +427,7 @@ class OnlineSealedBidService
         $teamPlayersSealBid = $this->getAllSealBidPitchPlayer($division, $team, $round, $user);
 
         $data = collect();
-        foreach (AllPositionEnum::toSelectArray() as $posKey =>  $position) {
+        foreach (AllPositionEnum::asSelectArray() as $posKey =>  $position) {
             $data[$posKey] = $teamPlayers->get($posKey, collect())->concat($teamPlayersSealBid->get($posKey, collect()));
         }
 

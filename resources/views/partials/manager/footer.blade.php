@@ -69,7 +69,7 @@
                         @endif
                     @endif
                     <div class="navigation-tab">
-                        <a class="navigation-link {{ active('manage.stat.*') }}{{ isset($division) && !auth()->user()->can('ownLeagues', $division) && ($tmpTeam && !$tmpTeam->is_approved) ? ' disabled' : ''}}" href="{{ route('manage.matches.index', ['division' => $division ?? null ]) }}">
+                        <a class="navigation-link {{ active('manage.stat.*') }}{{ isset($division) && !auth()->user()->can('ownLeagues', $division) && ($tmpTeam && !$tmpTeam->is_approved) ? ' disabled' : ''}}" href="{{ ! empty($division) ? route('manage.matches.index', ['division' => $division]) : '#' }}">
                             <span class="icon">
                                 <i class="fas fa-analytics"></i>
                             </span>

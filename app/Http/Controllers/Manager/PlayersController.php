@@ -63,7 +63,7 @@ class PlayersController extends Controller
         $positions = $this->playerService->getAllPositions($division);
 
         $columns = $this->divisionService->leagueStandingColumnHideShow($division);
-        $events = EventsEnum::toArray();
+        $events = EventsEnum::asArray();
 
         JavaScript::put([
             'columns' => $columns,
@@ -126,7 +126,7 @@ class PlayersController extends Controller
         $historyStats = $this->playerService->historyDataWeb($request->get('player_id'));
         $historyData[] = [];
 
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
         $divisionService = app(DivisionService::class);
         $divisionPoints = $divisionService->getDivisionPoints($division, $playerPositions);
         $count = 0;

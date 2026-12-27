@@ -99,7 +99,7 @@ class LeagueReportsController extends Controller
     public function player(Division $division)
     {
         $clubs = $this->leagueReportService->getClubs(['is_premier' => self::CLUB_PREMIER]);
-        $positions = PlayerContractPositionEnum::toArray();
+        $positions = PlayerContractPositionEnum::asArray();
 
         return view('manager.leaguereports.player', compact('division', 'positions', 'clubs'));
     }

@@ -311,7 +311,7 @@ class TransferService
         $players = $this->repository->getTransferPlayers($division, $team, $data);
         $playersStats = $this->repository->getPlayersStats($players->pluck('id'));
         $positionOrder = $division->getPositionOrder();
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
         
         $divisionService = app(DivisionService::class);
         $divisionPoints = $divisionService->getDivisionPoints($division, $playerPositions);
@@ -395,7 +395,7 @@ class TransferService
 
     public function getPositions($division)
     {
-        return $position = ($division->playerPositionEnum())::toSelectArray();
+        return $position = ($division->playerPositionEnum())::asSelectArray();
     }
 
     public function getTeamPlayerPostions($team, $totalPlayers = [])

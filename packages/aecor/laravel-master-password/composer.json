@@ -16,7 +16,7 @@
         }
     ],
     "require": {
-        "php": "^7.1"
+        "php": "^8.2"
     },
     "require-dev": {
         "larapack/dd": "^1.0",

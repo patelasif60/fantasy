@@ -100,7 +100,7 @@
         </div>
         <div class="form-group{{ $errors->has('seal_bid_deadline_repeat') ? ' is-invalid' : '' }}">
             <label for="seal_bid_deadline_repeat">Sealed Bids round deadline repeat:</label>
-            <select {{ ! $division->isPostAuctionState() ? 'disabled' : $division->package->allow_seal_bid_deadline_repeat == 'No' ? 'disabled': '' }} class="form-control js-select2" id="seal_bid_deadline_repeat" name="seal_bid_deadline_repeat">
+            <select {{ ! $division->isPostAuctionState() ? 'disabled' : ($division->package->allow_seal_bid_deadline_repeat == 'No' ? 'disabled' : '') }} class="form-control js-select2" id="seal_bid_deadline_repeat" name="seal_bid_deadline_repeat">
                 @foreach($sealedBidDeadLinesEnum as $key => $value)
                     <option value="{{ $key }}" @if($key == $division->getOptionValue('seal_bid_deadline_repeat')) selected  @endif>{{$value}}</option>
                 @endforeach
@@ -199,7 +199,7 @@
         </div>
         <div class="form-group{{ $errors->has('tie_preference') ? ' is-invalid' : '' }}">
             <label for="tie_preference">Sealed Bids tie preference:</label>
-            <select {{ ! $division->isPostAuctionState() ? 'disabled' : $division->package->allow_tie_preference == 'No' ? 'disabled': '' }} class="form-control js-select2" id="tie_preference" name="tie_preference">
+            <select {{ ! $division->isPostAuctionState() ? 'disabled' : ($division->package->allow_tie_preference == 'No' ? 'disabled' : '') }} class="form-control js-select2" id="tie_preference" name="tie_preference">
                 @foreach($tiePreferenceEnum as $key => $value)
                     <option value="{{ $key }}" @if($key == $division->getOptionValue('tie_preference')) selected  @endif>{{$value}}</option>
                 @endforeach

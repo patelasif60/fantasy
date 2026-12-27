@@ -15,8 +15,8 @@ class CreateHistoryStats extends Migration
     {
         Schema::create('history_stats', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('season_id')->references('id')->on('seasons')->onDelete('cascade')->onUpdate('cascade');
-            $table->integer('club_id')->references('id')->on('clubs')->onDelete('cascade')->onUpdate('cascade');
+            $table->integer('season_id')->references('id')->on('seasons');
+            $table->integer('club_id')->references('id')->on('clubs');
             $table->integer('player_id')->unsigned()->nullable();
             $table->foreign('player_id')->references('id')->on('players')->onDelete('cascade')->onUpdate('cascade');
             $table->unsignedInteger('played')->default(0);

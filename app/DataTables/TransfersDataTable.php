@@ -96,7 +96,7 @@ class TransfersDataTable extends DataTable
      *
      * @return string
      */
-    protected function filename()
+    protected function filename(): string
     {
         return 'Transfer_'.date('Y-m-d');
     }

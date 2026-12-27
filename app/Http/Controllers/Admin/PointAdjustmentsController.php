@@ -56,7 +56,7 @@ class PointAdjustmentsController extends Controller
      */
     public function create(Request $request, Team $team)
     {
-        $competition_types = PointAdjustmentsEnum::toSelectArray();
+        $competition_types = PointAdjustmentsEnum::asSelectArray();
 
         return view('admin.teams.adjustments.create', compact('team', 'competition_types'));
     }

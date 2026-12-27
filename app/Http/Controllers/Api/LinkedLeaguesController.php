@@ -70,7 +70,7 @@ class LinkedLeaguesController extends Controller
         $data['gameweeks'] = $gameweeks;
         $data['activeWeekId'] = $activeWeekId;
         $data['parentLinkedLeague'] = $parentLinkedLeague->id;
-        $data['events'] = EventsEnum::toArray();
+        $data['events'] = EventsEnum::asArray();
         $data['columns'] = $this->divisionService->
                             leagueStandingColumnHideShow($division);
 

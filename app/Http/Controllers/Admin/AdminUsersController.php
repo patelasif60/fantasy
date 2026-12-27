@@ -38,9 +38,9 @@ class AdminUsersController extends Controller
     public function index()
     {
         JavaScript::put([
-            'status' => UserStatusEnum::toArray(),
+            'status' => UserStatusEnum::asArray(),
         ]);
-        $roles = AdminEnum::toSelectArray();
+        $roles = AdminEnum::asSelectArray();
 
         return view('admin.users.admin.index', compact('roles'));
     }
@@ -63,8 +63,8 @@ class AdminUsersController extends Controller
      */
     public function create()
     {
-        $status = UserStatusEnum::toSelectArray();
-        $roles = AdminEnum::toSelectArray();
+        $status = UserStatusEnum::asSelectArray();
+        $roles = AdminEnum::asSelectArray();
 
         return view('admin.users.admin.create', compact('status', 'roles'));
     }
@@ -98,8 +98,8 @@ class AdminUsersController extends Controller
      */
     public function edit(User $user)
     {
-        $status = UserStatusEnum::toSelectArray();
-        $roles = AdminEnum::toSelectArray();
+        $status = UserStatusEnum::asSelectArray();
+        $roles = AdminEnum::asSelectArray();
         JavaScript::put([
             'user' => $user->id,
         ]);

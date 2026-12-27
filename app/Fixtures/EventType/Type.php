@@ -3,7 +3,6 @@
 namespace App\Fixtures\EventType;
 
 use App\Fixtures\TypeInterface;
-use Form;
 use Illuminate\Http\Request;
 use JsonSerializable;
 
@@ -26,10 +25,28 @@ class Type implements JsonSerializable
             $attr = ! empty($options['attr']) ? $options['attr'] : [];
         }
         $attr += $this->attributes;
-        $label = Form::label($name, $title)->toHtml();
-        $select = Form::select($name, $values, $selected, $attr)->toHtml();
+        $label = '<label for="'.e($name).'">'.e($title).'</label>';
+        $select = $this->renderSelect($name, $values, $selected, $attr);
 
         return $label.$select;
+    }
+
+    private function renderSelect($name, $values, $selected, $attributes)
+    {
+        $html = '<select';
+
+        foreach ($attributes + ['id' => $name, 'name' => $name] as $attribute => $value) {
+            $html .= ' '.$attribute.'="'.e($value).'"';
+        }
+
+        $html .= '>';
+
+        foreach ($values as $value => $text) {
+            $isSelected = (string) $value === (string) $selected ? ' selected="selected"' : '';
+            $html .= '<option value="'.e($value).'"'.$isSelected.'>'.e($text).'</option>';
+        }
+
+        return $html.'</select>';
     }
 
     // Prepares the html for the type if event selected
@@ -105,7 +122,7 @@ class Type implements JsonSerializable
     }
 
     // function for the implemented JSONSerializer
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         return $this->field_settings + $this->rules();
     }

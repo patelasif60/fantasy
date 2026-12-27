@@ -57,7 +57,7 @@ class FreeAgentsController extends BaseController
             return response()->json(['status' => 'error', 'message' => 'Not authorized.'], JsonResponse::HTTP_FORBIDDEN);
         }
 
-        $data['positions'] = collect(($division->playerPositionEnum())::toSelectArray())->map(function ($key, $name) use ($division) {
+        $data['positions'] = collect(($division->playerPositionEnum())::asSelectArray())->map(function ($key, $name) use ($division) {
             return  player_position_except_code($name).'s '.'('.$division->getPositionShortCode(player_position_short($name)).')';
         });
 

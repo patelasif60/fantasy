@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\AuctionRoundProcessEnum;
-use Illuminate\Database\Eloquent\Model;
 
 class AuctionRound extends Model
 {

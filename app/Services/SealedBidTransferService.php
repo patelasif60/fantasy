@@ -203,7 +203,7 @@ class SealedBidTransferService
         $positionOrder = $division->getPositionOrder();
 
         $division->load('package.packagePoints');
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
 
         $packagePointCalculation = $this->packageService->getPackagePoints($division->package, $playerPositions);
 
@@ -261,7 +261,7 @@ class SealedBidTransferService
         $teamPlayers = $this->getAllPitchPlayer($division, $team);
 
         $data = collect();
-        foreach (AllPositionEnum::toSelectArray() as $posKey =>  $position) {
+        foreach (AllPositionEnum::asSelectArray() as $posKey =>  $position) {
             $data[$posKey] = $teamPlayers->get($posKey, collect());
         }
 

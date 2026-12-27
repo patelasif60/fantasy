@@ -58,8 +58,8 @@ class DivisionRepository
 
         $division->coChairmen()->attach(Arr::get($data, 'co_chairman_id'));
 
-        $events = EventsEnum::toSelectArray();
-        $positions = PositionsEnum::toSelectArray();
+        $events = EventsEnum::asSelectArray();
+        $positions = PositionsEnum::asSelectArray();
         $divisionPoint = [];
         foreach ($events as $eventKey => $eventValue) {
             $tempData = [];

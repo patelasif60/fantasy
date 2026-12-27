@@ -70,6 +70,6 @@
 
 <div class="mt-3 mb-5">
     <div class="table-responsive">
-        <table class="table text-center custom-table js-table-filter-bids" data-url="{{ route('manage.auction.online.sealed.bid.json.data',['division' => $division, 'team' => $team, 'name' => 'bids' ]) }}"></table>
+        <table class="table text-center custom-table js-table-filter-bids" data-url="{{ route('manage.auction.online.sealed.bid.json.data',['division' => $division, 'team' => $team, 'tabs' => 'bids' ]) }}"></table>
     </div>
 </div>

@@ -37,7 +37,7 @@ class ConsumersUsersController extends Controller
     public function index()
     {
         JavaScript::put([
-            'status' => UserStatusEnum::toArray(),
+            'status' => UserStatusEnum::asArray(),
         ]);
 
         return view('admin.users.consumer.index');
@@ -61,7 +61,7 @@ class ConsumersUsersController extends Controller
      */
     public function create()
     {
-        $status = UserStatusEnum::toSelectArray();
+        $status = UserStatusEnum::asSelectArray();
 
         return view('admin.users.consumer.create', compact('status'));
     }
@@ -132,7 +132,7 @@ class ConsumersUsersController extends Controller
             ];
             $avatar = json_encode($avatar);
         }
-        $status = UserStatusEnum::toSelectArray();
+        $status = UserStatusEnum::asSelectArray();
         JavaScript::put([
             'user' => $user->id,
         ]);

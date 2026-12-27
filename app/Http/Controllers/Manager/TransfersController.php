@@ -125,8 +125,8 @@ class TransfersController extends Controller
             'defensiveMidfields' => $division->getOptionValue('defensive_midfields'),
             'availablePostions' => $this->validateFormationService->getEnabledPositions($division, $this->transferService->getTeamPlayerPostions($team)),
             'assetUrl' => asset('assets/frontend'),
-            'playerPositions' => TeamPointsPositionEnum::toSelectArray(),
-            'allPositionEnum' => ALLPositionEnum::toArray(),
+            'playerPositions' => TeamPointsPositionEnum::asSelectArray(),
+            'allPositionEnum' => ALLPositionEnum::asArray(),
             'playerData' => $dbDatastr,
             'teamPlayers'=>$teamPlayers,
             //'chkFixture' => Fixture::checkFixtureForSwap(),
@@ -284,8 +284,8 @@ class TransfersController extends Controller
 
     public function history(Division $division)
     {
-        $transferTypes = HistoryTransferTypeEnum::toSelectArray();
-        $periodEnum = HistoryPeriodEnum::toArray();
+        $transferTypes = HistoryTransferTypeEnum::asSelectArray();
+        $periodEnum = HistoryPeriodEnum::asArray();
         JavaScript::put([
             'transferTypes' => $transferTypes,
             'division'      => $division,

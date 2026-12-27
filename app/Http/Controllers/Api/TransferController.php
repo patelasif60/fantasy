@@ -37,8 +37,8 @@ class TransferController extends Controller
     public function history(Division $division)
     {
         try {
-            $data['transferTypes'] = HistoryTransferTypeEnum::toSelectArray();
-            $data['periodEnum'] = HistoryPeriodEnum::toArray();
+            $data['transferTypes'] = HistoryTransferTypeEnum::asSelectArray();
+            $data['periodEnum'] = HistoryPeriodEnum::asArray();
 
             return response()->json(['status' => 'success', 'data' => $data], JsonResponse::HTTP_OK);
         } catch (\Exception $e) {

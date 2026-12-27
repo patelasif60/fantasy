@@ -236,7 +236,7 @@ class TeamService
     public function calculatePoints($division, $players, $team)
     {
         $divisionService = app(DivisionService::class);
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
         $divisionPoints = $divisionService->getDivisionPoints($division, $playerPositions);
 
         return $players = $players->each(function ($item, $key) use ($divisionPoints) {
@@ -455,7 +455,7 @@ class TeamService
     public function getTeamDivisionPoints($division, $teamId)
     {
         $divisionService = app(DivisionService::class);
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
         $divisionPoints = $divisionService->getDivisionPoints($division, $playerPositions);
 
         $tempDivisionPoints = [];

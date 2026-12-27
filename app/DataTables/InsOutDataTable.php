@@ -21,7 +21,7 @@ class InsOutDataTable extends DataTable
     public function dataTable($query)
     {
         $division = request('division');
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
 
         return datatables($query)
         ->editColumn('position', function ($data) use ($division) {

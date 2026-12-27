@@ -161,15 +161,15 @@ class DivisionsController extends BaseController
             return response()->json(['status' => 'error', 'message' => 'Not authorized.'], JsonResponse::HTTP_FORBIDDEN);
         }
 
-        $yesNo = YesNoEnum::toSelectArray();
-        $auctionTypesEnum = AuctionTypesEnum::toSelectArray();
-        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::toSelectArray();
-        $moneyBackEnum = MoneyBackEnum::toSelectArray();
-        $tiePreferenceEnum = TiePreferenceEnum::toSelectArray();
-        $formation = FormationEnum::toSelectArray();
-        $transferAuthority = TransferAuthorityEnum::toSelectArray();
-        $agentTransferAfterEnum = AgentTransferAfterEnum::toSelectArray();
-        $digitalPrizeTypeEnum = DigitalPrizeTypeEnum::toSelectArray();
+        $yesNo = YesNoEnum::asSelectArray();
+        $auctionTypesEnum = AuctionTypesEnum::asSelectArray();
+        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::asSelectArray();
+        $moneyBackEnum = MoneyBackEnum::asSelectArray();
+        $tiePreferenceEnum = TiePreferenceEnum::asSelectArray();
+        $formation = FormationEnum::asSelectArray();
+        $transferAuthority = TransferAuthorityEnum::asSelectArray();
+        $agentTransferAfterEnum = AgentTransferAfterEnum::asSelectArray();
+        $digitalPrizeTypeEnum = DigitalPrizeTypeEnum::asSelectArray();
         $consumers = $this->service->getCoChairman($division);
         $onlyNoEnum = YesNoEnum::NO;
         $packages = $this->service->getCurrentSeasonPackages();

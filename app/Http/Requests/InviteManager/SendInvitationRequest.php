@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\InviteManager;
 
+use App\Rules\PhoneNumber;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
 
@@ -25,7 +26,7 @@ class SendInvitationRequest extends FormRequest
     public function rules()
     {
         return [
-            'phone.*' => 'required|phone',
+            'phone.*' => ['required', new PhoneNumber()],
             'email.*' => 'required|email',
         ];
     }
@@ -33,7 +34,6 @@ class SendInvitationRequest extends FormRequest
     public function messages()
     {
         return [
-            'phone.*.phone' => 'Please enter valid phone number',
             'email.*.email' => 'Please enter valid email address',
         ];
     }

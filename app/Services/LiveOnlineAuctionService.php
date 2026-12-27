@@ -36,7 +36,7 @@ class LiveOnlineAuctionService
         $positionOrder = $division->getPositionOrder();
 
         $division->load('package.packagePoints');
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
 
         $packagePointCalculation = $this->packageService->getPackagePoints($division->package, $playerPositions);
 

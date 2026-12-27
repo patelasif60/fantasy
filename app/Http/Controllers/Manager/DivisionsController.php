@@ -419,17 +419,17 @@ class DivisionsController extends Controller
     {
         $this->authorize('ownLeagues', $division);
 
-        $yesNo = YesNoEnum::toSelectArray();
-        $auctionTypesEnum = AuctionTypesEnum::toSelectArray();
-        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::toSelectArray();
-        $moneyBackEnum = MoneyBackEnum::toSelectArray();
-        $tiePreferenceEnum = TiePreferenceEnum::toSelectArray();
-        $formation = FormationEnum::toSelectArray();
-        $transferAuthority = TransferAuthorityEnum::toSelectArray();
-        $agentTransferAfterEnum = AgentTransferAfterEnum::toSelectArray();
+        $yesNo = YesNoEnum::asSelectArray();
+        $auctionTypesEnum = AuctionTypesEnum::asSelectArray();
+        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::asSelectArray();
+        $moneyBackEnum = MoneyBackEnum::asSelectArray();
+        $tiePreferenceEnum = TiePreferenceEnum::asSelectArray();
+        $formation = FormationEnum::asSelectArray();
+        $transferAuthority = TransferAuthorityEnum::asSelectArray();
+        $agentTransferAfterEnum = AgentTransferAfterEnum::asSelectArray();
         $onlyNoEnum = YesNoEnum::NO;
-        $positionsEnum = PositionsEnum::toSelectArray();
-        $eventsEnum = EventsEnum::toSelectArray();
+        $positionsEnum = PositionsEnum::asSelectArray();
+        $eventsEnum = EventsEnum::asSelectArray();
 
         if ($name == 'package') {
 
@@ -631,7 +631,7 @@ class DivisionsController extends Controller
                     }
 
                     if ($division->package->allow_seal_bid_deadline_repeat == 'No' && $isProcess === TransferRoundProcessEnum::UNPROCESSED) {
-                        if ($firstDateTime->gte($start) || $firstDateTime->diffInMonths($start) <= 0) {
+                        if ($firstDateTime->gte($start) || (int) $firstDateTime->diffInMonths($start, true) <= 0) {
                             $validator->errors()->add('round_end_date.'.$key.'.'.key($val), 'The round '.($key + 1).' end date cannot be set before the round '.($key + 1).' start date or end date should be one month apart');
                         }
                     } else {
@@ -710,7 +710,7 @@ class DivisionsController extends Controller
         $gameweeks = $season->gameweeks;
         $activeWeekId = $this->service->leagueStandingActiveGameWeek($gameweeks);
 
-        $events = EventsEnum::toArray();
+        $events = EventsEnum::asArray();
         $columns = $this->service->leagueStandingColumnHideShow($division);
         $months = $this->service->getMonths($division);
         $hallFameData = $this->service->getHallFameData($division);
@@ -775,7 +775,7 @@ class DivisionsController extends Controller
         $this->authorize('view', $division);
         $this->authorize('allowFaCup', $division);
 
-        $events = EventsEnum::toArray();
+        $events = EventsEnum::asArray();
         $columns = $this->service->leagueStandingColumnHideShow($division);
 
         JavaScript::put([
@@ -897,7 +897,7 @@ class DivisionsController extends Controller
 
     public function packageDescription(Division $division, Package $package)
     {
-        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::toSelectArray();
+        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::asSelectArray();
         $seasonAvailablePackages = Season::find(Season::getLatestSeason())->available_packages;
         $packages = Package::where('private_league', YesNoEnum::YES)->whereIn('id', $seasonAvailablePackages)->get();
 

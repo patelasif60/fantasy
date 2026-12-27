@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\CustomCupStatusEnum;
-use Illuminate\Database\Eloquent\Model;
 
 class CustomCup extends Model
 {

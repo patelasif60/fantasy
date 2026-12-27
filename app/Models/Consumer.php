@@ -2,16 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
-use Spatie\Image\Manipulations;
-use Spatie\MediaLibrary\HasMedia\HasMedia;
-use Spatie\MediaLibrary\HasMedia\HasMediaTrait;
-use Spatie\MediaLibrary\Models\Media;
+use Spatie\Image\Enums\Fit;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class Consumer extends Model implements HasMedia
 {
-    use HasMediaTrait;
+    use InteractsWithMedia;
 
     /**
      * The attributes that aren't mass assignable.
@@ -32,14 +31,15 @@ class Consumer extends Model implements HasMedia
         //'dob' => 'date',
     ];
 
-    public function registerMediaConversions(Media $media = null)
+    public function registerMediaConversions(?Media $media = null): void
     {
         $this->addMediaConversion('thumb')
-            ->fit(Manipulations::FIT_CROP, 250, 250)
+            ->fit(Fit::Crop, 250, 250)
+            ->keepOriginalImageFormat()
             ->performOnCollections('avatar');
     }
 
-    public function registerMediaCollections()
+    public function registerMediaCollections(): void
     {
         $this->addMediaCollection('avatar')
             ->singleFile();
@@ -296,7 +296,7 @@ class Consumer extends Model implements HasMedia
                     ->join('teams', 'teams.id', '=', 'division_teams.team_id')
                     ->select('divisions.*', DB::raw('1 as active'))
                     ->whereIn('divisions.parent_division_id', $parentDivisionIds)
-                    ->OrWhere('divisions.id', $parentDivisionIds)
+                    ->orWhereIn('divisions.id', $parentDivisionIds)
                     ->where('teams.is_approved', true)
                     ->where('division_teams.season_id', $season)
                     ->groupBy('divisions.id')

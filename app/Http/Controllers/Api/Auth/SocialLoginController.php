@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api\Auth;
 
 use JWTAuth;
 use Socialite;
-use Google_Client;
+use Google\Auth\AccessToken;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Enums\Role\RoleEnum;
@@ -36,8 +36,7 @@ class SocialLoginController extends BaseController
         try {
             switch ($provider) {
                 case 'google':
-                        $client = new Google_Client(['client_id' => config('services.google.mobile_client_id')]);
-                        $payload = $client->verifyIdToken($token);
+                        $payload = (new AccessToken())->verify($token, ['audience' => config('services.google.mobile_client_id')]);
                         if ($payload) {
                             $user = $this->googleUserData($payload);
                         } else {

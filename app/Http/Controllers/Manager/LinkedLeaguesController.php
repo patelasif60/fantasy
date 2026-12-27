@@ -123,7 +123,7 @@ class LinkedLeaguesController extends Controller
             }
         }
 
-        $events = EventsEnum::toArray();
+        $events = EventsEnum::asArray();
         $columns = $this->divisionService->leagueStandingColumnHideShow($division);
 
         JavaScript::put([

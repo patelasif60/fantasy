@@ -56,11 +56,11 @@ class ClubService
                 'height' => (int) $cropData->editor->crop->height,
             ];
 
-            $image = $this->images->make($image)
+            $image = $this->images->read($image->path())
                     ->crop($cropInput['width'], $cropInput['height'], $cropInput['left'], $cropInput['top'])
                     ->resize(250, 250);
         } else {
-            $image = $this->images->make($image->path())->fit(250, 250);
+            $image = $this->images->read($image->path())->cover(250, 250);
         }
 
         $destination = storage_path().'/temp_images/';

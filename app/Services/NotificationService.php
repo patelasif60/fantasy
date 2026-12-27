@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use App\Repositories\NotificationRepository;
-use Fcm;
+use App\Support\FcmMessage;
 
 class NotificationService
 {
@@ -40,7 +40,7 @@ class NotificationService
 
             info('Push Notifications :', ['status' => 'In']);
 
-            $status = fcm()
+            $status = (new FcmMessage())
                 ->to($pushRegistrationIds) // $recipients must an array
                 ->data([
                     'message' => $chat->message,

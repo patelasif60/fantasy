@@ -1723,7 +1723,7 @@ class TeamLineupRepository
                     ->distinct();
 
         $currentDate = Carbon::now()->format('Y-m-d H:i:s');
-        $lastDate = Carbon::now()->addDays(config('fantasy.future_fixtures_limit_supersub'))->format('Y-m-d H:i:s');
+        $lastDate = Carbon::now()->addDays((int) config('fantasy.future_fixtures_limit_supersub'))->format('Y-m-d H:i:s');
 
         $fixtures = Fixture::joinSub($clubs, 'clubs', function ($join) {
             $join->on('fixtures.home_club_id', '=', 'clubs.club_id')

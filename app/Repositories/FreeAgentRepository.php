@@ -82,7 +82,7 @@ class FreeAgentRepository
 
     public function getAllPlayersWithPointsCalculation($division)
     {
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
         $divisionService = app(DivisionService::class);
         $divisionPoints = $divisionService->getDivisionPoints($division, $playerPositions);
         $players = $this->getAllPlayers($division);
@@ -127,7 +127,7 @@ class FreeAgentRepository
 
     public function getAllPositions($division)
     {
-        $positions = ($division->playerPositionEnum())::toSelectArray();
+        $positions = ($division->playerPositionEnum())::asSelectArray();
 
         return $positions;
     }
@@ -297,10 +297,10 @@ class FreeAgentRepository
 
     public function setPlayerExecelHeader($sheet, $cellAlpha, $cellNumber)
     {
-        $sheet->setCellValueByColumnAndRow($cellAlpha + 1, $cellNumber, 'Name');
-        $sheet->setCellValueByColumnAndRow($cellAlpha + 2, $cellNumber, 'Club');
-        $sheet->setCellValueByColumnAndRow($cellAlpha + 3, $cellNumber, 'Pld');
-        $sheet->setCellValueByColumnAndRow($cellAlpha + 4, $cellNumber, 'Pts');
+        $sheet->setCellValue([$cellAlpha + 1, $cellNumber], 'Name');
+        $sheet->setCellValue([$cellAlpha + 2, $cellNumber], 'Club');
+        $sheet->setCellValue([$cellAlpha + 3, $cellNumber], 'Pld');
+        $sheet->setCellValue([$cellAlpha + 4, $cellNumber], 'Pts');
 
         $sheet->getStyle($this->num2alpha($cellAlpha, $cellNumber).':'.$this->num2alpha($cellAlpha + 3, $cellNumber))->applyFromArray([
             'font' => [
@@ -315,10 +315,10 @@ class FreeAgentRepository
 
     public function setPlayerExecelBody($sheet, $cellAlpha, $cellNumber, $player)
     {
-        $sheet->setCellValueByColumnAndRow($cellAlpha + 1, $cellNumber, get_player_name('firstNameFirstCharAndFullLastName', $player->player_first_name, $player->player_last_name));
-        $sheet->setCellValueByColumnAndRow($cellAlpha + 2, $cellNumber, $player->club_name);
-        $sheet->setCellValueByColumnAndRow($cellAlpha + 3, $cellNumber, $player->total_game_played);
-        $sheet->setCellValueByColumnAndRow($cellAlpha + 4, $cellNumber, $player->total);
+        $sheet->setCellValue([$cellAlpha + 1, $cellNumber], get_player_name('firstNameFirstCharAndFullLastName', $player->player_first_name, $player->player_last_name));
+        $sheet->setCellValue([$cellAlpha + 2, $cellNumber], $player->club_name);
+        $sheet->setCellValue([$cellAlpha + 3, $cellNumber], $player->total_game_played);
+        $sheet->setCellValue([$cellAlpha + 4, $cellNumber], $player->total);
 
         $sheet->getStyle($this->num2alpha($cellAlpha, $cellNumber).':'.$this->num2alpha($cellAlpha + 3, $cellNumber))->applyFromArray([
             'font' => [
@@ -332,7 +332,7 @@ class FreeAgentRepository
 
     public function setPlayerExecelPosition($sheet, $cellAlpha, $cellNumber, $positionFullName)
     {
-        $sheet->setCellValueByColumnAndRow($cellAlpha + 2, $cellNumber, $positionFullName);
+        $sheet->setCellValue([$cellAlpha + 2, $cellNumber], $positionFullName);
         $sheet->getStyle($this->num2alpha($cellAlpha + 1, $cellNumber))->applyFromArray([
             'font' => [
                 'bold' => true,

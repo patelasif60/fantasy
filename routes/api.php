@@ -117,11 +117,11 @@ Route::middleware('auth:api')->group(function () {
     Route::get('/leagues/{division}/info/custom_cup/{customCup}/round/filter', 'CustomCupFixtureController@getRoundFixtureFilter');
 
     //Fa Cup
-    Route::get('/leagues/{division}/info/fa_cup', 'DivisionsController@infoFaCupFilter')->name('manage.division.info.fa.cup.filter');
+    Route::get('/leagues/{division}/info/fa_cup', 'DivisionsController@infoFaCupFilter')->name('api.manage.division.info.fa.cup.filter');
 
     //Head to head
-    Route::get('/leagues/{division}/info/head_to_head', 'DivisionsController@infoHeadToHead')->name('manage.division.info.head.to.head');
-    Route::get('/leagues/{division}/info/head_to_head/filter', 'DivisionsController@infoHeadToHeadFilter')->name('manage.division.info.head.to.head.filter');
+    Route::get('/leagues/{division}/info/head_to_head', 'DivisionsController@infoHeadToHead')->name('api.manage.division.info.head.to.head');
+    Route::get('/leagues/{division}/info/head_to_head/filter', 'DivisionsController@infoHeadToHeadFilter')->name('api.manage.division.info.head.to.head.filter');
 
     Route::get('/report/league/{division}/teams', 'LeagueReportsController@leagueTeams');
     Route::get('/report/league/{division}/team/{team}/players', 'LeagueReportsController@teamPlayers');
@@ -151,11 +151,11 @@ Route::middleware('auth:api')->group(function () {
 
     Route::post('/leagues/{division}/player/history', 'PlayersController@historyLineupPage');
 
-    Route::get('/team/{team}/supersub/check', 'TeamLineupController@checkSuperSubData')->name('manage.team.supersub.check');
-    Route::post('/team/supersub/save', 'TeamLineupController@saveSuperSubData')->name('manage.team.supersub.save');
-    Route::post('/team/supersub/delete', 'TeamLineupController@deleteSuperSubData')->name('manage.team.supersub.delete');
-    Route::post('/team/supersub/check/next_fixture_data', 'TeamLineupController@checkTeamNextFixtureUpdatedData')->name('manage.team.supersub.check.next_fixture_data');
-    Route::post('/team/supersub/fixtures', 'TeamLineupController@getTeamSuperSubFixtures')->name('manage.team.supersub.fixtures');
+    Route::get('/team/{team}/supersub/check', 'TeamLineupController@checkSuperSubData')->name('api.manage.team.supersub.check');
+    Route::post('/team/supersub/save', 'TeamLineupController@saveSuperSubData')->name('api.manage.team.supersub.save');
+    Route::post('/team/supersub/delete', 'TeamLineupController@deleteSuperSubData')->name('api.manage.team.supersub.delete');
+    Route::post('/team/supersub/check/next_fixture_data', 'TeamLineupController@checkTeamNextFixtureUpdatedData')->name('api.manage.team.supersub.check.next_fixture_data');
+    Route::post('/team/supersub/fixtures', 'TeamLineupController@getTeamSuperSubFixtures')->name('api.manage.team.supersub.fixtures');
 
     Route::post('/leagues/{division}/team/{team}/supersub/send_emails', 'TeamLineupController@sendConfirmationEmails');
     Route::post('/leagues/{division}/team/supersub/delete_all', 'TeamLineupController@deleteAllSuperSubData');
@@ -234,34 +234,34 @@ Route::middleware('auth:api')->group(function () {
 
     //////////////////////////////// Live Online Auction ///////////////////////////
 
-    Route::get('/league/{division}/lonauction/start', 'LiveOnlineAuctionController@start')->name('manage.live.online.auction.start');
-    Route::get('/league/{division}/lonauction/search/player', 'LiveOnlineAuctionController@searchPlayers')->name('manage.live.online.auction.search.players');
-    Route::get('/league/{division}/player', 'LiveOnlineAuctionController@getPlayers')->name('manage.live.online.auction.players');
-    Route::post('/league/{division}/player/sold', 'LiveOnlineAuctionController@playerSold')->name('manage.live.online.auction.player.sold');
-    Route::post('/league/{division}/update/sold/player', 'LiveOnlineAuctionController@updateSoldPlayer')->name('manage.lonauction.update.sold.player');
-    Route::post('/league/{division}/delete/sold/player', 'LiveOnlineAuctionController@deleteSoldPlayer')->name('manage.lonauction.delete.sold.player');
-    Route::get('/league/{division}/sold/player/team/{team}', 'LiveOnlineAuctionController@getSoldPlayersOfTeam')->name('manage.lonauction.team.sold.player');
-    Route::get('/league/{division}/club/{club}/players/team/{team}', 'LiveOnlineAuctionController@getTeamPlayerCountForClub')->name('manage.lonauction.team.club.players.count');
-    Route::get('/get/server_time', 'LiveOnlineAuctionController@getServerTime')->name('manage.lonauction.get.server.time');
-    Route::post('/end/{division}/lonauction', 'LiveOnlineAuctionController@endLonAuction')->name('end.lonauction');
-    Route::post('/check/{division}/lon/isclosed', 'LiveOnlineAuctionController@isLonAuctionTeamsSquadFull')->name('check.lon.isclosed');
+    Route::get('/league/{division}/lonauction/start', 'LiveOnlineAuctionController@start')->name('api.manage.live.online.auction.start');
+    Route::get('/league/{division}/lonauction/search/player', 'LiveOnlineAuctionController@searchPlayers')->name('api.manage.live.online.auction.search.players');
+    Route::get('/league/{division}/player', 'LiveOnlineAuctionController@getPlayers')->name('api.manage.live.online.auction.players');
+    Route::post('/league/{division}/player/sold', 'LiveOnlineAuctionController@playerSold')->name('api.manage.live.online.auction.player.sold');
+    Route::post('/league/{division}/update/sold/player', 'LiveOnlineAuctionController@updateSoldPlayer')->name('api.manage.lonauction.update.sold.player');
+    Route::post('/league/{division}/delete/sold/player', 'LiveOnlineAuctionController@deleteSoldPlayer')->name('api.manage.lonauction.delete.sold.player');
+    Route::get('/league/{division}/sold/player/team/{team}', 'LiveOnlineAuctionController@getSoldPlayersOfTeam')->name('api.manage.lonauction.team.sold.player');
+    Route::get('/league/{division}/club/{club}/players/team/{team}', 'LiveOnlineAuctionController@getTeamPlayerCountForClub')->name('api.manage.lonauction.team.club.players.count');
+    Route::get('/get/server_time', 'LiveOnlineAuctionController@getServerTime')->name('api.manage.lonauction.get.server.time');
+    Route::post('/end/{division}/lonauction', 'LiveOnlineAuctionController@endLonAuction')->name('api.end.lonauction');
+    Route::post('/check/{division}/lon/isclosed', 'LiveOnlineAuctionController@isLonAuctionTeamsSquadFull')->name('api.check.lon.isclosed');
 
     //////////////////////////////// Live Online Auction ///////////////////////////
 
     //////////////////////////////// Overall Standings ///////////////////////////
-    Route::get('/leagues/{division}/standings', 'LeagueStandingsController@index')->name('manage.division.standings');
-    Route::post('/leagues/{division}/season/standings', 'LeagueStandingsController@getSeasonRanking')->name('manage.division.season.standings');
-    Route::post('/leagues/{division}/month/standings/', 'LeagueStandingsController@getMonthRanking')->name('manage.division.month.standings');
-    Route::post('/leagues/{division}/week/standings/', 'LeagueStandingsController@getWeekRanking')->name('manage.division.week.standings');
+    Route::get('/leagues/{division}/standings', 'LeagueStandingsController@index')->name('api.manage.division.standings');
+    Route::post('/leagues/{division}/season/standings', 'LeagueStandingsController@getSeasonRanking')->name('api.manage.division.season.standings');
+    Route::post('/leagues/{division}/month/standings/', 'LeagueStandingsController@getMonthRanking')->name('api.manage.division.month.standings');
+    Route::post('/leagues/{division}/week/standings/', 'LeagueStandingsController@getWeekRanking')->name('api.manage.division.week.standings');
     Route::get('/leagues/{division}/standings/team', 'LeagueStandingsController@teamDetails');
     //////////////////////////////// Overall Standings ///////////////////////////
 
     ////////////////////////////////////Link League///////////////////////////////////////////////////////////
 
-    Route::get('/league/{division}/getLinkedLeagues', 'LinkedLeaguesController@index')->name('manage.linked.league.list');
-    Route::get('/leagues/{division}/linkedLeagues/{parentLinkedLeague}/info', 'LinkedLeaguesController@leagueInfo')->name('manage.linked.league.info');
-    Route::post('/league/{division}/linkedLeagues/search/value', 'LinkedLeaguesController@searchLeagueByValue')->name('manage.linked.league.search.value');
-    Route::post('/league/{division}/linkedLeagues/save/leagues', 'LinkedLeaguesController@save')->name('manage.linked.league.save.leagues');
+    Route::get('/league/{division}/getLinkedLeagues', 'LinkedLeaguesController@index')->name('api.manage.linked.league.list');
+    Route::get('/leagues/{division}/linkedLeagues/{parentLinkedLeague}/info', 'LinkedLeaguesController@leagueInfo')->name('api.manage.linked.league.info');
+    Route::post('/league/{division}/linkedLeagues/search/value', 'LinkedLeaguesController@searchLeagueByValue')->name('api.manage.linked.league.search.value');
+    Route::post('/league/{division}/linkedLeagues/save/leagues', 'LinkedLeaguesController@save')->name('api.manage.linked.league.save.leagues');
 
     /////////////////////////////////////Link League////////////////////////////////////////////////////////////
 

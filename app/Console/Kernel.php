@@ -26,7 +26,7 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')
         //          ->hourly();
-        $schedule->command('clean:models')->daily();
+        $schedule->command('model:prune')->daily();
 
         $schedule->command('import:fixtures')->hourlyAt(05);
         $schedule->command('import:players')->hourlyAt(10);

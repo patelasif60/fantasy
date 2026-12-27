@@ -131,7 +131,7 @@ class LeagueReportService
         }
 
         $formGuide = [];
-        $positions = PlayerContractPositionEnum::toArray();
+        $positions = PlayerContractPositionEnum::asArray();
         foreach ($positions as $key => $position) {
             $formGuide[$key] = $this->divisionRepository->getDivisionPlayers($division->id, ['position'=>$position] + $reportDuration, true);
             $this->leagueReportRepository->attachPlayedMatchesToFormGuide($formGuide[$key]);

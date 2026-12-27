@@ -12,7 +12,7 @@
 
 @section('content')
 
-<form class="js-crest-edit-form" action="{{ route('admin.options.crests.update', ['crest' => $crestData]) }}" method="post" enctype="multipart/form-data">
+<form class="js-crest-edit-form" action="{{ route('admin.options.crests.update', ['predefined_crest' => $crestData]) }}" method="post" enctype="multipart/form-data">
     {{ method_field('PUT') }}
     {{ csrf_field() }}
     <div class="block">

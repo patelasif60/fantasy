@@ -1,0 +1,9 @@
+/.env
+/.local/
+/node_modules/
+/public/hot
+/public/storage
+/vendor/
+.phpunit.cache/
+.phpunit.result.cache
+/public/printable/

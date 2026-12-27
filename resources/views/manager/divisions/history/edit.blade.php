@@ -22,7 +22,7 @@
         @foreach($histories as $history)
             <li>
                 <div class="list-element">
-                    <a href="{{ route('manage.division.history.edit',['division' => $division, 'history' => $history ]) }}" class="has-stepper has-text">
+                    <a href="{{ route('manage.division.history.edit',['division' => $division, 'selectedhistory' => $history ]) }}" class="has-stepper has-text">
                         <span>@php echo substr($history->season->name,2,2).'/'.substr($history->season->name,-2,2);@endphp</span>
                         <span class="has-icon">{{ $history->name }}</span>
                     </a>

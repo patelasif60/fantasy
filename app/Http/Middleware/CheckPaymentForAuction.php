@@ -19,7 +19,7 @@ class CheckPaymentForAuction
         $division = $params['division'];
         if (! $division->isLeagueAccessible()) {
             if ($request->user()->consumer->ownLeagues($division)) {
-                return redirect(route('manage.division.auction.settings', ['divsion' => $division]));
+                return redirect(route('manage.division.auction.settings', ['division' => $division]));
             }
 
             return redirect(route('manage.auction.payment.index', ['division' => $division, 'type'=>'auction']));

@@ -3,10 +3,13 @@
 namespace App\Models;
 
 use App\Enums\Role\RoleEnum;
+use App\Traits\SerializesDatesAsDatabaseFormat;
 use Spatie\Permission\Models\Role as BaseRole;
 
 class Role extends BaseRole
 {
+    use SerializesDatesAsDatabaseFormat;
+
     /**
      * The name of the role that should be displayed to the end-user.
      *

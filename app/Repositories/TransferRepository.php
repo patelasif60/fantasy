@@ -102,7 +102,7 @@ class TransferRepository
     //         ->leftJoin('users', 'users.id', '=', 'consumers.user_id')
     //         ->selectRaw('transfers.transfer_date,transfers.transfer_value,teams.name,teams.id,transfers.transfer_type,players_in.first_name as player_in_first_name,players_in.last_name as player_in_last_name,players_out.first_name as player_out_first_name,players_out.last_name as player_out_last_name,users.first_name as user_first_name,users.last_name as user_last_name,players_in.short_code as player_in_short_code,players_out.short_code as player_out_short_code,player_in_club.short_code as player_in_club_name,player_out_club.short_code as player_out_club_name,player_contracts_in.position as player_in_position,player_contracts_out.position as player_out_position,IF(transfers.transfer_type = "budgetcorrection", IF(transfers.transfer_value > 0, transfers.transfer_value, "Notrequired"), transfers.transfer_value ) AS transfer_type_value')
     //         ->where('division_teams.division_id', $division->id)
-    //         ->whereIn('transfers.transfer_type', collect(HistoryTransferTypeEnum::toArray())->values());
+    //         ->whereIn('transfers.transfer_type', collect(HistoryTransferTypeEnum::asArray())->values());
 
     //     if (Arr::has($data, 'type')) {
     //         $transfer = $transfer->where('transfers.transfer_type', $data['type']);

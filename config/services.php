@@ -54,6 +54,12 @@ return [
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
         'redirect' => config('app.url').'/auth/google/callback',
     ],
+    // Firebase service account used for push notifications
+    'fcm' => [
+        'project_id' => env('FCM_PROJECT_ID'),
+        'credentials' => env('FCM_CREDENTIALS'),
+    ],
+
     'worldpay' => [
         'client_key'  => env('WORLDPAY_CLIENT_KEY'),
         'service_key' => env('WORLDPAY_SERVICE_KEY'),

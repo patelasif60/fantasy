@@ -23,7 +23,7 @@
         <div class="block-header block-header-default">
             <h3 class="block-title">Division List</h3>
             <div class="block-options">
-                <a href="{{ route('admin.divisions.create', ['division' => $division->id]) }}" class="btn btn-outline-primary"><i class="fa fa-plus mr-5"></i>Add new division</a>
+                <a href="{{ route('admin.divisions.create', ['parentdivision' => $division->id]) }}" class="btn btn-outline-primary"><i class="fa fa-plus mr-5"></i>Add new division</a>
             </div>
         </div>
         <div class="block-content block-content-full">

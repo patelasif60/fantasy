@@ -67,7 +67,7 @@ class OverlapDateRule implements Rule
             return false;
         }
 
-        if ($newStart->diffInDays($dbStart) < 1) {
+        if ($newStart->diffInDays($dbStart, true) < 1) {
             return false;
         }
 

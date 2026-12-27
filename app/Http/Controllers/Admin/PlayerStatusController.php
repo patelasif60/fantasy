@@ -48,7 +48,7 @@ class PlayerStatusController extends Controller
      */
     public function create(Player $player)
     {
-        $status_list = PlayerStatusEnum::toSelectArray();
+        $status_list = PlayerStatusEnum::asSelectArray();
 
         return view('admin.players.status.create', compact('player', 'status_list'));
     }
@@ -91,7 +91,7 @@ class PlayerStatusController extends Controller
     public function edit(Player $player, PlayerStatus $status)
     {
         $disabled_end_date = false;
-        $status_list = PlayerStatusEnum::toSelectArray();
+        $status_list = PlayerStatusEnum::asSelectArray();
         if (in_array($status->status, PlayerStatusNoDateEnum::getValues())) {
             $disabled_end_date = true;
         }

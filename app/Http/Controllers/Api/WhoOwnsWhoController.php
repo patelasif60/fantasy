@@ -41,12 +41,12 @@ class WhoOwnsWhoController extends Controller
      */
     public function whoOwnsWho(Division $division)
     {
-        $positions = ($division->playerPositionEnum())::toSelectArray();
+        $positions = ($division->playerPositionEnum())::asSelectArray();
         $clubs = $this->clubService->getClubs(['is_premier' => self::CLUB_PREMIER]);
         $mergeDefenders = $division->getOptionValue('merge_defenders');
         $defensiveMidfields = $division->getOptionValue('defensive_midfields');
         $columns = $this->divisionService->leagueStandingColumnHideShow($division);
-        $events = EventsEnum::toArray();
+        $events = EventsEnum::asArray();
 
         return response()->json([
             'positions' => $positions,

@@ -56,7 +56,7 @@ if (! function_exists('carbon_format_to_time')) {
         }
 
         if ($addDay) {
-            return $dt->tz(config('fantasy.time.timezone'))->addDay($addDay)->format($format);
+            return $dt->tz(config('fantasy.time.timezone'))->addDays((int) $addDay)->format($format);
         }
 
         return $dt->tz(config('fantasy.time.timezone'))->format($format);
@@ -271,6 +271,7 @@ if (! function_exists('carbon_get_months_between_dates')) {
 
         $months = [];
         foreach ($periods as $dt) {
+            $dt = Carbon::instance($dt);
             $temp['monthName'] = $dt->monthName;
             $temp['startDate'] = clone $dt->startofDay();
             $temp['endDate'] = clone $dt->endOfMonth();
@@ -572,7 +573,7 @@ if (! function_exists('player_position_full')) {
      */
     function player_position_full($string)
     {
-        $positions = \App\Enums\PlayerContractPosition\ShortToFullPositionEnum::toArray();
+        $positions = \App\Enums\PlayerContractPosition\ShortToFullPositionEnum::asArray();
 
         return $positions[$string];
     }

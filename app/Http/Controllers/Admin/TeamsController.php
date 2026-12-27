@@ -185,14 +185,14 @@ class TeamsController extends Controller
         $season = $team->divisionTeam->season_id;
         $divisions = $this->service->getDivisions($season);
         $managers = $this->service->getManager($team);
-        $transfer_type = TransferTypeEnum::toSelectArray();
+        $transfer_type = TransferTypeEnum::asSelectArray();
         $crestObject = $team->getMedia('crest')->last();
         $crests = $this->service->getPredefinedCrests();
         $pitches = $this->service->getPitches();
         $seasons = $this->service->getTeamSeasons();
         $teamDivision = $team->teamDivision->first();
         JavaScript::put([
-            'transferType' => TransferTypeEnum::toSelectArray(),
+            'transferType' => TransferTypeEnum::asSelectArray(),
             'substitution' => TransferTypeEnum::SUBSTITUTION,
             'superSub' => TransferTypeEnum::SUPERSUB,
             'budgetCorrection' => TransferTypeEnum::BUDGETCORRECTION,

@@ -56,8 +56,8 @@ class PrizePacksController extends Controller
      */
     public function create()
     {
-        $yesNo = YesNoEnum::toSelectArray();
-        $badgeColors = BadgeColorEnum::toSelectArray();
+        $yesNo = YesNoEnum::asSelectArray();
+        $badgeColors = BadgeColorEnum::asSelectArray();
 
         return view('admin.prizepacks.create', compact('yesNo', 'badgeColors'));
     }
@@ -90,8 +90,8 @@ class PrizePacksController extends Controller
      */
     public function edit(PrizePack $prizePack)
     {
-        $yesNo = YesNoEnum::toSelectArray();
-        $badgeColors = BadgeColorEnum::toSelectArray();
+        $yesNo = YesNoEnum::asSelectArray();
+        $badgeColors = BadgeColorEnum::asSelectArray();
 
         return view('admin.prizepacks.edit', compact('prizePack', 'yesNo', 'badgeColors'));
     }

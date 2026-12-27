@@ -238,7 +238,7 @@
                                     <label for="schedule_bidding_rounds" class="required js-bidding-round">Schedule bidding rounds</label>
                                     <div class="form-group row">
     							 		<div class="col-lg-6 col-xl-4">
-    							 			<button type="button" class="btn btn-primary btn-block js-bidding-round" data-toggle="{{ count($division->auctionRounds) > 0 ? 'modal' : $division->auction_date == null ? 'modal' : '' }}" data-target="#add_bidding_round_js">schedule</button>
+    							 			<button type="button" class="btn btn-primary btn-block js-bidding-round" data-toggle="{{ count($division->auctionRounds) > 0 ? 'modal' : ($division->auction_date == null ? 'modal' : '') }}" data-target="#add_bidding_round_js">schedule</button>
     									</div>
     								</div>
                                     @if ($errors->has('schedule_bidding_rounds'))

@@ -14,7 +14,7 @@ class ChangeProivdersIdToUsersTable extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->text('provider_id')->change();
+            $table->text('provider_id')->nullable()->change();
         });
     }
 

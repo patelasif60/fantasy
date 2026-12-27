@@ -94,8 +94,8 @@ class LiveOfflineAuctionController extends Controller
             'defensiveMidfields' => $division->getOptionValue('defensive_midfields'),
             'availablePostions' => $formatedAvailablePostions,
             'assetUrl' => asset('assets/frontend'),
-            'playerPositions' => TeamPointsPositionEnum::toSelectArray(),
-            'allPositionEnum' => ALLPositionEnum::toArray(),
+            'playerPositions' => TeamPointsPositionEnum::asSelectArray(),
+            'allPositionEnum' => ALLPositionEnum::asArray(),
             'bidIncrement' => $division->getOptionValue('pre_season_auction_bid_increment'),
         ]);
 

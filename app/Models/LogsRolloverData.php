@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Mail\Logs\RolloverLogCompletedEmail;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Mail;
 
 class LogsRolloverData extends Model

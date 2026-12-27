@@ -24,7 +24,7 @@ class OwnedPlayersListDataTable extends DataTable
     public function dataTable($query)
     {
         $division = request('division');
-        $playerPositions = PositionsEnum::toSelectArray();
+        $playerPositions = PositionsEnum::asSelectArray();
         $divisionService = app(DivisionService::class);
         $divisionPoints = $divisionService->getDivisionPoints($division, $playerPositions);
         $positionOrder = $division->getPositionOrder();

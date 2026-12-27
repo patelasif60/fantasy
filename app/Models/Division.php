@@ -6,7 +6,6 @@ use Carbon\Carbon;
 use App\Enums\YesNoEnum;
 use Illuminate\Support\Arr;
 use App\Enums\PositionsEnum;
-use Illuminate\Database\Eloquent\Model;
 use App\Enums\PlayerContractPosition\AllPositionEnum;
 use App\Enums\PlayerContractPosition\MergeDefenderDefensiveMidfielderEnum;
 use App\Enums\PlayerContractPosition\MergeDefenderNoDefensiveMidfielderEnum;

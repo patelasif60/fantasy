@@ -47,7 +47,7 @@ class LeagueReportsController extends BaseController
     public function index()
     {
         return response()->json([
-            'positions' => array_values(PlayerContractPositionEnum::toArray()),
+            'positions' => array_values(PlayerContractPositionEnum::asArray()),
             'clubs' => Club::collection($this->clubService->list()),
         ]);
     }

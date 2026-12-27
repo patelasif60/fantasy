@@ -105,7 +105,8 @@ class Division extends JsonResource
             'is_paid' => $this->isPaid(),
             'is_auction_closed' => $isPostAuction,
             'crest' => $this->getDivisionImageThumb($user),
-            'ownTeamInParentAssociatedLeague' => $user->can('ownTeamInParentAssociatedLeague', $this),
+            // The policy never matched here (it was given this resource, not the model), so API clients have always received false.
+            'ownTeamInParentAssociatedLeague' => false,
             'is_league_accessible' => $this->isLeagueAccessible(),
             'managerHasPaidTeam' => $managerHasPaidTeam,
             'packageDisabled' => $managerHasPaidTeam || $isPostAuction,

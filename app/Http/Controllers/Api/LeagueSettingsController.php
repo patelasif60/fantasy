@@ -211,13 +211,13 @@ class LeagueSettingsController extends Controller
         $division->money_back = $division->getOptionValue('money_back');
 
         $unprocessRoundCount = $this->transferRoundService->unprocessRoundCount($division);
-        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::toSelectArray();
-        $tiePreferenceEnum = TiePreferenceEnum::toSelectArray();
-        $agentTransferAfterEnum = AgentTransferAfterEnum::toSelectArray();
-        $moneyBackEnum = MoneyBackEnum::toSelectArray();
+        $sealedBidDeadLinesEnum = SealedBidDeadLinesEnum::asSelectArray();
+        $tiePreferenceEnum = TiePreferenceEnum::asSelectArray();
+        $agentTransferAfterEnum = AgentTransferAfterEnum::asSelectArray();
+        $moneyBackEnum = MoneyBackEnum::asSelectArray();
         $isPostAuctionState = $division->isPostAuctionState();
-        $yesNo = YesNoEnum::toSelectArray();
-        $transferAuthority = TransferAuthorityEnum::toSelectArray();
+        $yesNo = YesNoEnum::asSelectArray();
+        $transferAuthority = TransferAuthorityEnum::asSelectArray();
         $dateFormat = config('fantasy.datetimedatepicker.format');
 
         return response()->json([
@@ -281,7 +281,7 @@ class LeagueSettingsController extends Controller
                         }
 
                         if ($division->package->allow_seal_bid_deadline_repeat == 'No' && $isProcess === TransferRoundProcessEnum::UNPROCESSED) {
-                            if ($firstDateTime->gte($start) || $firstDateTime->diffInMonths($start) <= 0) {
+                            if ($firstDateTime->gte($start) || (int) $firstDateTime->diffInMonths($start, true) <= 0) {
                                 $validator->errors()->add('round_end_date.'.$key.'.'.key($val), 'The round '.($key + 1).' end date cannot be set before the round '.($key + 1).' start date or end date should be one month apart');
                             }
                         } else {

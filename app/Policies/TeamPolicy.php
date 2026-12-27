@@ -56,7 +56,7 @@ class TeamPolicy
         return $team->manager_id === $user->consumer->id;
     }
 
-    public function ownTeamWithActiveRound(User $user, Team $team, TransferRound $round = null)
+    public function ownTeamWithActiveRound(User $user, Team $team, ?TransferRound $round = null)
     {
         return $this->ownTeam($user, $team) && ($round && $round->is_process == TransferRoundProcessEnum::UNPROCESSED && Carbon::parse($round->start)->lte(now()));
     }

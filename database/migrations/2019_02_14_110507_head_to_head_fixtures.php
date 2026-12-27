@@ -15,12 +15,12 @@ class HeadToHeadFixtures extends Migration
     {
         Schema::create('head_to_head_fixtures', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('season_id')->references('id')->on('seasons')->onDelete('cascade')->onUpdate('cascade');
-            // $table->integer('gameweek_id')->references('id')->on('gameweeks')->onDelete('cascade')->onUpdate('cascade');
-            $table->integer('league_phase_id')->references('id')->on('league_phases')->onDelete('cascade')->onUpdate('cascade');
+            $table->integer('season_id')->references('id')->on('seasons');
+            // $table->integer('gameweek_id')->references('id')->on('gameweeks');
+            $table->integer('league_phase_id')->references('id')->on('league_phases');
             // $table->string('competition')->nullable();
-            $table->integer('home_team_id')->references('id')->on('teams')->onDelete('cascade')->onUpdate('cascade');
-            $table->integer('away_team_id')->references('id')->on('teams')->onDelete('cascade')->onUpdate('cascade');
+            $table->integer('home_team_id')->references('id')->on('teams');
+            $table->integer('away_team_id')->references('id')->on('teams');
             // $table->string('api_id')->nullable();
             $table->enum('status', ['Fixture', 'Playing', 'Played', 'Awarded'])->default('Fixture');
             $table->enum('outcome', ['H', 'A', 'D'])->nullable();
@@ -32,7 +32,7 @@ class HeadToHeadFixtures extends Migration
             // $table->unsignedInteger('ht_away_score')->nullable();
             // $table->unsignedInteger('ft_home_score')->nullable();
             // $table->unsignedInteger('ft_away_score')->nullable();
-            $table->integer('winner_id')->nullable()->references('id')->on('teams')->onDelete('cascade')->onUpdate('cascade');
+            $table->integer('winner_id')->nullable()->references('id')->on('teams');
             // $table->string('stage')->nullable();
             // $table->datetime('date_time')->nullable();
             $table->timestamps();
