@@ -38,7 +38,7 @@
                                 <div class="team-management-block has-icon">
                                     {{$division->name}}
                                 </div>
-                                <p>{{$division->team_count}} {{$division->team_count == 1 ? 'team' : 'teams'}} in league, @if($division->team_count < $division->maximum_teams){{$division->maximum_teams - $division->team_count}} @else 0 @endif places remaining</p>
+                                <p>{{$division->team_count}} {{$division->team_count == 1 ? 'team' : 'teams'}} in league{{ is_null($division->maximum_teams) ? '' : ', '.max(0, $division->maximum_teams - $division->team_count).' places remaining' }}</p>
                             </a>
                         @endforeach
                     </div>
@@ -78,7 +78,7 @@
                                                         <div class="team-management-block has-icon">
                                                             {{$division->name}}
                                                         </div>
-                                                        <p>{{$division->team_count}} {{$division->team_count == 1 ? 'team' : 'teams'}} in league, @if($division->team_count < $division->maximum_teams){{$division->maximum_teams - $division->team_count}} @else 0 @endif places remaining</p>
+                                                        <p>{{$division->team_count}} {{$division->team_count == 1 ? 'team' : 'teams'}} in league{{ is_null($division->maximum_teams) ? '' : ', '.max(0, $division->maximum_teams - $division->team_count).' places remaining' }}</p>
                                                     </a>
                                                 @endforeach
                                             </div>

@@ -86,7 +86,7 @@ class AuctionController extends Controller
 
         $managers = $division->divisionTeams->pluck('manager_id');
         $userData = $this->notificationRepository->getUserPushRegistrationIds($managers);
-        $auctioneerData[] = null;
+        $auctioneerData = [];
         foreach ($userData as $userDataKey => $userDataValue) {
             $auctioneerData[$userDataKey]['id'] = $userDataValue->id;
             $auctioneerData[$userDataKey]['name'] = $userDataValue->user->first_name.' '.$userDataValue->user->last_name;

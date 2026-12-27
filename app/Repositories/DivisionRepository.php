@@ -1063,7 +1063,7 @@ class DivisionRepository
     {
         return Division::select(['divisions.*', 'packages.minimum_teams', 'packages.maximum_teams'])->join('packages', 'packages.id', '=', 'divisions.package_id')->withCount('divisionTeams as team_count')
                 ->where('packages.private_league', 'No')
-                ->havingRaw('`team_count` < `packages`.`maximum_teams`')
+                ->havingRaw('(`packages`.`maximum_teams` IS NULL OR `team_count` < `packages`.`maximum_teams`)')
                 ->get();
     }
 

@@ -172,7 +172,10 @@ class DivisionPolicy
 
     public function checkMaxTeamsQuota(User $user, Division $division)
     {
-        return $division->divisionTeams->count() < $division->package->maximum_teams ? true : false;
+        $maximumTeams = $division->package->maximum_teams;
+
+        // A package without a maximum has no team limit.
+        return is_null($maximumTeams) || $division->divisionTeams->count() < $maximumTeams;
     }
 
     public function isPrivateLeague(User $user, Division $division)
