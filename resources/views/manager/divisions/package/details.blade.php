@@ -41,7 +41,7 @@
                     <tr>
                         <th class="border w-25">Auction Type</th>
                         @foreach($packages as $package)
-                            <td class="border w-25">{{ join(array_map('ucwords', $package->auction_types), ' or ') }}</td>
+                            <td class="border w-25">{{ implode(' or ', array_map('ucwords', $package->auction_types)) }}</td>
                         @endforeach
                     </tr>
                     <tr>

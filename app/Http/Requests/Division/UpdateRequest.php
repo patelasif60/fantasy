@@ -37,11 +37,11 @@ class UpdateRequest extends FormRequest
             'season_free_agent_transfer_limit' => 'nullable|numeric|min:0',
             'monthly_free_agent_transfer_limit' => 'nullable|numeric|min:0',
         ];
-        if ($this->request->get('social_id') == 0) {
+        if ($this->input('social_id') == 0) {
             $rules['chairman_id'] = 'required';
         }
 
-        foreach ($this->request->get('points') as $eventKey => $eventVal) {
+        foreach ($this->input('points') as $eventKey => $eventVal) {
             foreach ($eventVal as $positionKey => $positionValue) {
                 $rules['points.'.$eventKey.'.'.$positionKey] = 'nullable|numeric|min:-10|max:10';
             }

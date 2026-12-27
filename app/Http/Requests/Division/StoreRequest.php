@@ -27,7 +27,7 @@ class StoreRequest extends FormRequest
             'name' => 'required|max:255',
             'package_id' => 'required',
         ];
-        if ($this->request->get('social_id') == 0) {
+        if ($this->input('social_id') == 0) {
             $rules['chairman_id'] = 'required';
         }
 

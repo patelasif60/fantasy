@@ -32,17 +32,17 @@ class UpdateRequest extends FormRequest
             'monthly_quota_used' => 'required|array',
         ];
 
-        foreach ($this->request->get('budget_correction') as $key => $val) {
+        foreach ($this->input('budget_correction') as $key => $val) {
 
             $rules['budget_correction.'.$key] = 'required|numeric|min:0|max:3000';
         }
 
-        foreach ($this->request->get('season_quota_used') as $key => $val) {
+        foreach ($this->input('season_quota_used') as $key => $val) {
 
             $rules['season_quota_used.'.$key] = 'required|numeric|min:0|max:'.$season_free_agent_transfer_limit.'';
         }
 
-        foreach ($this->request->get('monthly_quota_used') as $key => $val) {
+        foreach ($this->input('monthly_quota_used') as $key => $val) {
 
             $rules['monthly_quota_used.'.$key] = 'required|numeric|min:0|max:'.$monthly_free_agent_transfer_limit.'';
         }
@@ -61,21 +61,21 @@ class UpdateRequest extends FormRequest
             'monthly_quota_used.array' => 'Invalid data format.',
         ];
 
-        foreach ($this->request->get('budget_correction') as $key => $val) {
+        foreach ($this->input('budget_correction') as $key => $val) {
 
             $messages['budget_correction.'.$key.'.required'] = 'This field is required.';
             $messages['budget_correction.'.$key.'.min'] = 'Please enter a value greater than or equal to :min.';
             $messages['budget_correction.'.$key.'.max'] = 'Please enter a value less than or equal to :max.';
         }
 
-        foreach ($this->request->get('season_quota_used') as $key => $val) {
+        foreach ($this->input('season_quota_used') as $key => $val) {
 
             $messages['season_quota_used.'.$key.'.required'] = 'This field is required.';
             $messages['season_quota_used.'.$key.'.min'] = 'Please enter a value greater than or equal to :min.';
             $messages['season_quota_used.'.$key.'.max'] = 'Please enter a value less than or equal to :max.';
         }
 
-        foreach ($this->request->get('monthly_quota_used') as $key => $val) {
+        foreach ($this->input('monthly_quota_used') as $key => $val) {
 
             $messages['monthly_quota_used.'.$key.'.required'] = 'This field is required.';
             $messages['monthly_quota_used.'.$key.'.min'] = 'Please enter a value greater than or equal to :min.';

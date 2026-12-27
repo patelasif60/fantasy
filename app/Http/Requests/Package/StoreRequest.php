@@ -41,7 +41,7 @@ class StoreRequest extends FormRequest
             'monthly_free_agent_transfer_limit' => 'required|numeric|min:0',
         ];
 
-        foreach ($this->request->get('points') as $eventKey => $eventVal) {
+        foreach ($this->input('points') as $eventKey => $eventVal) {
             foreach ($eventVal as $positionKey => $positionValue) {
                 $rules['points.'.$eventKey.'.'.$positionKey] = 'required|numeric|min:-10|max:10';
             }

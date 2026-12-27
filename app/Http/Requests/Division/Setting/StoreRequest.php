@@ -36,11 +36,11 @@ class StoreRequest extends FormRequest
             ];
 
             if ($this->request->has('round_end_date') && $this->request->has('round_end_time')) {
-                foreach ($this->request->get('round_end_date') as $key => $val) {
+                foreach ($this->input('round_end_date') as $key => $val) {
                     $rules['round_end_date.'.$key.'.'.key($val)] = 'required|date_format:d/m/Y';
                 }
 
-                foreach ($this->request->get('round_end_time') as $key => $val) {
+                foreach ($this->input('round_end_time') as $key => $val) {
                     $rules['round_end_time.'.$key.'.'.key($val)] = 'required|date_format:H:i:s';
                 }
             }
@@ -53,12 +53,12 @@ class StoreRequest extends FormRequest
     {
         $messages = [];
         if ($this->request->has('round_end_date') && $this->request->has('round_end_time')) {
-            foreach ($this->request->get('round_end_date') as $key => $val) {
+            foreach ($this->input('round_end_date') as $key => $val) {
                 $messages['round_end_date.'.$key.'.'.key($val).'.required'] = 'The round '.($key + 1).' end date field is required.';
                 $messages['round_end_date.'.$key.'.'.key($val).'.date_format'] = 'The round '.($key + 1).' end date is invalid.';
             }
 
-            foreach ($this->request->get('round_end_time') as $key => $val) {
+            foreach ($this->input('round_end_time') as $key => $val) {
                 $messages['round_end_time.'.$key.'.'.key($val).'.required'] = 'The round '.($key + 1).' end time field is required.';
                 $messages['round_end_time.'.$key.'.'.key($val).'.date_format'] = 'The round '.($key + 1).' end time is invalid.';
             }

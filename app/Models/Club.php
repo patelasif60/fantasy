@@ -65,6 +65,7 @@ class Club extends Model implements HasMedia
     {
         return $this->belongsToMany(Player::class, 'player_contracts', 'club_id', 'player_id')
             ->withPivot('id', 'position', 'is_active', 'start_date', 'end_date')
+            ->using(PlayerContractPivot::class)
             ->as('contract')
             ->withTimestamps();
     }

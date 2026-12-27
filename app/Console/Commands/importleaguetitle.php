@@ -60,7 +60,7 @@ class importleaguetitle extends Command
                         'team_id' => $infoValue->teamId,
                         'manager_id' => $infoValue->managerId,
                         'titles' => $data[4],
-                        'name'=> htmlspecialchars(strval($data[1])),
+                        'name'=> htmlspecialchars(strval($data[1]), ENT_COMPAT),
                     ]);
                     break;
                 }
@@ -68,7 +68,7 @@ class importleaguetitle extends Command
                 $leagueTitle = LeagueTitle::create([
                     'division_id' => $data[3],
                     'titles' => $data[4],
-                    'name'=> htmlspecialchars(strval($data[1])),
+                    'name'=> htmlspecialchars(strval($data[1]), ENT_COMPAT),
                 ]);
             }
         }

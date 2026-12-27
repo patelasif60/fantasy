@@ -36,7 +36,7 @@ class UpdateRequest extends FormRequest
 
         $checkValidation = false;
         if ($this->request->has('auction_types')) {
-            if ($this->request->get('auction_types') == AuctionTypesEnum::ONLINE_SEALED_BIDS_AUCTION) {
+            if ($this->input('auction_types') == AuctionTypesEnum::ONLINE_SEALED_BIDS_AUCTION) {
                 $checkValidation = true;
             }
         } else {
@@ -46,11 +46,11 @@ class UpdateRequest extends FormRequest
         }
 
         if ($checkValidation) {
-            foreach ($this->request->get('round_end_date') as $key => $val) {
+            foreach ($this->input('round_end_date') as $key => $val) {
                 $rules['round_end_date.'.$key.'.'.key($val)] = 'required|date_format:d/m/Y';
             }
 
-            foreach ($this->request->get('round_end_time') as $key => $val) {
+            foreach ($this->input('round_end_time') as $key => $val) {
                 $rules['round_end_time.'.$key.'.'.key($val)] = 'required|date_format:H:i:s';
             }
 
@@ -76,13 +76,13 @@ class UpdateRequest extends FormRequest
             'pre_season_auction_bid_increment.max' => 'Please enter a value less than or equal to :max.',
         ];
 
-        if ($this->division->auction_types == AuctionTypesEnum::ONLINE_SEALED_BIDS_AUCTION || $this->request->get('auction_types') == AuctionTypesEnum::ONLINE_SEALED_BIDS_AUCTION) {
-            foreach ($this->request->get('round_end_date') as $key => $val) {
+        if ($this->division->auction_types == AuctionTypesEnum::ONLINE_SEALED_BIDS_AUCTION || $this->input('auction_types') == AuctionTypesEnum::ONLINE_SEALED_BIDS_AUCTION) {
+            foreach ($this->input('round_end_date') as $key => $val) {
                 $messages['round_end_date.'.$key.'.'.key($val).'.required'] = 'The round end date field is required.';
                 $messages['round_end_date.'.$key.'.'.key($val).'.date_format'] = 'The round end date is invalid.';
             }
 
-            foreach ($this->request->get('round_end_time') as $key => $val) {
+            foreach ($this->input('round_end_time') as $key => $val) {
                 $messages['round_end_time.'.$key.'.'.key($val).'.required'] = 'The round end time field is required.';
                 $messages['round_end_time.'.$key.'.'.key($val).'.date_format'] = 'The round end time is invalid.';
             }

@@ -65,7 +65,7 @@ class importHalloffame extends Command
                     $leagueTitle = PastWinnerHistory::create([
                         'division_id' => $data[4],
                         'season_id' => $infoValue->id,
-                        'name' => htmlspecialchars(strval($data[2])),
+                        'name' => htmlspecialchars(strval($data[2]), ENT_COMPAT),
                     ]);
                 }
             } else {

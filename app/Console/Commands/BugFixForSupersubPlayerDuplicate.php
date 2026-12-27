@@ -39,7 +39,7 @@ class BugFixForSupersubPlayerDuplicate extends Command
     {
         $this->info('Start process '.now().'');
 
-        $results = \DB::select(\DB::raw('SELECT t.team_id FROM (SELECT team_id, player_id, COUNT(*) AS c FROM team_player_contracts WHERE end_date IS NULL GROUP BY team_id, player_id HAVING c > 1) AS t GROUP BY t.team_id'));
+        $results = \DB::select('SELECT t.team_id FROM (SELECT team_id, player_id, COUNT(*) AS c FROM team_player_contracts WHERE end_date IS NULL GROUP BY team_id, player_id HAVING c > 1) AS t GROUP BY t.team_id');
 
         foreach ($results as $result) {
             $contracts = \App\Models\TeamPlayerContract::where('team_id', $result->team_id)
@@ -53,7 +53,7 @@ class BugFixForSupersubPlayerDuplicate extends Command
 
                     $this->info('Affected team is - '.$contractSlice->first()->team_id);
 
-                    $transfers = \DB::select(\DB::raw('DELETE tf1 FROM transfers AS tf1, transfers AS tf2 
+                    $transfers = \DB::select('DELETE tf1 FROM transfers AS tf1, transfers AS tf2 
                     WHERE tf1.id > tf2.id
                     AND tf1.team_id = tf2.team_id 
                     AND tf1.player_in = tf2.player_in 
@@ -62,7 +62,7 @@ class BugFixForSupersubPlayerDuplicate extends Command
                     AND tf1.transfer_date = tf2.transfer_date
                     AND tf1.team_id = '.$contractSlice->first()->team_id.'
                     AND tf1.player_in = '.$contractSlice->first()->player_id."
-                    AND tf1.transfer_type = 'supersub'"));
+                    AND tf1.transfer_type = 'supersub'");
 
                     //Delete Contract
                     foreach ($contractSlice as $cr) {

@@ -48,12 +48,12 @@ class UpdateTeamLineUpData extends Command
     {
         $this->info('Start process '.now().'');
 
-        $dlt = \DB::select(\DB::raw('DELETE FROM team_player_contracts WHERE id = 122425'));
-        $updt = \DB::select(\DB::raw('UPDATE team_player_contracts SET end_date = NULL WHERE id = 118061'));
-        $updt = \DB::select(\DB::raw('UPDATE team_player_contracts SET end_date  = NULL WHERE id = 118102'));
+        $dlt = \DB::select('DELETE FROM team_player_contracts WHERE id = 122425');
+        $updt = \DB::select('UPDATE team_player_contracts SET end_date = NULL WHERE id = 118061');
+        $updt = \DB::select('UPDATE team_player_contracts SET end_date  = NULL WHERE id = 118102');
 
-        $dlt = \DB::select(\DB::raw('DELETE FROM transfers WHERE id = 108789'));
-        $dlt = \DB::select(\DB::raw('DELETE FROM transfers WHERE id = 108790'));
+        $dlt = \DB::select('DELETE FROM transfers WHERE id = 108789');
+        $dlt = \DB::select('DELETE FROM transfers WHERE id = 108790');
 
         $division = Division::find(250);
         $item = Team::find(1805);

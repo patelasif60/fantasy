@@ -39,7 +39,7 @@ class AuctionDuplicatePlayerRemoveContract extends Command
     {
         $this->info('Start process '.now().'');
 
-        $results = \DB::select(\DB::raw('SELECT t.team_id FROM (SELECT team_id, player_id, COUNT(*) AS c FROM team_player_contracts WHERE end_date IS NULL GROUP BY team_id, player_id HAVING c > 1) AS t GROUP BY t.team_id'));
+        $results = \DB::select('SELECT t.team_id FROM (SELECT team_id, player_id, COUNT(*) AS c FROM team_player_contracts WHERE end_date IS NULL GROUP BY team_id, player_id HAVING c > 1) AS t GROUP BY t.team_id');
 
         foreach ($results as $result) {
             $team = \App\Models\Team::find($result->team_id);

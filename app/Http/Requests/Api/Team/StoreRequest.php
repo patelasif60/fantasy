@@ -23,7 +23,7 @@ class StoreRequest extends FormRequest
      */
     public function rules()
     {
-        if ($this->request->get('crest_id')) {
+        if ($this->input('crest_id')) {
             return [
                 'name' => 'required|max:255',
                 'crest_id' => 'required|integer',

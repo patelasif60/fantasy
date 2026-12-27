@@ -121,7 +121,7 @@ class HeadToHeadFixtureRepository
 
         $teamsArrayToString = implode(',', $teamsArray);
 
-        $points = collect(DB::select(DB::raw('SELECT t.id AS teamId, SUM(F) AS points_for,SUM(A) AS points_against FROM( SELECT home_team_id AS teamId, home_team_points F, away_team_points A FROM head_to_head_fixtures WHERE home_team_id IN ('.$teamsArrayToString.') UNION ALL SELECT away_team_id AS teamId, away_team_points, home_team_points FROM head_to_head_fixtures WHERE away_team_id IN ('.$teamsArrayToString.')) AS tot JOIN teams t ON tot.teamId = t.id GROUP BY tot.teamId')));
+        $points = collect(DB::select('SELECT t.id AS teamId, SUM(F) AS points_for,SUM(A) AS points_against FROM( SELECT home_team_id AS teamId, home_team_points F, away_team_points A FROM head_to_head_fixtures WHERE home_team_id IN ('.$teamsArrayToString.') UNION ALL SELECT away_team_id AS teamId, away_team_points, home_team_points FROM head_to_head_fixtures WHERE away_team_id IN ('.$teamsArrayToString.')) AS tot JOIN teams t ON tot.teamId = t.id GROUP BY tot.teamId'));
 
         $data = [];
         foreach ($teams as $team) {

@@ -63,7 +63,7 @@ class PackagesForCSVTableSeeder extends Seeder
                 $seal_bid_increment = string_preg_replace($data[14]);
                 $seal_bid_minimum = string_preg_replace($data[15]);
                 $manual_bid = string_preg_replace($data[16]) == 'TRUE' ? 'Yes' : 'No';
-                $first_seal_bid_deadline = Illuminate\Support\Carbon::createFromFormat('d-m-Y H:i', $data[17])->format('Y-m-d H:i');
+                $first_seal_bid_deadline = \Illuminate\Support\Carbon::createFromFormat('d-m-Y H:i', $data[17])->format('Y-m-d H:i');
                 $seal_bid_deadline_repeat = array_search(string_preg_replace($data[18]), $sealedBidDeadLinesEnum);
                 $seal_bid_deadline_repeat = $seal_bid_deadline_repeat ? $seal_bid_deadline_repeat : null;
 
