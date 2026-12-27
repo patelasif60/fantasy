@@ -71,7 +71,7 @@ return [
         ],
     ],
 
-    'rollover_user' => 'rstenson@aecordigital.com',
+    'rollover_user' => env('ROLLOVER_USER', 'rstenson@aecordigital.com'),
 
     'crest_50_na' => getenv('IMAGE_50_NA'),
 
