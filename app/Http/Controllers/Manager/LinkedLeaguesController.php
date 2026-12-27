@@ -74,7 +74,7 @@ class LinkedLeaguesController extends Controller
         $this->authorize('ownLeagues', $division);
 
         $linkedLeague = Session::get('linkedLeague');
-        $selectedLeagues = $linkedLeague[$division->id];
+        $selectedLeagues = $linkedLeague[$division->id] ?? [];
         $allLeagues = $this->service->getLeagueData($division, $selectedLeagues);
 
         return view('manager.divisions.linked_league.selected_league', compact('division', 'allLeagues'));

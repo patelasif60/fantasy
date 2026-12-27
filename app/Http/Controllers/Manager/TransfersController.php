@@ -99,6 +99,7 @@ class TransfersController extends Controller
 
         $teamPlayers = $this->transferService->getTeamTransferPlayersPositionWise($division, $team);
 
+        $dbDataArray = [];
         foreach ($teamPlayers as $playerKey => $playerValue) {
             if ($playerValue->count()) {
                 foreach ($playerValue as $key => $value) {
@@ -151,6 +152,7 @@ class TransfersController extends Controller
         $teamPlayers = $this->transferService->getTeamTransferPlayersPositionWise($division, $team);
         $teamPlayersArray = json_decode($request['dbdata']);
 
+        $dbDataArray = [];
         foreach ($teamPlayers as $playerKey => $playerValue) {
             if ($playerValue->count()) {
                 foreach ($playerValue as $key => $value) {

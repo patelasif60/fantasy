@@ -62,17 +62,17 @@ class LeagueStandingsController extends Controller
         return view('manager.divisions.ranking.team', compact('players'));
     }
 
-    public function getSeasonRanking(SeasonTeamRankingDataTable $seasonTeamRankingDataTable)
+    public function getSeasonRanking(Division $division, SeasonTeamRankingDataTable $seasonTeamRankingDataTable)
     {
         return $seasonTeamRankingDataTable->ajax();
     }
 
-    public function getMonthRanking(MonthTeamRankingDataTable $monthTeamRankingDataTable)
+    public function getMonthRanking(Division $division, MonthTeamRankingDataTable $monthTeamRankingDataTable)
     {
         return $monthTeamRankingDataTable->ajax();
     }
 
-    public function getWeekRanking(WeekTeamRankingDataTable $weekTeamRankingDataTable)
+    public function getWeekRanking(Division $division, WeekTeamRankingDataTable $weekTeamRankingDataTable)
     {
         return $weekTeamRankingDataTable->ajax();
     }

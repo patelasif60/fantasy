@@ -137,6 +137,7 @@ var ChatDetails = function() {
     }
 
     var buildChatHtml = function(html) {
+        $('.no-message').remove();
         $('#chatWindow').append(html);
         setScrollHeight();
     }

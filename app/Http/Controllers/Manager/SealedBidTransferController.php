@@ -134,6 +134,9 @@ class SealedBidTransferController extends Controller
 
         $team = $this->service->getTeamDetails($division, $team, $round);
         $playersData = [];
+        $teamPlayers = $positions = $clubs = $teams = $selectedPlayers = collect();
+        $playerInitialCount = [];
+        $bidIncrementDecimalPlace = 0;
 
         if ($round && !$isRoundProcessed) {
             $positions = $this->auctionCommanService->getPositions($division);

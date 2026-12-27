@@ -2,7 +2,7 @@
     <div class="modal-content">
         <div class="block block-themed block-transparent mb-0">
             <div class="block-header bg-primary-dark">
-                <h3 class="block-title">Add Transfers and Activity</h3>
+                <h3 class="block-title">Edit Transfers and Activity</h3>
                 <div class="block-options">
                     <button type="button" class="btn-block-option" data-dismiss="modal" aria-label="Close">
                         <i class="fal fa-times-circle"></i>
@@ -21,18 +21,18 @@
                                         <select name="player_in" id="filter-player_in" class="form-control" style="width: 100%">
                                                 <option value="">Please Select</option>
                                                 @foreach($playersIn as $id => $in)
-                                                    <option value="{{ $in->player->id }}" @if($in->player->id == $transfer->player_in) selected @endif>{{ $in->player->full_name }} ({{$in->club->name.' '.$in->position}})</option>
+                                                    <option value="{{ $id }}" @if($id == $transfer->player_in) selected @endif>{{ $in }}</option>
                                                 @endforeach
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-xl-6">
                                     <div class="form-group">
-                                        <label for="filter-player_out" class="required">Player Out:</label>
+                                        <label for="filter-player_out">Player Out:</label>
                                         <select name="player_out" id="filter-player_out" class="form-control" style="width: 100%">
                                                 <option value="">Please Select</option>
                                                 @foreach($playersOut as $id => $out)
-                                                     <option value="{{ $out->player->id }}" @if($out->player->id == $transfer->player_out) selected @endif>{{  $out->player->full_name }}</option>
+                                                     <option value="{{ $id }}" @if($id == $transfer->player_out) selected @endif>{{ $out }}</option>
                                                 @endforeach
                                         </select>
                                     </div>
@@ -66,7 +66,7 @@
                                             data-autoclose="true"
                                             data-today-highlight="true"
                                             autocomplete="off"
-                                            value="{{$transfer->transfer_date}}">
+                                            value="{{ carbon_format_to_time($transfer->transfer_date) }}">
                                         <div class="input-group-append">
                                             <span class="input-group-text"><i class="fa fa-calendar"></i></span>
                                         </div>

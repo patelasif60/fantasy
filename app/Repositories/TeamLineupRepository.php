@@ -396,6 +396,10 @@ class TeamLineupRepository
 
     public function getPlayersTransfersValues($team, $teamPlayersArray)
     {
+        if (! count($teamPlayersArray)) {
+            return collect();
+        }
+
         $teamPlayersString = implode(',', $teamPlayersArray);
         $transfersAmounts  = Transfer::select('transfers.transfer_value', 'transfers.player_in')
                             ->join(DB::raw('(SELECT  player_in, MAX(id) id FROM transfers WHERE transfers.player_in IN ('.$teamPlayersString.') AND transfers.`team_id` = '.$team->id.' GROUP BY player_in) transfersTwo'), 
@@ -1710,7 +1714,7 @@ class TeamLineupRepository
             ->groupBy('player_id')
             ->groupBy('appearance')->first();
 
-        return $game['played'];
+        return $game ? $game['played'] : 0;
     }
 
     public function getTeamFixtures($team)

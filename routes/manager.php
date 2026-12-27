@@ -69,8 +69,6 @@ Route::middleware(['auth', 'role:user'])->group(function () {
             Route::get('/division/{division}/create/team', 'TeamsController@create')->name('manage.division.create.team');
             Route::post('/division/{division}/store/team', 'TeamsController@store')->name('manage.division.team.store');
             //League team crest
-            Route::get('/division/{division}/select/crest/{team}', 'TeamsController@selectCrest')->name('manage.division.select.crest');
-            Route::post('/division/{division}/crest/store/{team}', 'TeamsController@uploadCrest')->name('manage.division.team.upload_crest');
             //League team pitch
             Route::get('/division/{division}/select/pitch/{team}', 'TeamsController@selectPitch')->name('manage.division.select.pitch');
             Route::post('/division/{division}/pitch/store/{team}', 'TeamsController@assignPitch')->name('manage.division.team.assign_pitch');
@@ -113,7 +111,6 @@ Route::middleware(['auth', 'role:user'])->group(function () {
                 Route::get('/division/{division}/{type}/payment/index', 'LeaguePaymentsController@index')->name('manage.division.payment.index');
                 Route::get('/division/{division}/{type}/preauction/index', 'LeaguePaymentsController@auctionIndex')->name('manage.auction.payment.index');
                 Route::post('/division/{division}/payment/teams', 'LeaguePaymentsController@select')->name('manage.division.payment.teams');
-                Route::post('/division/{division}/preauction/teams', 'LeaguePaymentsController@teams')->name('manage.division.preauction.teams');
                 Route::post('/division/{division}/payment/checkout', 'LeaguePaymentsController@checkout')->name('manage.division.payment.checkout');
                 Route::post('/division/{division}/payment/', 'LeaguePaymentsController@payment')->name('manage.division.payment');
                 //Settings legue
@@ -195,10 +192,7 @@ Route::middleware(['auth', 'role:user'])->group(function () {
 
                     // champion-europa league
                     Route::get('/leagues/{division}/info/champion', 'ChampionEuropaController@getChampionPhases')->name('manage.league.champion.phases');
-                    Route::get('/leagues/{division}/info/champion/filter', 'ChampionEuropaController@getChampionPhaseFixtures')->name('manage.league.champion.phase.fixtures');
-                    Route::get('/leagues/{division}/info/champion/group', 'ChampionEuropaController@getChampionGroupStandings')->name('manage.league.champion.group');
                     Route::get('/leagues/{division}/info/europa', 'ChampionEuropaController@getEuropaPhases')->name('manage.league.europa.phases');
-                    Route::get('/leagues/{division}/info/europa/filter', 'ChampionEuropaController@getEuropaPhaseFixtures')->name('manage.league.europa.phase.fixtures');
                     Route::get('/leagues/{division}/info/competition', 'ChampionEuropaController@getChampionEuropaPhaseFixtures')->name('manage.league.competition.fixtures');
                     Route::get('/leagues/{division}/info/competition/group', 'ChampionEuropaController@getChampionEuropaGroupStandings')->name('manage.league.competition.group');
 

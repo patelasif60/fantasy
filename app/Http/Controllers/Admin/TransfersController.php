@@ -50,7 +50,7 @@ class TransfersController extends Controller
     {
         $transferType = TransferTypeEnum::asSelectArray();
 
-        return view('admin.teams.transfer.create', compact('playersIn', 'playersOut', 'transferType', 'team'));
+        return view('admin.teams.transfer.create', compact('transferType', 'team'));
     }
 
     /**
@@ -114,7 +114,24 @@ class TransfersController extends Controller
     {
         $transferType = TransferTypeEnum::asSelectArray();
 
-        return view('admin.teams.transfer.edit', compact('playersIn', 'playersOut', 'transfer', 'players', 'transferType'));
+        // The players of this transfer have usually moved on since, so always include them
+        $playersIn = $this->transferPlayerOptions($this->service->getPlayersIn(), $transfer->playerIn);
+        $playersOut = $this->transferPlayerOptions($this->service->getPlayersOut($transfer->team_id), $transfer->playerOut);
+
+        return view('admin.teams.transfer.edit', compact('playersIn', 'playersOut', 'transfer', 'transferType'));
+    }
+
+    private function transferPlayerOptions($players, $selected)
+    {
+        $options = $players->mapWithKeys(function ($player) {
+            return [$player->player_id => $player->first_name.' '.$player->last_name.' ('.$player->name.' - '.player_position_short($player->position).')'];
+        });
+
+        if ($selected && ! $options->has($selected->id)) {
+            $options->put($selected->id, $selected->full_name);
+        }
+
+        return $options;
     }
 
     /**
@@ -126,7 +143,9 @@ class TransfersController extends Controller
      */
     public function update(UpdateRequest $request, Transfer $transfer)
     {
-        $transfer = $this->service->update($transfer, $request->all());
+        $data = $request->all();
+        $data['transfer_date'] = carbon_set_db_date_time($data['transfer_date']);
+        $transfer = $this->service->update($transfer, $data);
 
         $status_code = Response::HTTP_OK;
         if ($transfer) {

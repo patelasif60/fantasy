@@ -18,7 +18,7 @@ class MessagesController extends Controller
     {
         $value = setting($key);
 
-        return view('admin.message.edit', compact('leagueInfoMessage', 'key', 'value'));
+        return view('admin.message.edit', compact('key', 'value'));
     }
 
     /**

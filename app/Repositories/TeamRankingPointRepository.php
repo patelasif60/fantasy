@@ -114,9 +114,17 @@ class TeamRankingPointRepository
         }
         for ($a = self::MINIMUM_LEAGUE_SIZE; $a <= self::MAXIMUM_LEAGUE_SIZE; $a++) {
             $leagueSizeDetail = $allLeaguePoints->where('league_size', $a);
+            // Only sizes that have leagues count towards the average
+            if ($leagueSizeDetail->isEmpty()) {
+                continue;
+            }
             $total = $leagueSizeDetail->sum('total');
             $totalLeague = $leagueSizeDetail->sum('league_size');
             $averagePoints[$a] = round($total / $totalLeague);
+        }
+
+        if (! count($averagePoints)) {
+            return 0;
         }
 
         return round(array_sum($averagePoints) / count($averagePoints));

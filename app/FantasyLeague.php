@@ -10,6 +10,10 @@ class FantasyLeague
             'division' => request()->route()->parameter('division'),
             'division_id' => is_object(request()->route()->parameter('division')) ? request()->route()->parameter('division')->id : request()->route()->parameter('division'),
             'currentRoute' => request()->route()->getName(),
+            'broadcasting' => [
+                'key' => config('broadcasting.connections.pusher.key'),
+                'port' => (int) config('broadcasting.connections.pusher.options.port'),
+            ],
         ];
     }
 }

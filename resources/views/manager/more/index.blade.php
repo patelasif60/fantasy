@@ -22,6 +22,7 @@
                     <div class="row">
                         <div class="col-12 text-white">
                             <ul class="custom-list-group list-group-white mb-4">
+                                @if(isset($division))
                                 @can('update', $ownTeam)
                                 <li>
                                     <div class="list-element">
@@ -52,6 +53,7 @@
                                     </div>
                                 </li>
                                 @endif
+                                @endif
                                 <li>
                                     <div class="list-element">
                                         <a href="@if(isset($division) && $division) {{ route('manage.division.createnew', ['division' => $division, 'from' => 'more']) }} @else {{ route('manage.division.create', ['from' => 'more' ]) }} @endif" class="has-stepper">
@@ -76,6 +78,7 @@
                                         </a>
                                     </div>
                                 </li>
+                                @if(isset($division))
                                 <li>
                                     <div class="list-element">
                                         <a href="{{ route('manage.division.auction.pdfdownloads',['division' => $division ]) }}" class="has-stepper">
@@ -83,6 +86,7 @@
                                         </a>
                                     </div>
                                 </li>
+                                @endif
                                 <li>
                                     <div class="list-element">
                                         <a href="{{ route('manage.contactus') }}" class="has-stepper">

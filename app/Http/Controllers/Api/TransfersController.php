@@ -206,6 +206,32 @@ class TransfersController extends Controller
          );
     }
 
+    /**
+     * Check that a set of players makes a valid formation.
+     */
+    public function create(Request $request, Division $division, Team $team)
+    {
+        if (! $request->user()->can('transferChairmanOrManager', $division)) {
+
+            return response()->json(['status' => 'error', 'message' => 'Not authorized.'], JsonResponse::HTTP_FORBIDDEN);
+        }
+
+        $playerIds = $request->get('player_ids');
+        $playerIds = is_string($playerIds) ? json_decode($playerIds, true) : $playerIds;
+        $playerIds = is_array($playerIds) ? array_unique(array_filter($playerIds, 'is_numeric')) : [];
+        $players = $this->service->getTeamPlayerPostions($team, $playerIds);
+
+        $isValid = count($playerIds) && array_sum($players) == count($playerIds)
+            && $this->validateTransferFormationService->checkPossibleFormation($division->getOptionValue('available_formations'), $division->getOptionValue('merge_defenders'), $players);
+
+        if (! $isValid) {
+
+            return response()->json(['status' => 'error', 'message' => 'Invalid Formation. Transfer were not successfully processed'], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        return response()->json(['status' => 'success', 'message' => 'valid Formation.'], JsonResponse::HTTP_OK);
+    }
+
     public function store(Request $request, Division $division, Team $team)
     {
         if (! $request->user()->can('transferChairmanOrManager', $division)) {

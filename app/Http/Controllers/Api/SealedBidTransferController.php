@@ -20,6 +20,7 @@ use App\Enums\TransferRoundProcessEnum;
 use App\Services\SealedBidTransferService;
 use App\Services\OnlineSealedBidTransferService;
 use App\Enums\PlayerContractPosition\AllPositionEnum;
+use App\Http\Resources\Team as TeamResource;
 use App\Http\Resources\TransferRound as TransferRoundResource;
 
 class SealedBidTransferController extends Controller
@@ -53,6 +54,23 @@ class SealedBidTransferController extends Controller
         $this->transferRoundService = $transferRoundService;
         $this->auctionCommanService = $auctionCommanService;
         $this->onlineSealedBidTransferService = $onlineSealedBidTransferService;
+    }
+
+    public function index(Division $division, Request $request)
+    {
+        $consumer = $request->user()->consumer;
+
+        if (! $request->user()->can('isChairmanOrManager', [$division, $consumer->ownTeamDetails($division)])) {
+            return response()->json(['status' => 'error', 'message' => 'Not authorized.'], JsonResponse::HTTP_FORBIDDEN);
+        }
+
+        $teams = $division->divisionTeams()->with('consumer.user')->approve();
+
+        if (! $request->user()->can('ownLeagues', $division)) {
+            $teams->where('manager_id', $consumer->id);
+        }
+
+        return response()->json(['status' => 'success', 'data' => TeamResource::collection($teams->get())]);
     }
 
     public function getTeamBids(Division $division, Team $team, Request $request)

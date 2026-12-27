@@ -48,21 +48,21 @@ class LeagueReportsController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function team(Division $division, $team = null)
+    public function team(Division $division, ?Team $team = null)
     {
-        if (! $team) { // take divition teams first team as default team
+        if (! $team || ! $team->exists) { // take divition teams first team as default team
             $teamData['team_id'] = Arr::get($division, 'divisionTeams.0.id');
             $teamData['team_name'] = Arr::get($division, 'divisionTeams.0.name');
             $teamData['manager_name'] = Arr::get($division, 'divisionTeams.0.consumer.user.first_name').' '.Arr::get($division, 'divisionTeams.0.consumer.user.last_name');
             $teamData['team_crest'] = Arr::has($division, 'divisionTeams.0') ? $division->divisionTeams[0]->getCrestImageThumb() : '';
         } else { // team id is passed
-            $data = $this->leagueReportService->getTeam($team);
-            $teamData['team_id'] = $team;
+            $data = $this->leagueReportService->getTeam($team->id);
+            $teamData['team_id'] = $team->id;
             $teamData['team_name'] = Arr::get($data, 'name');
             $teamData['manager_name'] = Arr::get($data, 'consumer.user.first_name').' '.Arr::get($data, 'consumer.user.last_name');
             $teamData['team_crest'] = $data->getCrestImageThumb();
         }
-        $teamData['remaining_budget'] = rand(20, 80) / 10;
+        $teamData['remaining_budget'] = number_clean(($team && $team->exists ? $team->team_budget : Arr::get($division, 'divisionTeams.0.team_budget')) ?? 0);
 
         return view('manager.leaguereports.team', compact('division', 'teamData'));
     }

@@ -83,13 +83,15 @@ Object.defineProperty(__webpack_exports__, "__esModule", { value: true });
 
 window.Pusher = __webpack_require__(598);
 
+var broadcasting = window.FantasyLeague && window.FantasyLeague.broadcasting || {};
+
 window.echo = new __WEBPACK_IMPORTED_MODULE_0_laravel_echo__["a" /* default */]({
     broadcaster: 'pusher',
-    key: "",
+    key: broadcasting.key || "",
     wsHost: window.location.hostname,
-    wsPort: 8880,
-    wssPort: 8880,
-    encrypted: true,
+    wsPort: broadcasting.port || 8880,
+    wssPort: broadcasting.port || 8880,
+    encrypted: window.location.protocol === 'https:',
     disableStats: true,
     enabledTransports: ['ws', 'wss']
 });

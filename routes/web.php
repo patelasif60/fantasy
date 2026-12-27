@@ -22,9 +22,9 @@ Route::view('/contact', 'public-website.pages.contact')->name('frontend/contact'
 
 Route::view('/home', 'welcome')->name('landing');
 
-Route::view('/login/selection', 'auth.login_selection')->name('login.selection');
+Route::redirect('/login/selection', '/login')->name('login.selection');
 
-Route::view('/register/selection', 'auth.register_selection')->name('register.selection');
+Route::redirect('/register/selection', '/register')->name('register.selection');
 
 Route::get('/gameguide', 'GameGuideController@show')->name('frontend.gameguide');
 Route::get('/autologin', 'HomeController@autologin')->name('frontend.autologin');

@@ -12,6 +12,7 @@ use App\Models\Season;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Mpdf\Mpdf;
 use PDF;
 
 class LeagueReportRepository
@@ -76,6 +77,16 @@ class LeagueReportRepository
         $pages[] = view('manager.leaguereports.pdf.free-agents', $agentPages);
         $pages[] = view('manager.leaguereports.pdf.form-guide', $positionPages);
         $pages[] = view('manager.leaguereports.pdf.summary', $playerPages, $leaguePages);
+
+        // The bundled wkhtmltopdf program only runs on Linux
+        if (PHP_OS_FAMILY === 'Windows' && ! str_ends_with(strtolower(config('snappy.pdf.binary')), '.exe')) {
+            $pdf = new Mpdf(['tempDir' => storage_path('framework/cache')]);
+            $pdf->SetHeader($date.'||'.$name);
+            $pdf->SetFooter('||{PAGENO}/{nbpg}');
+            $pdf->WriteHTML(view('manager.leaguereports.pdf.index', ['pages' => $pages, 'header' => $header])->render());
+
+            return $pdf->Output('', 'S');
+        }
 
         $pdf = PDF::loadView('manager.leaguereports.pdf.index', ['pages' => $pages, 'header'=>$header]);
 
@@ -146,7 +157,7 @@ class LeagueReportRepository
             ->where('player_id', $player->player_id)
             ->groupBy('player_id')
             ->groupBy('appearance')->first();
-            $player->played = $game['played'];
+            $player->played = $game ? $game['played'] : 0;
         }
     }
 

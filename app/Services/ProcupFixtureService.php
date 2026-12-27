@@ -121,6 +121,10 @@ class ProcupFixtureService
     private function createFixture($gameweek, $groups)
     {
         foreach ($gameweek as $key => $phase) {
+            // No cup round is planned for this league size
+            if (! $phase || ! $phase->proCupPhases->contains('size', $key)) {
+                continue;
+            }
             $sizePhase = $phase->proCupPhases->keyBy('size');
             $phase = $sizePhase[$key];
 

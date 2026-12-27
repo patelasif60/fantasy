@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Transfer;
 
+use App\Enums\TransferTypeEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateRequest extends FormRequest
@@ -24,8 +25,7 @@ class UpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            'player_in' => 'required',
-            'player_out' => 'required',
+            'player_in' => 'required_unless:transfer_type,'.TransferTypeEnum::BUDGETCORRECTION,
             'transfer_type' => 'required',
             'transfer_value' => 'required',
             'transfer_date' => 'required',

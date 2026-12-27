@@ -103,7 +103,13 @@ class LiveOnlineAuctionService
 
     public function getPlayers($request, $division)
     {
-        return $this->repository->getPlayers($request, $division);
+        $data = $request->all();
+
+        if (Arr::get($data, 'position')) {
+            $data['position'] = $division->getPositionFullName($data['position']);
+        }
+
+        return $this->repository->getPlayers($division, null, $data, false);
     }
 
     public function playerSold($request, $division)

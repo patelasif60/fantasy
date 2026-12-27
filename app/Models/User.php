@@ -91,6 +91,16 @@ class User extends Authenticatable implements JWTSubject
     }
 
     /**
+     * Roles are only stored for the web guard, but the mobile API uses them too.
+     *
+     * @return string
+     */
+    public function guardName()
+    {
+        return 'web';
+    }
+
+    /**
      * Get the default roles that should be assigned to a user.
      *
      * @return array

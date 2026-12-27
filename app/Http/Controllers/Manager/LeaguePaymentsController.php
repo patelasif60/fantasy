@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Manager;
 
-use App\DataTables\Preauction\DivisionTeamsDataTable;
 use App\Enums\YesNoEnum;
 use App\Http\Controllers\Controller;
 use App\Models\Division;
@@ -151,10 +150,5 @@ class LeaguePaymentsController extends Controller
             'manager.divisions.payment.team_selection',
             compact('division', 'price', 'unpaidTeams', 'via', 'user', 'teamId', 'prize')
         );
-    }
-
-    public function teams(Division $division, DivisionTeamsDataTable $dataTable)
-    {
-        return $dataTable->ajax();
     }
 }

@@ -155,7 +155,7 @@ class TeamService
 
     public function getPlayerStats($team)
     {
-        return $this->lineupRepo->getPlayerStats($team);
+        return $this->lineupRepo->getPlayerStats($team->teamDivision->first(), $team);
     }
 
     public function getTeamForCustomCup($division)
