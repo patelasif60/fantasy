@@ -188,7 +188,7 @@ Breadcrumbs::for('admin.options.crests.create', function ($trail) {
 Breadcrumbs::for('admin.options.crests.edit', function ($trail, $crestData) {
     $trail->push('Dashboard', route('admin.dashboard.index'));
     $trail->push('Crests', route('admin.options.crests.index'));
-    $trail->push($crestData->name, route('admin.options.crests.edit', ['crestData' => $crestData]));
+    $trail->push($crestData->name, route('admin.options.crests.edit', ['crest' => $crestData]));
 });
 
 // Packages

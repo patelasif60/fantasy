@@ -10,25 +10,11 @@
 @endpush
 
 @section('content')
-<section class="hero-section is-about">
-    <div class="container-fluid">
-        <div class="players-images">
-            <div class="pl-img-item" data-aos="fade-right">
-                <img src="{{ asset('/frontend/img/other/Referee_01.png') }}" alt="Referee">
-            </div>
-        </div>
-
-        <div class="shape-layer is-horizontal bm-multiply">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608.61 580" data-aos="fade-left">
-                <polygon class="shear-shape is-green" points="383.53 580 608.61 0 225.08 0 0 580 383.53 580"/>
-            </svg>
-        </div>
-
-        <div class="hero-block" data-aos="zoom-in-up" data-aos-offset="40">
-            <h1 class="hero-title text-center">Game</br>Rules</h1>
-        </div>
+<header class="ft-hero ft-hero-sm">
+    <div class="container text-center">
+        <h1>Game rules</h1>
     </div>
-</section>
+</header>
 <section>
     <div class="container-fluid">
         <div class="row justify-content-center">

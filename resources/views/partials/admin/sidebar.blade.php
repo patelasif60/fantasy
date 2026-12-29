@@ -15,9 +15,7 @@
 
                     <!-- Logo -->
                     <div class="content-header-item">
-                        <a class="link-effect font-w700" href="{{ route('admin.dashboard.index') }}">
-                            <span class="font-size-xl text-dual-primary-dark">fantasy</span><span class="font-size-xl text-primary">league</span>
-                        </a>
+                        @include('partials.theme.logo', ['url' => route('admin.dashboard.index')])
                     </div>
                     <!-- END Logo -->
                 </div>
@@ -68,6 +66,9 @@
                     <li>
                         <a href="{{ route('admin.divisions.index') }}" class="{{ active('admin.divisions.index') }}">
                             <i class="fal fa-fw fa-sitemap"></i>Leagues
+                        </a>
+                    </li>
+                    <li>
                         <a href="{{ route('admin.teams.index') }}" class="{{ active('admin.teams.*') }}">
                             <i class="fal fa-fw fa-grip-horizontal"></i>Teams
                         </a>

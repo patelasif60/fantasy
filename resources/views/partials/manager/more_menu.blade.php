@@ -1,9 +1,9 @@
 @if(auth()->user()->consumer->divisions->count())
-    <a href="{{ route('manage.more.division.index', ['division' => auth()->user()->consumer->divisions->first() ]) }}">
+    <a class="js-more-menu" href="{{ route('manage.more.division.index', ['division' => auth()->user()->consumer->divisions->first() ]) }}">
         <span><i class="fas fa-bars"></i></span>
     </a>
 @elseif(auth()->user()->consumer->teams->count() && auth()->user()->consumer->teams()->first()->scopeCurrentSeason)
-    <a href="{{ route('manage.more.division.index', ['division' => auth()->user()->consumer->teams()->first()->scopeCurrentSeason->division ]) }}">
+    <a class="js-more-menu" href="{{ route('manage.more.division.index', ['division' => auth()->user()->consumer->teams()->first()->scopeCurrentSeason->division ]) }}">
         <span><i class="fas fa-bars"></i></span>
     </a>
 @else

@@ -1,93 +1,24 @@
-<div class="footer">
+{{-- Menu at the bottom of the screen on phones; larger screens use partials/manager/side-menu --}}
+@php($menuItems = $menuItems ?? app(\App\Support\ManagerMenu::class)->items($division ?? null))
+<div class="footer ft-tabbar">
     <div class="container">
         <div class="row">
             <div class="col-md-12">
-                <ul class="footer-navigation">
-                <div class="navigation-tab">
-                @php
-                    $link = "javascript:void(0)";
-                    $tmpTeam = '';
-                    if(isset($division) && $division) {
-                        $link = route('manage.teams.index',['division' => $division ]);
-                        // if(!auth()->user()->can('ownLeagues', $division) && auth()->user()->consumer->ownTeam($division))
-                        if (auth()->user()->consumer->ownTeam($division) && $division->auction_closing_date) {
-                            if(Carbon\Carbon::parse($division->auction_closing_date)->lessThan(Carbon\Carbon::now())){
-                            if (auth()->user()->consumer->ownTeam($division) > 1) {
-                                $tmpTeam = auth()->user()->consumer->ownFirstApprovedTeamDetails($division);
-                            } else {
-                                $tmpTeam = auth()->user()->consumer->ownTeamDetails($division);
-                            }
-                            $link = route('manage.team.lineup',['division' => $division,'team' => $tmpTeam ]);}
-                        }
-                    }
-                @endphp
-                <a class="navigation-link {{ active('manage.teams.*') }}{{ active('manage.team.lineup') }}{{ isset($division) && !auth()->user()->can('ownLeagues', $division) && ($tmpTeam && !$tmpTeam->is_approved) ? ' disabled' : '' }}" href="{{ $link }}">
-                    <span class="icon">
-                        <i class="fas fa-tshirt"></i>
-                    </span>
-                    <span>Team</span>
-                </a>
-                    </div>
-                    <div class="navigation-tab">
-                        <a class="navigation-link {{ active('manage.division.*') }}{{ isset($division) && !auth()->user()->can('ownLeagues', $division) && ($tmpTeam && !$tmpTeam->is_approved) ? ' disabled' : ''}}" @if(isset($division)) href="{{ route('manage.division.info',['division' => $division ]) }}" @else href="{{ route('manage.division.index') }}" @endif>
-                            <span class="icon">
-                                <i class="fas fa-trophy"></i>
-                            </span>
-                            <span>League</span>
-                        </a>
-                    </div>
-                    @if(isset($division))
-                        @if(! $division->isPostAuctionState())
-                            <div class="navigation-tab">
-                                <a class="navigation-link @if(isset($division) && $division){{ active('manage.auction.*') }}{{ isset($division) && !auth()->user()->can('ownLeagues', $division) && ($tmpTeam && !$tmpTeam->is_approved) ? ' disabled' : ''}}" href="{{ route('manage.auction.index',['division' => $division ]) }}" @endif >
-                                    <span class="icon">
-                                        <i class="fas fa-exchange-alt"></i>
-                                    </span>
-                                    <span>Auction</span>
-                                </a>
-                            </div>
-                        @else
-                            @if(config('fantasy.transfer_feature_live') == 'true')
-                                <div class="navigation-tab">
-                                        <a class="navigation-link @if(isset($division) && $division){{ active('manage.transfer.*') }}{{ isset($division) && !auth()->user()->can('ownLeagues', $division) && ($tmpTeam && !$tmpTeam->is_approved) ? ' disabled' : ''}}" href="{{ route('manage.transfer.index',['division' => $division ]) }}" @endif >
-                                        <span class="icon">
-                                            <i class="fas fa-exchange-alt"></i>
-                                        </span>
-                                        <span>Transfers</span>
-                                    </a>
-                                </div>
-                            @else
-                                <div class="navigation-tab">
-                                    <a class="navigation-link" href="javascript:void(0)" data-toggle="modal" data-target="#transferModal">
-                                        <span class="icon">
-                                            <i class="fas fa-exchange-alt"></i>
-                                        </span>
-                                        <span>Transfers</span>
-                                    </a>
-                                </div>
-                            @endif
-                        @endif
-                    @endif
-                    <div class="navigation-tab">
-                        <a class="navigation-link {{ active('manage.stat.*') }}{{ isset($division) && !auth()->user()->can('ownLeagues', $division) && ($tmpTeam && !$tmpTeam->is_approved) ? ' disabled' : ''}}" href="{{ ! empty($division) ? route('manage.matches.index', ['division' => $division]) : '#' }}">
-                            <span class="icon">
-                                <i class="fas fa-analytics"></i>
-                            </span>
-                            <span>Stats</span>
-                        </a>
-                    </div>
-                    <div class="navigation-tab">
-                        <a class="navigation-link {{ active('manage.feed.*') }}{{ isset($division) && !auth()->user()->can('ownLeagues', $division) && ($tmpTeam && !$tmpTeam->is_approved) ? ' disabled' : ''}} chatLink" href="{{ route('manage.feed.index', ['division' => $division ?? null ]) }}">
-                            <span class="icon">
-                                <i class="fas fa-rss"></i>
-                                <span class="notification-counter feed-chat-count">
-                                    <span class="count"></span>
+                <div class="footer-navigation">
+                    @foreach ($menuItems as $item)
+                        <div class="navigation-tab">
+                            <a class="navigation-link {{ $item['active'] ? 'active' : '' }} {{ $item['disabled'] ? 'disabled' : '' }} {{ $item['counter'] ? 'chatLink' : '' }}" href="{{ $item['url'] }}" @if ($item['modal']) data-toggle="modal" data-target="{{ $item['modal'] }}" @endif>
+                                <span class="icon">
+                                    <i class="{{ $item['icon'] }}"></i>
+                                    @if ($item['counter'])
+                                        <span class="notification-counter feed-chat-count"><span class="count"></span></span>
+                                    @endif
                                 </span>
-                            </span>
-                            <span>Feed</span>
-                        </a>
-                    </div>
-                </ul>
+                                <span>{{ $item['label'] }}</span>
+                            </a>
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </div>
     </div>

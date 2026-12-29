@@ -107,7 +107,3 @@
     </div>
 </div>
 @endsection
-
-@push('footer-content')
-    @include('partials.auth.footer')
-@endpush

@@ -10,31 +10,11 @@
 @endpush
 
 @section('content')
-<section class="hero-section hero-about">
-    <div class="container-fluid">
-        <div class="players-images bm-multiply js-carousel">
-            <div class="pl-img-item" data-aos="fade-right" data-aos-duration="20" data-aos-offset="400" data-aos-disable="phone">
-                <img class="lazyload" src="{{ asset('/frontend/img/players/Alan-Shearer_01_RGB.png') }}" data-src="{{ asset('/frontend/img/players/Alan-Shearer_01_RGB.png') }}" data-retina="{{ asset('/frontend/img/players/Alan-Shearer_01_RGB.png') }}" alt="Sergio Aguero">
-            </div>
-            <div class="pl-img-item" data-aos="fade-left" data-aos-delay="500" data-aos-offset="500" data-aos-duration="30" data-aos-disable="phone">
-                <img class="lazyload" src="{{ asset('/frontend/img/players/Thierry-Henry_01_RGB.png') }}" data-src="{{ asset('/frontend/img/players/Thierry-Henry_01_RGB.png') }}" data-retina="{{ asset('/frontend/img/players/Thierry-Henry_01_RGB.png') }}" alt="Virgil Van">
-            </div>
-            <div class="pl-img-item" data-aos="fade-left" data-aos-delay="1000" data-aos-duration="500" data-aos-disable="phone">
-                <img class="lazyload" src="{{ asset('/frontend/img/players/Ryan-Giggs_01_RGB.png') }}" data-src="{{ asset('/frontend/img/players/Ryan-Giggs_01_RGB.png') }}" data-retina="{{ asset('/frontend/img/players/Ryan-Giggs_01_RGB.png') }}" alt="Son Heung Min">
-            </div>
-        </div>
-
-        <div class="shape-layer">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608.61 580">
-                <polygon class="shear-shape is-secondary" points="383.53 580 608.61 0 225.08 0 0 580 383.53 580"/>
-            </svg>
-        </div>
-
-        <div class="hero-block" data-aos="zoom-in-up" data-aos-offset="40">
-            <h1 class="hero-title text-center">The</br>original</br>since</br>1991</h1>
-        </div>
+<header class="ft-hero ft-hero-sm">
+    <div class="container text-center">
+        <h1>The original since 1991</h1>
     </div>
-</section>
+</header>
 <section>
     <div class="container-fluid">
         <div class="row justify-content-center justify-content-lg-around">
@@ -65,18 +45,17 @@
             <div class="col-md-6 col-xl-6">
                 <div class="img-combo" data-aos="fade-left" data-aos-delay="15">
                     <div class="img-wrapper is-newspaper" data-aos="fade-left" data-aos-delay="25">
-                        <img class="lazyload section-img-wide" src="{{ asset('/frontend/img/other/Early-Days.png')}}" data-src="{{ asset('/frontend/img/other/Early-Days.png')}}" data-retina="{{ asset('/frontend/img/other/Early-Days.png')}}" alt="">
+                        <div class="ft-photo">
+                            <img class="lazyload section-img-wide" src="{{ asset('/frontend/img/other/Early-Days.png')}}" data-src="{{ asset('/frontend/img/other/Early-Days.png')}}" data-retina="{{ asset('/frontend/img/other/Early-Days.png')}}" alt="">
+                        </div>
                     </div>
                     <div class="img-wrapper is-radio">
-                        <img class="lazyload section-img-wide" src="{{ asset('/frontend/img/other/FL_About_Early-Days_Radio.png')}}" data-src="{{ asset('/frontend/img/other/FL_About_Early-Days_Radio.png')}}" data-retina="{{ asset('/frontend/img/other/FL_About_Early-Days_Radio.png')}}" alt="">
+                        <div class="ft-photo">
+                            <img class="lazyload section-img-wide" src="{{ asset('/frontend/img/other/FL_About_Early-Days_Radio.png')}}" data-src="{{ asset('/frontend/img/other/FL_About_Early-Days_Radio.png')}}" data-retina="{{ asset('/frontend/img/other/FL_About_Early-Days_Radio.png')}}" alt="">
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="shape-layer left-col-shape-layer-1 parallax bm-multiply" data-paroller-factor="0.3"  data-paroller-factor-xs="0.3"  data-paroller-factor-sm="0.3"  data-paroller-type="foreground"  data-paroller-direction="horizontal">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608.61 580">
-                <polygon class="shear-shape is-secondary" points="383.53 580 608.61 0 225.08 0 0 580 383.53 580"/>
-            </svg>
         </div>
 
     </div>
@@ -87,13 +66,19 @@
             <div class="col-md-6 col-xl-7 order-last order-md-first" data-aos="fade-right">
                 <div class="img-combo">
                     {{-- <div class="img-wrapper is-people">
-                        <img class="lazyload section-img-wide" src="{{ asset('/frontend/img/other/Baddiel-&-Skinner_01.png')}}" data-src="{{ asset('/frontend/img/other/Baddiel-&-Skinner_01.png')}}" data-retina="{{ asset('/frontend/img/other/Baddiel-&-Skinner_01.png')}}" alt="">
+                        <div class="ft-photo">
+                            <img class="lazyload section-img-wide" src="{{ asset('/frontend/img/other/Baddiel-&-Skinner_01.png')}}" data-src="{{ asset('/frontend/img/other/Baddiel-&-Skinner_01.png')}}" data-retina="{{ asset('/frontend/img/other/Baddiel-&-Skinner_01.png')}}" alt="">
+                        </div>
                     </div>
                     <div class="img-wrapper is-mac">
-                        <img class="lazyload section-img-wide" src="{{ asset('/frontend/img/other/About_IMac-G3_01.png')}}" data-src="{{ asset('/frontend/img/other/About_IMac-G3_01.png')}}" data-retina="{{ asset('/frontend/img/other/About_IMac-G3_01.png')}}" alt="">
+                        <div class="ft-photo">
+                            <img class="lazyload section-img-wide" src="{{ asset('/frontend/img/other/About_IMac-G3_01.png')}}" data-src="{{ asset('/frontend/img/other/About_IMac-G3_01.png')}}" data-retina="{{ asset('/frontend/img/other/About_IMac-G3_01.png')}}" alt="">
+                        </div>
                     </div> --}}
                     <div class="img-wrapper is-people-width-mac">
-                        <img class="lazyload section-img-wide" src="{{ asset('/frontend/img/other/Baddiel-&-Skinner_01-Mac.png')}}" data-src="{{ asset('/frontend/img/other/Baddiel-&-Skinner_01-Mac.png')}}" data-retina="{{ asset('/frontend/img/other/Baddiel-&-Skinner_01-Mac.png')}}" alt="">
+                        <div class="ft-photo">
+                            <img class="lazyload section-img-wide" src="{{ asset('/frontend/img/other/Baddiel-&-Skinner_01-Mac.png')}}" data-src="{{ asset('/frontend/img/other/Baddiel-&-Skinner_01-Mac.png')}}" data-retina="{{ asset('/frontend/img/other/Baddiel-&-Skinner_01-Mac.png')}}" alt="">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -119,11 +104,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="shape-layer ml-5 right-col-shape-layer-1 parallax bm-multiply" data-paroller-factor="-0.3"  data-paroller-factor-xs="0.3"  data-paroller-factor-sm="0.3"  data-paroller-type="foreground"  data-paroller-direction="horizontal">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608.61 580">
-                <polygon class="shear-shape is-secondary" points="383.53 580 608.61 0 225.08 0 0 580 383.53 580"/>
-            </svg>
         </div>
 
     </div>
@@ -156,13 +136,10 @@
                 </div>
             </div>
             <div class="col-md-6 col-xl-6" data-aos="fade-left">
-                <img class="lazyload section-img" src="{{ asset('/frontend/img/other/Android-Mobile_01.png')}}" data-src="{{ asset('/frontend/img/other/Android-Mobile_01.png')}}" data-retina="{{ asset('/frontend/img/other/Android-Mobile_01.png')}}" alt="">
+                <div class="ft-photo">
+                    <img class="lazyload section-img" src="{{ asset('/frontend/img/other/Android-Mobile_01.png')}}" data-src="{{ asset('/frontend/img/other/Android-Mobile_01.png')}}" data-retina="{{ asset('/frontend/img/other/Android-Mobile_01.png')}}" alt="">
+                </div>
             </div>
-        </div>
-        <div class="shape-layer ml-5 right-col-shape-layer-2 parallax bm-multiply" data-paroller-factor="0.3"  data-paroller-factor-xs="0.3"  data-paroller-factor-sm="0.3"  data-paroller-type="foreground"  data-paroller-direction="horizontal">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608.61 580">
-                <polygon class="shear-shape is-secondary" points="383.53 580 608.61 0 225.08 0 0 580 383.53 580"/>
-            </svg>
         </div>
 
     </div>

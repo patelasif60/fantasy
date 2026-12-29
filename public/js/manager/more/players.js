@@ -332,13 +332,27 @@ var MorePlayers = function() {
         $( initInsOutPlayersDataTable.table().header() ).addClass('thead-dark table-dark-header');
     };
 
+    // Pages without a given table never create it, so there is nothing to reload.
+    var reloadTable = function (table) {
+        if (table && table.ajax) {
+            table.ajax.reload();
+        }
+    };
+
     var initPlayerFilters = function () {
         $(document).on('change','.js-player-filter-form select',function(e){
             e.preventDefault();
-            initHallOfFameDataTable.ajax.reload();
-            divisionPlayersDatatable.ajax.reload();
-            initInsOutPlayersDataTable.ajax.reload();
+            reloadTable(initHallOfFameDataTable);
+            reloadTable(divisionPlayersDatatable);
+            reloadTable(initInsOutPlayersDataTable);
         });
+    };
+
+    // The Player List page has no Players tab to click, so its table loads straight away.
+    var initPlayerListPage = function () {
+        if ($('table.manager-teams-list-table').length && ! $('#players-tab').length) {
+            initDivisionPlayersDataTable();
+        }
     };
      
     var readDivisionPlayersFilters = function() {
@@ -677,6 +691,7 @@ var MorePlayers = function() {
             playerDetailPopup();
             initPlayerFilters();
             playerTabClick();
+            initPlayerListPage();
             initInsOut();
             initCarousel();
         }

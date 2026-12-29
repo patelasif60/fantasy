@@ -19,12 +19,13 @@
         <link rel="stylesheet" href="{{ asset('themes/codebase/js/plugins/select2/css/select2.min.css') }}">
 {{--        <link rel="stylesheet" href="{{ asset('themes/codebase/js/plugins/select2/select2-bootstrap.min.css') }}">--}}
         <link rel="stylesheet" href="{{ asset('themes/codebase/js/plugins/sweetalert2/sweetalert2.min.css') }}">
-        <link rel="stylesheet" id="css-main" href="{{ asset('css/admin/main.css') }}">
+        <link rel="stylesheet" id="css-main" href="{{ asset('theme/css/site-admin.css') }}">
         @stack('page-styles')
+        @include('partials.theme.styles')
 
     </head>
-    <body>
-        <div id="page-loader" class="bg-gd-sea show"></div>
+    <body class="ft ft-admin">
+        <div id="page-loader" class="show"></div>
         <div id="page-container" class="sidebar-o enable-page-overlay side-scroll page-header-modern main-content-boxed">
 
             @include('partials.admin.sidebar')

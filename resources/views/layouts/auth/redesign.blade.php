@@ -8,11 +8,16 @@
     <head>
         @include('partials.auth.head')
     </head>
-    <body class="fl-bg">
-        <div class="header">
-            @stack('header-content')
+    <body class="ft ft-app ft-plain">
+        <div class="main-panel">
+        @include('partials.theme.logo', ['class' => 'ft-logo-top'])
+        <div class="ft-top">
+            <div class="header">
+                @stack('header-content')
+            </div>
         </div>
 
+        <div class="content">
         <div class="swap-content">
             @stack('swap-content')
         </div>
@@ -21,6 +26,8 @@
             <div class="container">
                 @yield('content')
             </div>
+        </div>
+        </div>
         </div>
 
         @stack('footer-content')

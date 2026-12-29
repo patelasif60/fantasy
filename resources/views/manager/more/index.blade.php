@@ -6,7 +6,7 @@
             <div class="col-12">
                 <ul class="top-navigation-bar">
                     <li></li>
-                    <li class="has-dropdown cursor-pointer"> {{ config('app.name') }}</li>
+                    <li class="has-dropdown cursor-pointer"> More</li>
                     <li class="text-right"></li>
                 </ul>
             </div>

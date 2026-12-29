@@ -8,7 +8,7 @@
     <head>
         @include('public-website.partials.head')
     </head>
-    <body>
+    <body class="ft ft-web">
 
         <div id="jsIsIE" class="bg-secondary incompatible-browser-alert js-isIE p-2 text-center w-auto">
             <strong>Please note that this website is not compatible with Internet Explorer. Please use another web browser.</strong>
@@ -23,6 +23,7 @@
         @stack('modals')
 
         <script async src="{{ mix('/frontend/js/app.js')}}"></script>
+        <script src="{{ asset('theme/js/theme.js') }}"></script>
         @stack('plugin-scripts')
 
         @stack('page-scripts')

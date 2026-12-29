@@ -19,8 +19,8 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <!-- Stylesheets -->
 @stack('plugin-styles')
-<link rel="stylesheet" id="css-main" href="{{ asset('/assets/frontend/css/app.css') }}">
-<link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700|Roboto:300,400,700" rel="stylesheet">
+<link rel="stylesheet" id="css-main" href="{{ asset('theme/css/site-app.css') }}">
+@include('partials.theme.styles')
 <!-- You can include a specific file from css/themes/ folder to alter the default color theme of the template. eg: -->
 <!-- <link rel="stylesheet" id="css-theme" href="assets/css/themes/flat.min.css"> -->
 <!-- END Stylesheets -->

@@ -9,17 +9,29 @@
         <link rel="stylesheet" href="{{ asset('themes/codebase/js/plugins/sweetalert2/sweetalert2.min.css') }}">
         @include('partials.auth.head')
     </head>
-    <body class="fl-bg">
-        <div class="header">
-            @stack('header-content')
+    <body class="ft ft-app @guest ft-plain @endguest">
+        @auth
+            @php($menuItems = app(\App\Support\ManagerMenu::class)->items($division ?? null))
+            @include('partials.manager.side-menu')
+        @endauth
+
+        <div class="main-panel">
+        @guest
+            @include('partials.theme.logo', ['class' => 'ft-logo-top'])
+        @endguest
+        <div class="ft-top">
+            @auth
+                <button type="button" class="ft-menu-button js-menu-open" aria-label="Open menu" aria-controls="side-menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+            @endauth
+            <div class="header">
+                @stack('header-content')
+            </div>
         </div>
 
+        <div class="content">
         <div class="swap-content">
             @stack('swap-content')
         </div>
-        @auth
-        @include('partials.manager.sidebar-menu')
-        @endauth
 
         <div class="body">
             <div class="container">
@@ -38,6 +50,8 @@
                 @include('flash::custom-message')
                 @yield('content')
             </div>
+        </div>
+        </div>
         </div>
 
         @stack('footer-content')
@@ -60,6 +74,7 @@
         @routes
         <script src="{{ asset('js/manager/realtime.js') }}"></script>
         <script src="{{ asset('js/manager/global.js')}}"></script>
+        <script src="{{ asset('theme/js/theme.js') }}"></script>
         @stack('page-scripts')
         @include('partials.google_analytics')
         @include('partials.facebook_pixel')

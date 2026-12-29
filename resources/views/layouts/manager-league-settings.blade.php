@@ -4,29 +4,14 @@
     <div class="container">
         <div class="row">
             <div class="col-12">
-                <div class="dashboard-navigation-bar">
-                    <div class="row align-items-center no-gutters">
-                        <div class="col-md-4 col-lg-3">
-                            <ul class="top-navigation-bar">
-                                <li>
-                                    <a href="{{ route('manage.division.settings', ['division' => $division ]) }}" class="d-block d-md-none"><span><i class="fas fa-chevron-left pr-2"></i></span>Back</a>
-                                    <a href="{{ route('manage.division.info', ['division' => $division ]) }}" class="d-none d-md-block"><span><i class="fas fa-chevron-left pr-2"></i></span>Back</a>
-                                </li>
-                                <li class="text-center">Settings</li>
-                                <li>
-                                    <div class="d-md-none">@yield('page-action', '')</div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="col-md-8 col-lg-9 d-none d-md-block">
-                            <ul class="px-md-4 top-navigation-bar">
-                                <li></li>
-                                <li>@yield('page-name', 'League Settings')</li>
-                                <li>@yield('page-action')</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+                <ul class="top-navigation-bar">
+                    <li>
+                        <a href="{{ route('manage.division.settings', ['division' => $division ]) }}" class="d-md-none"><span><i class="fas fa-chevron-left pr-2"></i></span>Back</a>
+                        <a href="{{ route('manage.division.info', ['division' => $division ]) }}" class="d-none d-md-inline-flex"><span><i class="fas fa-chevron-left pr-2"></i></span>Back</a>
+                    </li>
+                    <li>@yield('page-name', 'League Settings')</li>
+                    <li>@yield('page-action')</li>
+                </ul>
             </div>
         </div>
     </div>
