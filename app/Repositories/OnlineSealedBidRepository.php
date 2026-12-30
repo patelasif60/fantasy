@@ -92,7 +92,7 @@ class OnlineSealedBidRepository
                         $query->select('id')
                         ->from('fixtures')
                         ->where('competition', CompetitionEnum::PREMIER_LEAGUE)
-                        ->where('season_id', Season::getPreviousSeason());
+                        ->where('season_id', Season::getStatsSeason());
                     });
         })->leftJoin('fixtures', function ($join) {
             $join->on('fixtures.id', '=', 'fixture_stats_for_stats.fixture_id');

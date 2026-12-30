@@ -86,12 +86,9 @@ class InsOutDataTable extends DataTable
      */
     public function query(PlayerContract $model)
     {
-        // $season = Season::find(Season::getLatestSeason());
-        // $seasonStartDate = $season ? $season->start_at : now();
-
-        //For this static date check this tikcets
-        //https://aecordigital.assembla.com/spaces/fantasyleague/tickets/realtime_cardwall?ticket=1517
-        $seasonStartDate = '2020-09-01';
+        // Contracts from the season's first day are the squads it began with, later ones are new arrivals
+        $season = Season::find(Season::getLatestSeason());
+        $seasonStartDate = $season ? $season->start_at : now();
         $division = request('division');
 
         $players = DB::table('player_contracts AS pc')

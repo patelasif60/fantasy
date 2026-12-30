@@ -53,7 +53,7 @@ class AuctionRepository
                     function ($query) {
                         $query->select('id')
                         ->from('fixtures')
-                        ->where('season_id', Season::getPreviousSeason());
+                        ->where('season_id', Season::getStatsSeason());
                     });
             })
                 ->leftJoin('fixtures', function ($join) {
@@ -88,7 +88,7 @@ class AuctionRepository
                             $query->select('id')
                             ->from('fixtures')
                             ->where('competition', CompetitionEnum::PREMIER_LEAGUE)
-                            ->where('season_id', Season::getPreviousSeason());
+                            ->where('season_id', Season::getStatsSeason());
                         });
         })
             ->leftJoin('fixtures', function ($join) {
@@ -105,7 +105,7 @@ class AuctionRepository
                   })
                 ->leftJoin('consumers', 'consumers.id', '=', 'teams.manager_id')
                 ->leftJoin('users', 'users.id', '=', 'consumers.user_id')
-                ->selectRaw('players.id,players.first_name as player_first_name,players.last_name as player_last_name,players.short_code as player_short_code,clubs.id as club_id,clubs.name as club_name,player_contracts.position,REPLACE(REPLACE(player_contracts.position,"Centre-back (CB)","Defender (DF)"),"Full-back (FB)","Defender (DF)") as merge_positions,teams.id as team_id,teams.name as team_name,users.first_name as user_first_name,users.last_name as user_last_name,transfers.transfer_value as bid,clubs.short_code,team_player_contracts.id as team_player_contract_id,SUM(fixture_stats_for_stats.goal) as total_goal,SUM(fixture_stats_for_stats.assist) as total_assist,SUM(fixture_stats_for_stats.goal_conceded) as total_goal_against,SUM(fixture_stats_for_stats.clean_sheet) as total_clean_sheet,SUM(IF(fixture_stats_for_stats.appearance >= 45 , 1, 0)) as total_game_played')
+                ->selectRaw('players.id,players.first_name as player_first_name,players.last_name as player_last_name,players.short_code as player_short_code,clubs.id as club_id,clubs.name as club_name,player_contracts.position,REPLACE(REPLACE(player_contracts.position,"Centre-back (CB)","Defender (DF)"),"Full-back (FB)","Defender (DF)") as merge_positions,teams.id as team_id,teams.name as team_name,users.first_name as user_first_name,users.last_name as user_last_name,transfers.transfer_value as bid,clubs.short_code,team_player_contracts.id as team_player_contract_id,SUM(fixture_stats_for_stats.goal) as total_goal,SUM(fixture_stats_for_stats.assist) as total_assist,SUM(fixture_stats_for_stats.goal_conceded) as total_goal_against,SUM(fixture_stats_for_stats.clean_sheet) as total_clean_sheet,SUM(IF(fixture_stats_for_stats.appearance >= 45 , 1, 0)) as total_game_played,SUM(fixture_stats_for_stats.own_goal) as total_own_goal,SUM(fixture_stats_for_stats.red_card) as total_red_card,SUM(fixture_stats_for_stats.yellow_card) as total_yellow_card,SUM(fixture_stats_for_stats.penalty_missed) as total_penalty_missed,SUM(fixture_stats_for_stats.penalty_save) as total_penalty_saved,SUM(fixture_stats_for_stats.goalkeeper_save DIV 5) as total_goalkeeper_save,SUM(fixture_stats_for_stats.club_win) as total_club_win')
                 ->whereNotNull('players.short_code')
                 ->where('clubs.is_premier', true);
         if (Arr::has($data, 'position') && Arr::get($data, 'position')) {

@@ -479,7 +479,8 @@ var Players = function() {
     }
 
     var isMobileScreen = function() {
-        window.innerWidth <= 800 ? true : false;
+        // the page has its own column for the list from 992 pixels (Bootstrap's "lg")
+        return window.innerWidth < 992;
     }
 
     return {

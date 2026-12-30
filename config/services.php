@@ -54,6 +54,10 @@ return [
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
         'redirect' => config('app.url').'/auth/google/callback',
     ],
+    // Football data: clubs, players and fixtures
+    'sportmonks' => [
+        'token' => env('SPORTMONKS_API_TOKEN'),
+    ],
     // Firebase service account used for push notifications
     'fcm' => [
         'project_id' => env('FCM_PROJECT_ID'),

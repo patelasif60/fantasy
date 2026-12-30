@@ -233,6 +233,8 @@ body.cu{margin:0;padding:0;background:#fff!important;color:var(--ink);font:400 1
 .cu .table a{color:var(--ink);font-weight:650;text-decoration:none}.cu .table a:hover{text-decoration:underline;text-underline-offset:3px}
 .cu .table .league-crest,.cu .table .tshirt,.cu .table .league-crest img{border-radius:0;background-color:transparent}
 .cu .table-responsive{overflow-x:auto;scrollbar-width:thin}
+/* player list of the auction: every column fits on a phone */
+@media(max-width:700px){.cu .table.has-player-short-code thead th,.cu .table.has-player-short-code tbody td{padding-inline:4px!important;font-size:14px}.cu .table.has-player-short-code thead th{font-size:12px}.cu .table.has-player-short-code thead th::before,.cu .table.has-player-short-code thead th::after{display:none!important}.cu .table.has-player-short-code :is(th,td):first-child{padding-left:12px!important}.cu .table.has-player-short-code :is(th,td):last-child{padding-right:12px!important}.cu .table.has-player-short-code td:nth-child(2){white-space:normal}.cu .table.has-player-short-code .custom-badge{min-width:0;width:auto;padding-inline:6px}}
 .cu .dataTables_wrapper .dataTables_info,.cu .dataTables_length,.cu .dataTables_filter{color:var(--soft);font-size:15px}
 .cu .pagination{gap:4px;flex-wrap:wrap}.cu .page-item .page-link{display:grid;place-items:center;min-width:42px;min-height:42px;margin:0;padding:0 12px;border:0;border-radius:99px;background:none;color:var(--ink);font-weight:650}.cu .page-item .page-link:hover{background:var(--tint2)}.cu .page-item.active .page-link{background:var(--deep)!important;color:#fff!important}.cu .page-item.disabled .page-link{color:#9a92a3}
 

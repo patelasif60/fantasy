@@ -37,6 +37,17 @@ class Season extends Model
         return self::getSeasonByOffset(1);
     }
 
+    /**
+     * The season whose games and points are shown next to a player: this season
+     * as soon as its first match is played, and last season until then.
+     */
+    public static function getStatsSeason()
+    {
+        $latest = self::getLatestSeason();
+
+        return self::find($latest)->firstFixturePlayed() ? $latest : self::getPreviousSeason();
+    }
+
     public static function getSeasonByOffset($offset = 0)
     {
         return self::orderBy('start_at', 'DESC')->offset($offset)->limit(1)->first()->id;
