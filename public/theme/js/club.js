@@ -37,7 +37,7 @@ const CUPPED = k => `<div class="cupart"><div class="ck1">${their(0)}</div>${cup
 const ART = {
     cup: () => CUPPED('cup'), ears: () => CUPPED('ears'), vase: () => CUPPED('vase'), shield: () => CUPPED('shield'),
     versus: () => `<div class="cupart vs"><div class="ck1">${own()}</div><b>v</b><div class="ck2">${their(0)}</div></div>`,
-    pegs: () => `<div class="room pg3">${peg('You', own(), '', CLUB.badge)}${peg(other(0).manager, their(0), '', other(0).badge)}${peg(other(1).manager, their(1), '', other(1).badge)}<div class="bench"></div></div>`,
+    pegs: () => `<div class="room pg3"><div class="lockers owl-carousel">${peg('You', own(), '', CLUB.badge)}${Array.from({ length: Math.max(2, others.length) }, (_, i) => peg(other(i).manager, their(i), '', other(i).badge)).join('')}</div><div class="bench"></div></div>`,
     players: () => `<div class="row1">${[['AVL', '9'], ['LIV', '11'], ['MCI', '8'], ['CRY', '6'], ['NEW', '2']].map(([c, n]) => real(c, n)).join('')}</div>`,
     swap: () => `<div class="cupart sw1"><div class="ck1">${real('TOT', '7')}</div>${SWAP}<div class="ck2">${real('CHE', '10')}</div></div>`,
     env: () => `<div class="fan">${[-12, 0, 11].map((r, i) => `<div style="--r:${r}deg"><span>${i === 1 ? FLKit.team(CLUB.shirt) : small(i ? 1 : 0)}</span></div>`).join('')}</div>`,
@@ -48,16 +48,34 @@ const ART = {
     talk: () => `<div class="talk"><div>${small(0)}<p>Still top. Just saying.</p></div><div class="me">${FLKit.team(CLUB.shirt)}<p>Enjoy it while it lasts.</p></div></div>`,
     pack: () => `<div class="sheets">${['Player list', 'Team sheet', 'Bid sheet'].map((t, i) => `<div style="--r:${[-8, 2, 10][i]}deg"><b>${t}</b>${'<i></i>'.repeat(7)}</div>`).join('')}</div>`,
 };
-$$('[data-art]').forEach(el => { if (ART[el.dataset.art]) el.innerHTML = ART[el.dataset.art](); });
+
+/* the pegs of a league slide sideways, so every team can be seen. Without Owl Carousel they can still be scrolled */
+const PHONE = matchMedia('(max-width:1000px)'), CALM = matchMedia('(prefers-reduced-motion:reduce)');
+const ARROW = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const slide = el => {
+    const row = $('.lockers', el), jq = window.jQuery;
+    if (!row || !jq || !jq.fn.owlCarousel) return;
+    const more = row.children.length > 3, move = more && !CALM.matches;
+    jq(row).owlCarousel({ items: 3, loop: more, nav: more, dots: false, mouseDrag: more, touchDrag: more, navText: [ARROW('M15 5l-7 7 7 7'), ARROW('M9 5l7 7-7 7')], smartSpeed: CALM.matches ? 0 : 600, autoplay: move, autoplayTimeout: 4000, autoplayHoverPause: true });
+    if (!more) return;
+    el.removeAttribute('aria-hidden'); el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Teams in your league');
+    $$('.owl-nav button', row).forEach((b, i) => { b.removeAttribute('role'); b.setAttribute('aria-label', i ? 'Next teams' : 'Previous teams'); });
+    $$('.cloned', row).forEach(copy => copy.setAttribute('aria-hidden', 'true'));
+    /* it stops moving by itself as soon as someone uses it */
+    ['click', 'focusin', 'touchstart'].forEach(e => row.addEventListener(e, () => jq(row).trigger('stop.owl.autoplay'), { passive: true }));
+};
+$$('[data-art]').forEach(el => { if (ART[el.dataset.art]) { el.innerHTML = ART[el.dataset.art](); slide(el); } });
 
 /* ---------- dressing rooms ---------- */
 const ROOMS = {
-    /* one peg for every manager in the league */
+    /* one peg for every manager in the league: three rows on a big screen, one on a phone. Each slide is a column */
     league() {
         const teams = CLUB.teams.length ? CLUB.teams : [{ me: true, manager: 'You', shirt: CLUB.shirt, name: CLUB.name, number: CLUB.number }];
-        const cells = teams.slice(0, 9).map(t => peg(t.me ? 'You' : t.manager, FLKit.team(t.shirt, { name: FLKit.word(t.name), num: t.number, big: true }), '', t.badge));
-        while (cells.length < 6 || cells.length % 3) cells.push(peg('', FLKit.team(CLUB.shirt), 'free'));
-        return `<div class="sign"><div>${FLKit.escape(CLUB.league || 'Your league')}</div></div><div class="pegs" style="--n:3">${cells.join('')}</div>`;
+        const cells = teams.map(t => peg(t.me ? 'You' : t.manager, FLKit.team(t.shirt, { name: FLKit.word(t.name), num: t.number, big: true }), '', t.badge));
+        const rows = PHONE.matches ? 1 : cells.length > 6 ? 3 : 2, page = rows * 3;
+        while (cells.length % page) cells.push(peg('', FLKit.team(CLUB.shirt), 'free'));
+        const columns = Array.from({ length: cells.length / rows }, (_, c) => cells.filter((_, i) => Math.floor(i / page) * 3 + i % 3 === c));
+        return `<div class="sign"><div>${FLKit.escape(CLUB.league || 'Your league')}</div></div><div class="pegs lockers owl-carousel">${columns.map(c => `<div class="shelf">${c.join('')}</div>`).join('')}</div>`;
     },
     /* the shirt that is being designed */
     solo: () => `<div class="room solo"><div class="peg you"><div class="plate"><span data-club-badge>${badge(CLUB.badge)}</span><span data-club-name>${FLKit.escape(CLUB.name)}</span></div><div class="hang" data-club-shirt>${own()}</div></div>${BENCH}</div>`,
@@ -68,7 +86,12 @@ const ROOMS = {
     right: () => peg(CLUB.name === 'Your club' ? '' : CLUB.name, own(), 'you') + peg(other(1).manager, their(1)) + BENCH,
 };
 $$('[data-room]').forEach(el => {
-    if (el.dataset.room !== 'around') { el.innerHTML = ROOMS[el.dataset.room](); return; }
+    if (el.dataset.room !== 'around') {
+        const draw = () => { el.innerHTML = ROOMS[el.dataset.room](); slide(el); };
+        draw();
+        if (el.dataset.room === 'league') PHONE.addEventListener('change', draw);
+        return;
+    }
     el.insertAdjacentHTML('beforebegin', ROOMS.left()); el.insertAdjacentHTML('afterend', ROOMS.right());
 });
 $$('[data-shirt]').forEach(el => { el.innerHTML = FLKit.team(el.dataset.shirt, { name: el.dataset.name ? FLKit.word(el.dataset.name) : '', num: el.dataset.num || '', big: !!el.dataset.name }); });

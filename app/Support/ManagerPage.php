@@ -252,7 +252,7 @@ class ManagerPage
 
     protected function teams()
     {
-        $teams = $this->division ? $this->division->divisionTeams()->with('consumer.user', 'media')->take(16)->get() : collect([$this->team])->filter();
+        $teams = $this->division ? $this->division->divisionTeams()->with('consumer.user', 'media')->get() : collect([$this->team])->filter();
         $badges = PredefinedCrest::with('media')->whereIn('id', $teams->pluck('crest_id')->filter())->get()->keyBy('id');
 
         return $teams->map(function ($team) use ($badges) {
