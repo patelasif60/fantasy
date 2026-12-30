@@ -166,7 +166,6 @@
 
 </style>
 
-@include('partials.manager.leagues')
 
 @push('header-content')
 <div class="container">

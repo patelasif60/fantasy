@@ -361,7 +361,7 @@ class ProcupFixtureService
             }
         }
 
-        $teams = $this->repository->getTeams($teams);
+        $teams = $this->repository->getTeams($teams)->keyBy('id');
 
         $response = [];
         foreach ($proCupPhses as $key => $proCupPhse) {

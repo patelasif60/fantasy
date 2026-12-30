@@ -1,11 +1,11 @@
 /*
- * Builds the site's own stylesheets in the theme's colours.
+ * Builds the site's own stylesheets in the colours of the design.
  *
  *   node resources/theme/build.js
  *
  * Run it again after changing the site's Sass files. The originals are only read;
- * the results go to public/theme/css. Hand-written theme styles are in
- * public/theme/css/fantasy.css and are not touched by this script.
+ * the results go to public/theme/css. The hand-written styles are in
+ * public/theme/css/club.css and are not touched by this script. Shirts: see shirts.js.
  */
 const fs = require('fs');
 const path = require('path');
@@ -46,7 +46,20 @@ const moveUrls = (css, file) => css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, 
 });
 
 // Split a declaration block on ";" but not inside brackets or quotes (data: urls contain ";").
-const declarations = body => body.match(/(?:[^;"'(]|"[^"]*"|'[^']*'|\((?:[^()"']|"[^"]*"|'[^']*'|\([^()]*\))*\))+/g) || [];
+function declarations(body) {
+    const out = [''];
+    let depth = 0;
+    let quote = '';
+    for (const c of body) {
+        if (quote) quote = c === quote ? '' : quote;
+        else if (c === '"' || c === "'") quote = c;
+        else if (c === '(') depth++;
+        else if (c === ')') depth--;
+        if (c === ';' && !depth && !quote) out.push('');
+        else out[out.length - 1] += c;
+    }
+    return out.map(d => d.trim()).filter(Boolean);
+}
 
 function changedRules(css) {
     let out = '';
@@ -68,21 +81,27 @@ function changedRules(css) {
             const inner = changedRules(body);
             if (inner) out += `${selector}{\n${inner}}\n`;
         } else if (selector[0] !== '@') {
-            const changed = declarations(body).map(d => d.trim()).filter(Boolean)
-                .map(d => [d, recolor(`x{${d};}`).slice(2, -2).trim()])
-                .filter(([before, after]) => before.replace(/\s/g, '') !== after.replace(/\s/g, ''))
-                .map(([, after]) => after);
+            const before = declarations(body);
+            const after = declarations(recolor(`x{${before.join(';')}}`).slice(2, -1));
+            const changed = after.filter((d, i) => d.replace(/\s/g, '') !== before[i].replace(/\s/g, ''));
             if (changed.length) out += `${selector}{${changed.join(';')}}\n`;
         }
     }
     return out;
 }
 
+// One font for everything, no capitals, and no dark picture behind the pages.
+const FONT = 'Archivo, "Segoe UI", Arial, sans-serif';
+const restyle = css => css.replace(/([^{}]*)\{([^{}]*)\}/g, (match, selector, body) => (/@font-face/.test(selector) ? match : `${selector}{${body
+    .replace(/font-family:\s*[^;]*(TeXGyreHeros|CircularStd|Trump Gothic)[^;]*?(\s*!important)?(?=;|$)/g, (all, name, important) => `font-family: ${FONT}${important || ''}`)
+    .replace(/text-transform:\s*uppercase/g, 'text-transform: none')
+    .replace(/background(-image)?:[^;]*backgroung-dark[^;]*/g, 'background-image: none')}}`));
+
 const NOTE = '@charset "UTF-8";\n/* Made by resources/theme/build.js. Do not edit by hand. */\n';
 fs.mkdirSync(OUT, { recursive: true });
 
 for (const [name, file] of Object.entries(SITE)) {
-    fs.writeFileSync(path.join(OUT, name), NOTE + moveUrls(recolor(read(file)), file));
+    fs.writeFileSync(path.join(OUT, name), NOTE + moveUrls(restyle(recolor(read(file))), file));
 }
 
 fs.writeFileSync(path.join(OUT, 'plugins.css'), NOTE + PLUGINS.map(file => moveUrls(changedRules(read(file)), file)).join(''));

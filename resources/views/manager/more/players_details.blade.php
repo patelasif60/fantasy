@@ -63,12 +63,12 @@
             <table class="table text-center custom-table mb-0">
                 <thead class="thead-dark">
                     <tr>
-                        <th>DATE</th>
+                        <th>Date</th>
                         <th>OPP</th>
                         <th>RES</th>
-                        <th>STATS</th>
-                        <th>POINTS</th>
-                        <th>TEAM</th>
+                        <th>Stats</th>
+                        <th>Points</th>
+                        <th>Team</th>
                     </tr>
                 </thead>
                 <tbody>

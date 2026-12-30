@@ -49,21 +49,21 @@
                                                         @if($divisionUid == 1 && $division->is_legacy == 0)
                                                             @if($package->free_placce_for_new_user == 'Yes')
                                                                 <div class="badge">
-                                                                    {!!  "FREE <small>PER TEAM</small>" !!}
+                                                                    {!!  "FREE <small>per team</small>" !!}
                                                                 </div>
                                                             @else
                                                                 <div class="badge">
-                                                                    {!! $package->price == 0 ? "FREE" : "£".$package->price . " <small>PER TEAM</small>" !!}
+                                                                    {!! $package->price == 0 ? "FREE" : "£".$package->price . " <small>per team</small>" !!}
                                                                 </div>
                                                             @endif
                                                         @else
                                                             <div class="badge">
-                                                                {!! $package->price == 0 ? "FREE" : "£".$package->price . " <small>PER TEAM</small>" !!}
+                                                                {!! $package->price == 0 ? "FREE" : "£".$package->price . " <small>per team</small>" !!}
                                                             </div>
                                                         @endif
                                                     @else
                                                         <div class="badge">
-                                                            {!! $package->price == 0 ? "FREE" : "£".$package->price . " <small>PER TEAM</small>" !!}
+                                                            {!! $package->price == 0 ? "FREE" : "£".$package->price . " <small>per team</small>" !!}
                                                         </div>
                                                     @endif
                                                 </div>

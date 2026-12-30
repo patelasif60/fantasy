@@ -56,7 +56,7 @@
                                         <div class="cta-wrapper text-center">
 
                                             <div class="cta-link-block">
-                                                <div class="badge">{!! $package->price == 0 ? "FREE" : "£".$package->price . " <small>PER TEAM</small>" !!}</div>
+                                                <div class="badge">{!! $package->price == 0 ? "FREE" : "£".$package->price . " <small>per team</small>" !!}</div>
                                             </div>
                                             <div class="cta-link-block">
                                                 <span><i class="fl fl-info"></i></span>

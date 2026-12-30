@@ -67,7 +67,7 @@
                         </div>
                     </div>
                     <div class="form-group row">
-                        <div class="col-6 input-group">
+                        <div class="col-6">
                             <label for="filter-from-date">Date From:</label>
                             <div class="input-group">
                                 <input type="text" 

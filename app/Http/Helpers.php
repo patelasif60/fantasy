@@ -588,6 +588,10 @@ if (! function_exists('player_tshirt')) {
      */
     function player_tshirt($shortCode, $position)
     {
+        if (! request()->is('api/*')) {
+            return \App\Support\Shirt::clubUrl($shortCode);
+        }
+
         $s3Url = config('fantasy.aws_url').'/tshirts/';
 
         if ($position == 'GK') {

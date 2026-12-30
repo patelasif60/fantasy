@@ -1,10 +1,11 @@
-@if ($breadcrumbs->count())
-    <nav class="breadcrumb bg-white push">
-        @foreach ($breadcrumbs as $breadcrumb)
-            @if (!$loop->last)
-                <a class="breadcrumb-item" href="{{ $breadcrumb->url }}">{{ $breadcrumb->title }}</a>
+{{-- The pages above this one. $trail: every step, this page last --}}
+@if ($trail->count() > 1)
+    <nav class="crumbs" aria-label="You are here">
+        @foreach ($trail->slice(0, -1) as $step)
+            @if ($step->url)
+                <a href="{{ $step->url }}">{{ $step->title }}</a>
             @else
-                <span class="breadcrumb-item active">{{ $breadcrumb->title }}</span>
+                <span>{{ $step->title }}</span>
             @endif
         @endforeach
     </nav>

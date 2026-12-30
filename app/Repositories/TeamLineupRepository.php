@@ -2391,16 +2391,11 @@ class TeamLineupRepository
             }
 
             if ($conditions['competition'] == CompetitionEnum::PREMIER_LEAGUE) {
-                $player->week_points = 0;
-                if (isset($allPlayerPoints['current_week'][$player->player_id])
-                    && trim($allPlayerPoints['current_week'][$player->player_id]) != ''
-                    && $allPlayerPoints['current_week'][$player->player_id] > 0) {
-                    $player->week_points = $allPlayerPoints['current_week'][$player->player_id];
-                }
+                $player->week_points = $allPlayerPoints['current_week'][$player->player_id]['total'] ?? 0;
 
                 $player->nextFixture = $this->getNextFixtureData($division, $team, $playerObj, $nxtFixtureStatus, CompetitionEnum::PREMIER_LEAGUE);
             } else {
-                $player->week_points = isset($allPlayerPoints['facup_prev'][$player->player_id]) ? $allPlayerPoints['facup_prev'][$player->player_id] : 0;
+                $player->week_points = $allPlayerPoints['facup_prev'][$player->player_id]['total'] ?? 0;
 
                 $player->nextFixture = $this->getNextFixtureData($division, $team, $playerObj, $nxtFixtureStatus, CompetitionEnum::FA_CUP);
             }

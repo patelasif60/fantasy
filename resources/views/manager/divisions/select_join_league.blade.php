@@ -1,4 +1,10 @@
-@extends('layouts.auth.selection')
+@extends('layouts.manager')
+
+@push('header-content')
+    <ul class="top-navigation-bar">
+        <li><a href="{{ route('landing') }}"><span><i class="fas fa-chevron-left mr-2"></i></span>Back</a></li>
+    </ul>
+@endpush
 
 @section('content')
 

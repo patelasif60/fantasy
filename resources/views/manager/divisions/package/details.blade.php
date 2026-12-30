@@ -24,7 +24,7 @@
                     </tr>
                 </tbody>
             </table>
-            <h7 class="font-weight-bold">LEAGUE</h7>
+            <h7 class="font-weight-bold">League</h7>
             <table class="border point-settings table">
                 <tbody>
                     <tr>
@@ -35,7 +35,7 @@
                     </tr>
                 </tbody>
             </table>
-            <h7 class="font-weight-bold">AUCTION</h7>
+            <h7 class="font-weight-bold">Auction</h7>
             <table class="border point-settings table">
                 <tbody>
                     <tr>
@@ -66,7 +66,7 @@
                     </tr>
                 </tbody>
             </table>
-            <h7 class="font-weight-bold">RULES</h7>
+            <h7 class="font-weight-bold">Rules</h7>
             <table class="border point-settings table">
                 <tbody>
                     <tr>
@@ -125,7 +125,7 @@
                     </tr>
                 </tbody>
             </table>
-            <h7 class="font-weight-bold">TEAM CHANGES</h7>
+            <h7 class="font-weight-bold">Team changes</h7>
             <table class="border point-settings table">
                 <tbody>
                     <tr>
@@ -193,7 +193,7 @@
                     </tr>
                 </tbody>
             </table>
-            <h7 class="font-weight-bold">EXTRA COMPS / PRIZES</h7>
+            <h7 class="font-weight-bold">Extra cups and prizes</h7>
             <table class="border point-settings table">
                 <tbody>
                     <tr>
@@ -234,7 +234,7 @@
                     </tr>
                 </tbody>
             </table>
-            <h7 class="font-weight-bold">LEAGUE MANAGEMENT</h7>
+            <h7 class="font-weight-bold">League management</h7>
             <table class="border point-settings table">
                 <tbody>
                     <tr>

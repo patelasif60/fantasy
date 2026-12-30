@@ -4,7 +4,6 @@
     <script type="text/javascript" src="{{ asset('js/manager/divisions/payment/team_selection.js')}}"></script>
 @endpush
 
-@include('partials.manager.leagues')
 
 @push('header-content')
     <div class="container">

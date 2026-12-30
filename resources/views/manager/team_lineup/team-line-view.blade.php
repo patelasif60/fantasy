@@ -39,7 +39,7 @@
                         <div class="col-12 is-sticky" id="lineUp-Details">
                             <ul class="nav nav-pills nav-justified theme-tabs theme-tabs-secondary" id="pills-tab" role="tablist">
                                 <li class="nav-item">
-                                    <a class="nav-link active" id="Lineup-tab" data-toggle="pill" href="#Lineup" role="tab" aria-controls="Lineup" aria-selected="true">Lineup</a>
+                                    <a class="nav-link active" id="Lineup-tab" data-toggle="pill" href="#Lineup" role="tab" aria-controls="Lineup" aria-selected="true">Line-up</a>
                                 </li>
                             </ul>
                         </div>

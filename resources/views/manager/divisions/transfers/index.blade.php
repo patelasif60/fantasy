@@ -1,5 +1,4 @@
 @extends('layouts.manager')
-@include('partials.manager.leagues')
 @push('header-content')
     <div class="container">
         <div class="row">
@@ -32,7 +31,7 @@
                                 <li>
                                     <div class="list-element">
                                         <a href="{{ route('manage.teams.budget',['division' => $division]) }}#" class="has-stepper">
-                                            <span class="has-icon">TEAM BUDGETS AND QUOTAS</span>
+                                            <span class="has-icon">Team budgets and quotas</span>
                                         </a>
                                     </div>
                                 </li>
@@ -84,7 +83,7 @@
                         @endcan
                         @if(config('fantasy.swap_feature_live') == 'true' && $allowWeekendSwap)
                             @can('ownLeagues',$division)
-                                <a href="{{ route('manage.transfer.swap', ['division' => $division]) }}" class="btn btn-secondary btn-block">SWAP DEALS</a>
+                                <a href="{{ route('manage.transfer.swap', ['division' => $division]) }}" class="btn btn-secondary btn-block">Swap deals</a>
                             @endcan
                         @endif
                     </div>

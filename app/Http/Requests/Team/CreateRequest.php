@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Team;
 
+use App\Support\Shirt;
 use App\Traits\Fileuploader\HasImageCrop;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -28,25 +29,10 @@ class CreateRequest extends FormRequest
     public function rules()
     {
         return [
-            'crest_id' => Rule::requiredIf(function () {
-                return $this->get('fileuploader-list-crest') == '';
-            }),
-            'crest' => Rule::requiredIf(function () {
-                return $this->has('crest') && ($this->get('crest_id') == '' || $this->get('crest_id') == null);
-            }),
-        ];
-    }
-
-    /**
-     * Get the error messages for the defined validation rules.
-     *
-     * @return array
-     */
-    public function messages()
-    {
-        return [
-            'crest_id.required' => 'Select team badge or upload your own badge',
-            'crest.required'  => 'Select team badge or upload your own badge',
+            // the shirt is the team's picture, so a badge is optional
+            'crest_id' => 'nullable|integer|exists:predefined_crests,id',
+            'crest' => 'nullable|image',
+            'shirt' => ['nullable', Rule::in(Shirt::all())],
         ];
     }
 }

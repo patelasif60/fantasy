@@ -1,4 +1,4 @@
-@extends('layouts.auth.redesign')
+@extends('layouts.auth.selection')
 
 @push('header-content')
     @include('partials.auth.header', ['title' => "Set password"])
@@ -22,7 +22,7 @@
                     <div class="auth-card">
                         <div class="auth-card-body">
                             <div class="row mb-100">
-                                <div class="col-12 text-white">
+                                <div class="col-12">
                                     <form class="js-reset-form" action="{{ route('auth.users.admin.invitation.accept', ['token' => $token]) }}" method="POST">
                                         @csrf
                                         <div class="form-group{{ $errors->has('email') ? ' is-invalid' : '' }}">
@@ -65,7 +65,7 @@
                                             <button type="submit" class="btn btn-primary btn-block">Set up password</button>
                                         </div>
                                         <div class="text-center f-12">
-                                            By clicking “Create account”, you agree to our <a href="#" data-toggle="modal" data-target="#modal-terms" class="text-white">terms of service</a> and <a href="#" data-toggle="modal" data-target="#modal-terms" class="text-white">privacy statement</a>.
+                                            By clicking “Create account”, you agree to our <a href="#" data-toggle="modal" data-target="#modal-terms">terms of service</a> and <a href="#" data-toggle="modal" data-target="#modal-terms">privacy statement</a>.
                                         </div>
                                     </form>
                                 </div>

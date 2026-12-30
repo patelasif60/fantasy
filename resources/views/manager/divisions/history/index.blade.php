@@ -5,7 +5,7 @@ Hall of Fame
 @endsection
 
 @section('page-action')
-    <a href="{{ route('manage.division.history.create',['division' => $division ]) }}"><span><i class="fas fa-plus"></i></span></a>
+    <a href="{{ route('manage.division.history.create',['division' => $division ]) }}"><span><i class="fas fa-plus"></i></span> Add a past winner</a>
 @endsection
 
 @section('right')

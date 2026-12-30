@@ -1,19 +1,9 @@
 /*
- * Turns the colours of an existing stylesheet into the theme's colours.
+ * Turns the colours of an existing stylesheet into the site's light design.
+ * The old site was dark blue with white text and green buttons. Here the page is white,
+ * and the buttons use the colours of the manager's own team (the CSS variables in club.css).
  * Sizes, positions and everything else stay as they are.
  */
-const THEME = {
-    page: [30, 30, 47],
-    card: [39, 41, 61],
-    cardLight: [50, 53, 80],
-    cardLighter: [58, 61, 92],
-    line: [255, 255, 255, 0.1],
-    text: [255, 255, 255],
-    muted: [154, 154, 176],
-    accent: [0, 201, 154],
-    blue: [29, 140, 248],
-};
-
 const COLOUR = /#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|rgba?\([^)]*\)|\b(white|black)\b(?![-\w])/gi;
 
 function parse(text) {
@@ -36,63 +26,77 @@ function toHsl([r, g, b]) {
     const range = max - min;
     if (!range) return [0, 0, light];
     const saturation = range / (1 - Math.abs(2 * light - 1));
-    let hue = max === r ? ((g - b) / range + 6) % 6 : max === g ? (b - r) / range + 2 : (r - g) / range + 4;
+    const hue = max === r ? ((g - b) / range + 6) % 6 : max === g ? (b - r) / range + 2 : (r - g) / range + 4;
     return [hue * 60, saturation, light];
 }
 
-function write(colour, alpha = 1) {
-    const opacity = colour.length > 3 ? colour[3] * alpha : alpha;
-    const rgb = colour.slice(0, 3).join(', ');
-    return opacity >= 1 ? `rgb(${rgb})` : `rgba(${rgb}, ${+opacity.toFixed(3)})`;
+const fade = (colour, alpha) => (alpha >= 1 ? colour : `color-mix(in srgb, ${colour} ${Math.round(alpha * 100)}%, transparent)`);
+
+// what a colour means on the old site
+function meaning([r, g, b]) {
+    const [hue, saturation, light] = toHsl([r, g, b]);
+    if (hue > 228 && hue < 252) return ['grey', light];
+    if (hue > 95 && hue < 175 && saturation > 0.25) return ['team', light];
+    if (hue > 175 && hue <= 228 && saturation > 0.4 && light > 0.25 && light < 0.93) return ['team', light];
+    if (saturation > 0.35 && light > 0.12 && light < 0.95) return [hue < 22 || hue > 335 ? 'red' : hue < 75 ? 'amber' : 'other', light];
+    return ['grey', light];
 }
 
-function convert(token, kind) {
-    const [r, g, b, alpha] = parse(token);
-    const [hue, saturation, light] = toHsl([r, g, b]);
-    const isNavy = hue > 228 && hue < 252;
+function background(token) {
+    const [r, g, b, alpha = 1] = parse(token);
+    const [kind, light] = meaning([r, g, b]);
+    if (alpha === 0) return token;
+    if (kind === 'team') return light > 0.72 ? 'var(--tint2)' : fade('var(--deep)', alpha);
+    if (kind === 'red') return light > 0.8 ? '#fbe3e1' : fade('var(--bad)', alpha);
+    if (kind === 'amber') return light > 0.8 ? '#fdf0cf' : token;
+    if (kind === 'other') return token;
+    if (alpha < 1) return light < 0.12 && alpha > 0.3 ? token : fade('var(--tint2)', Math.min(1, alpha * 1.6));
+    if (light > 0.94 || light < 0.3) return '#fff';
+    return light > 0.62 ? '#f4f1f5' : '#ebe6ee';
+}
 
-    if (kind === 'shadow') return token;
+function text(token, onColour) {
+    const [r, g, b, alpha = 1] = parse(token);
+    const [kind, light] = meaning([r, g, b]);
+    if (alpha === 0) return token;
+    if (onColour && light > 0.6) return token;
+    if (kind === 'team') return 'var(--deep)';
+    if (kind === 'red') return 'var(--bad)';
+    if (kind === 'amber') return '#8a5a00';
+    if (kind === 'other') return token;
+    if (light > 0.85) return alpha > 0.75 ? 'var(--ink)' : 'var(--soft)';
+    return light > 0.35 ? 'var(--soft)' : 'var(--ink)';
+}
 
-    // the site's green becomes the theme's green, its blue the theme's blue
-    if (hue > 95 && hue < 175 && saturation > 0.25) {
-        return write(THEME.accent, light > 0.6 && kind !== 'text' ? (alpha === undefined ? 1 : alpha) * 0.35 : alpha);
-    }
-    if (hue > 198 && hue < 215 && saturation > 0.5 && light > 0.3 && light < 0.75) return write(THEME.blue, alpha);
-
-    // other strong colours (red, orange...) carry meaning, so they stay; pale ones become a tint
-    if (saturation > 0.35 && !isNavy && light > 0.12 && light < 0.93) {
-        return light > 0.8 && kind === 'background' ? write([r, g, b], 0.16) : token;
-    }
-
-    if (kind === 'text') {
-        if (light < 0.42) return write(THEME.text, (alpha === undefined ? 1 : alpha) * 0.86);
-        return light < 0.8 ? write(THEME.muted, alpha) : token;
-    }
-
-    if (kind === 'line') return alpha === 0 ? token : write(THEME.line, light > 0.93 ? 1 : 0.9);
-
-    if (alpha !== undefined && alpha < 1) {
-        if (light > 0.6) return write([255, 255, 255], alpha * 0.13);
-        return light < 0.2 && isNavy ? write(THEME.page, alpha) : token;
-    }
-    if (light > 0.9) return write(THEME.card);
-    if (light > 0.62) return write(THEME.cardLight);
-    if (light > 0.3) return write(THEME.cardLighter);
-    return isNavy || saturation < 0.12 ? write(THEME.page) : token;
+function line(token) {
+    const [r, g, b, alpha = 1] = parse(token);
+    const [kind] = meaning([r, g, b]);
+    if (alpha === 0) return token;
+    return kind === 'team' ? fade('var(--deep)', alpha) : kind === 'red' ? 'var(--bad)' : kind === 'grey' ? 'var(--line)' : token;
 }
 
 function kindOf(property) {
-    if (/shadow/.test(property)) return 'shadow';
+    if (/shadow/.test(property)) return null;
     if (/^(color|fill|stroke|-webkit-text-fill-color|caret-color|text-decoration-color)$/.test(property)) return 'text';
     if (/^(border|outline|column-rule)/.test(property)) return 'line';
     return /^background/.test(property) ? 'background' : null;
 }
 
-module.exports = css => css.replace(/(^|[;{\s])([a-z-]+)\s*:\s*([^;{}]+)(?=[;}])/gi, (match, before, property, value) => {
-    const kind = kindOf(property.toLowerCase());
-    if (!kind || /^data:/.test(value)) return match;
-    const converted = value.split(/(url\([^)]*\))/)
-        .map((part, i) => (i % 2 ? part : part.replace(COLOUR, token => convert(token, kind))))
-        .join('');
-    return `${before}${property}: ${converted}`;
-});
+const DECLARATION = /(^|[;\s])([a-z-]+)\s*:\s*([^;]+)(?=;|$)/gi;
+const each = (value, change) => value.split(/(url\((?:"[^"]*"|'[^']*'|[^)]*)\))/).map((part, i) => (i % 2 ? part : part.replace(COLOUR, change))).join('');
+
+function block(body) {
+    // white text stays white when the same rule gives it a strong background
+    let onColour = false;
+    body.replace(DECLARATION, (match, before, property, value) => {
+        if (kindOf(property.toLowerCase()) === 'background' && !/^none|transparent/.test(value)) onColour = /var\(--(deep|bad)\)/.test(each(value, background));
+        return match;
+    });
+    return body.replace(DECLARATION, (match, before, property, value) => {
+        const kind = kindOf(property.toLowerCase());
+        if (!kind) return match;
+        return `${before}${property}: ${each(value, token => (kind === 'text' ? text(token, onColour) : kind === 'line' ? line(token) : background(token)))}`;
+    });
+}
+
+module.exports = css => css.replace(/\{([^{}]*)\}/g, (match, body) => `{${block(body)}}`);

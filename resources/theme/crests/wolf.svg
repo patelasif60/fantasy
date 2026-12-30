@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+<defs><clipPath id="f"><path d="M250 42L430 146V354L250 458L70 354V146Z" transform="translate(250 250) scale(.9) translate(-250 -250)"/></clipPath></defs>
+<path d="M250 42L430 146V354L250 458L70 354V146Z" fill="#c3b1ff" stroke="#c3b1ff" stroke-width="34" stroke-linejoin="round"/>
+<g clip-path="url(#f)"><rect width="500" height="500" fill="#5b33c9"/><g transform="translate(250 246) scale(0.98) translate(-250 -250)"><path d="M150 84L212 178H288L350 84L376 236L412 300L364 300L380 350L322 340L250 424L178 340L120 350L136 300L88 300L124 236Z" fill="#14162e"/><g><path d="M164 128L198 182L146 208Z" fill="#c3b1ff"/><path d="M178 340L198 268L250 306V424Z" fill="#ffffff"/><path d="M160 236L226 268L184 280Z" fill="#c9f24e"/></g><g transform="translate(500 0) scale(-1 1)"><path d="M164 128L198 182L146 208Z" fill="#c3b1ff"/><path d="M178 340L198 268L250 306V424Z" fill="#ffffff"/><path d="M160 236L226 268L184 280Z" fill="#c9f24e"/></g><path d="M250 190L268 292L250 312L232 292Z" fill="#c3b1ff"/><path d="M224 376H276L250 408Z" fill="#14162e"/></g></g>
+</svg>

@@ -91,7 +91,7 @@
                                         <th colspan="6">STARTING LINE-UP</th>
                                     </tr> --}}
                                     <tr>
-                                        <th>PLAYER</th>
+                                        <th>Player</th>
                                         <th class="text-center">£M</th>
                                         <th class="text-center">pld</th>
                                         <th class="text-center">gls</th>
@@ -206,7 +206,7 @@
 
                                 <thead class="thead-dark">
                                     <tr>
-                                        <th>PLAYER</th>
+                                        <th>Player</th>
                                         <th class="text-center">£M</th>
                                         <th class="text-center">pld</th>
                                         <th class="text-center">gls</th>

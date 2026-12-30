@@ -16,7 +16,6 @@
     </script>
 @endpush
 
-@include('partials.manager.leagues')
 
 @push('header-content')
     <div class="container">
@@ -44,10 +43,10 @@
                                     <a class="nav-link active" id="league-table-tab" data-toggle="pill" href="#league-table" role="tab" aria-controls="league-table" aria-selected="true" data-load="0">League</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" id="league-competitions-tab" data-toggle="pill" href="#league-competitions" role="tab" aria-controls="league-competitions" aria-selected="false" data-load="0">COMPS</a>
+                                    <a class="nav-link" id="league-competitions-tab" data-toggle="pill" href="#league-competitions" role="tab" aria-controls="league-competitions" aria-selected="false" data-load="0">Cups</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" id="fl-competitions-tab" data-toggle="pill" href="#fl-competitions" role="tab" aria-controls="fl-competitions" aria-selected="false" data-load="0">FL COMPS</a>
+                                    <a class="nav-link" id="fl-competitions-tab" data-toggle="pill" href="#fl-competitions" role="tab" aria-controls="fl-competitions" aria-selected="false" data-load="0">Fantasy League cups</a>
                                 </li>
                             </ul>
                             <div class="tab-content" id="info-tabContent">

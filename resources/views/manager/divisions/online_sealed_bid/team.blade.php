@@ -1,6 +1,5 @@
 @extends('layouts.manager')
 
-@include('partials.manager.leagues')
 
 @can('isChairmanOrManager',[$division, $team])
 

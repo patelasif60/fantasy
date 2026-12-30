@@ -132,7 +132,7 @@
 
                                     <div class="row mb-2 gutters-md">
                                         <div class="col-6">
-                                            <button type="submit" class="btn btn-primary btn-block" id="finishedBtn" disabled>PROCESS SWAPS</button>
+                                            <button type="submit" class="btn btn-primary btn-block" id="finishedBtn" disabled>Process swaps</button>
                                         </div>
                                         <div class="col-6">
                                             {{-- <button type="submit" class="btn btn-primary btn-block actionBtn" id="addSwapBtn" data-type="add" disabled>Add swap</button> --}}

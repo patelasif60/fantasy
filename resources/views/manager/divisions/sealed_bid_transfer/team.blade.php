@@ -1,6 +1,5 @@
 @extends('layouts.manager')
 
-@include('partials.manager.leagues')
 
 @push('plugin-styles')
     <link rel="stylesheet" href="{{ asset('themes/codebase/js/plugins/select2/css/select2.min.css') }}">

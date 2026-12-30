@@ -1,6 +1,5 @@
 @extends('layouts.manager')
 
-@include('partials.manager.leagues')
 
 @push('plugin-styles')
     <link rel="stylesheet" href="{{ asset('js/plugins/datatables/datatables.min.css') }}">
@@ -39,7 +38,7 @@
             <div class="col-12">
                 <ul class="top-navigation-bar">
                     <li>
-                        <a href="{{ route('manage.teams.settings.edit',['division' => $division, 'team' => $team]) }}"><span><i class="fas fa-chevron-left"></i></span> &nbsp;&nbsp;SETTINGS</a>
+                        <a href="{{ route('manage.teams.settings.edit',['division' => $division, 'team' => $team]) }}"><span><i class="fas fa-chevron-left"></i></span> &nbsp;&nbsp;Settings</a>
                     </li>
                     <li class="has-dropdown js-has-dropdown-division cursor-pointer"> {{$team->name}} ({{  $division->name }}) <span class="align-middle ml-2"><i class="fas fa-chevron-down"></i></span></li>
                     <li>

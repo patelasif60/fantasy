@@ -21,7 +21,6 @@
 <script type="text/javascript" src="{{ asset('js/manager/more/players.js') }}"></script>
 @endpush
 
-@include('partials.manager.leagues')
 
 @push('header-content')
     <div class="container">

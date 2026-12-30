@@ -4,7 +4,6 @@
     <link rel="stylesheet" href="{{ asset('js/plugins/datatables/datatables.min.css') }}">
 @endpush
 
-@include('partials.manager.leagues')
 
 @push('header-content')
     <div class="container">

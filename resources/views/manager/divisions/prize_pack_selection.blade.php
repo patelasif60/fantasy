@@ -44,7 +44,7 @@
 			                                </div>
 			                                <div class="cta-wrapper text-center">
                                                 <div class="cta-link-block">
-                                                    <div class="badge">{!! $prizePack->price == 0 ? "FREE" : "£".$prizePack->price . " <small>PER TEAM</small>" !!}</div>
+                                                    <div class="badge">{!! $prizePack->price == 0 ? "FREE" : "£".$prizePack->price . " <small>per team</small>" !!}</div>
                                                 </div>
 			                                    @if($prizePack->long_description)
 				                                    <div class="cta-link-block">

@@ -1,3 +1,4 @@
+@php($trail = Breadcrumbs::exists() ? Breadcrumbs::generate() : collect())
 <!doctype html>
 <!--[if lte IE 9]>     <html lang="en" class="no-focus lt-ie10 lt-ie10-msg"> <![endif]-->
 <!--[if gt IE 9]><!--> <html lang="en" class="no-focus"> <!--<![endif]-->
@@ -8,8 +9,6 @@
         <meta name="author" content="aecor">
         <meta name="robots" content="noindex, nofollow">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-
-        <link rel="stylesheet" href="{{ asset('css/circular-std.css') }}">
 
         <!-- The following icons can be replaced with your own, they are used by desktop and mobile browsers -->
         @include('public-website.partials.favicons')
@@ -24,24 +23,18 @@
         @include('partials.theme.styles')
 
     </head>
-    <body class="ft ft-admin">
-        <div id="page-loader" class="show"></div>
-        <div id="page-container" class="sidebar-o enable-page-overlay side-scroll page-header-modern main-content-boxed">
+    <body class="cu cu-admin">
+        @include('partials.admin.header')
 
-            @include('partials.admin.sidebar')
-
-            @include('partials.admin.header')
-
-            <main id="main-container">
-                <div class="content">
-                    {{ Breadcrumbs::view('partials.admin.breadcrumbs') }}
-                    @include('flash::message')
-                    @yield('content')
+        <div id="page-container">
+            <main id="main-container" class="ad">
+                <div class="head">
+                    @include('partials.admin.breadcrumbs')
+                    <h1>@yield('page-title', optional($trail->last())->title)</h1>
                 </div>
+                @include('flash::message')
+                @yield('content')
             </main>
-
-            @include('partials.admin.footer')
-
         </div>
 
         @stack('modals')
@@ -50,6 +43,7 @@
         <script src="{{ asset('themes/codebase/js/plugins/es6-promise/es6-promise.auto.js')}}"></script>
         <script src="{{ asset('themes/codebase/js/plugins/sweetalert2/sweetalert2.all.js')}}"></script>
         <script src="{{ asset('themes/codebase/js/plugins/select2/js/select2.full.min.js') }}"></script>
+        @include('partials.theme.scripts')
         @stack('plugin-scripts')
         @routes
         <script src="{{ asset('js/admin/global.js') }}"></script>

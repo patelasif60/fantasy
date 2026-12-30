@@ -23,7 +23,7 @@
                         <span><i class="fas fa-chevron-left"></i></span> &nbsp;&nbsp;League
                     </a>
                 </li>
-                <li class="text-center">SEARCH FOR LEAGUE</li>
+                <li class="text-center">Search for a league</li>
                 <li class="text-right"></li>
             </ul>
         </div>

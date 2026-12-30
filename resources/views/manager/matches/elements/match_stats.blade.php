@@ -113,13 +113,13 @@
                 <thead class="thead-dark">
                     <tr>
                         @if($isCustomisedScoring && $isYRCardIncluded)
-                            <th colspan="15" class="text-left pl-2">SUBSTITUTES</th>
+                            <th colspan="15" class="text-left pl-2">Substitutes</th>
                         @elseif($isCustomisedScoring && !$isYRCardIncluded)
-                            <th colspan="14" class="text-left pl-2">SUBSTITUTES</th>
+                            <th colspan="14" class="text-left pl-2">Substitutes</th>
                         @elseif($isYRCardIncluded)
-                            <th colspan="12" class="text-left pl-2">SUBSTITUTES</th>
+                            <th colspan="12" class="text-left pl-2">Substitutes</th>
                         @else
-                            <th colspan="11" class="text-left pl-2">SUBSTITUTES</th>
+                            <th colspan="11" class="text-left pl-2">Substitutes</th>
                         @endif
                     </tr>
                 </thead>
@@ -283,13 +283,13 @@
                 <thead class="thead-dark">
                     <tr>
                         @if($isCustomisedScoring && $isYRCardIncluded)
-                            <th colspan="15" class="text-left pl-2">SUBSTITUTES</th>
+                            <th colspan="15" class="text-left pl-2">Substitutes</th>
                         @elseif($isCustomisedScoring && !$isYRCardIncluded)
-                            <th colspan="14" class="text-left pl-2">SUBSTITUTES</th>
+                            <th colspan="14" class="text-left pl-2">Substitutes</th>
                         @elseif($isYRCardIncluded)
-                            <th colspan="12" class="text-left pl-2">SUBSTITUTES</th>
+                            <th colspan="12" class="text-left pl-2">Substitutes</th>
                         @else
-                            <th colspan="11" class="text-left pl-2">SUBSTITUTES</th>
+                            <th colspan="11" class="text-left pl-2">Substitutes</th>
                         @endif
                     </tr>
                 </thead>

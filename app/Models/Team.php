@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Shirt;
 use App\Enums\TransferTypeEnum;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
@@ -132,6 +133,11 @@ class Team extends Model implements HasMedia
         //     return $url;
         // }
 
+        // on the website a team is shown by its shirt, unless it has its own picture
+        if (! request()->is('api/*') && ! $this->getMedia('crest')->last()) {
+            return Shirt::url($this->shirtName());
+        }
+
         if (isset($this->crest_id) && $this->crest_id != null) {
             $crest = PredefinedCrest::find($this->crest_id);
 
@@ -141,6 +147,22 @@ class Team extends Model implements HasMedia
         }
 
         return $url;
+    }
+
+    public function shirtName()
+    {
+        return Shirt::isValid($this->shirt) ? $this->shirt : Shirt::defaultFor($this->id);
+    }
+
+    /**
+     * The badge worn on the shirt, if the team has one.
+     */
+    public function getBadgeUrl()
+    {
+        $crest = $this->crest_id ? PredefinedCrest::find($this->crest_id) : $this;
+        $media = $crest ? $crest->getMedia('crest')->last() : null;
+
+        return $media ? $media->getUrl('thumb') : null;
     }
 
     public function getPitchImageThumb()

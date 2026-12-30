@@ -28,7 +28,7 @@
                             <ul class="custom-list-group list-group-white">
                                 <li>
                                     <div class="list-element">
-                                        <a href="@can('accessTab', $division) {{ route('manage.team.lineup',['division' => $division,'team' => $team]) }} @else # @endcan" class="has-stepper @cannot('accessTab', $division)text-dark @endcannot"><span class="has-icon">Lineup</span></a>
+                                        <a href="@can('accessTab', $division) {{ route('manage.team.lineup',['division' => $division,'team' => $team]) }} @else # @endcan" class="has-stepper @cannot('accessTab', $division)text-dark @endcannot"><span class="has-icon">Line-up</span></a>
                                     </div>
                                 </li>
                                 @can('update', $team)

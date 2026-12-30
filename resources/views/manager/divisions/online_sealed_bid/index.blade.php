@@ -1,6 +1,5 @@
 @extends('layouts.manager')
 
-@include('partials.manager.leagues')
 
 @push('plugin-styles')
     <link rel="stylesheet" id="css-main" href="{{ asset('themes/codebase/js/plugins/datatables/dataTables.bootstrap4.css') }}">

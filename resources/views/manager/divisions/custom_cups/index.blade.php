@@ -5,7 +5,7 @@ Custom Cups Settings
 @endsection
 
 @section('page-action')
-    <a href="{{ route('manage.division.custom.cups.create',['division' => $division ]) }}"><span><i class="fas fa-plus"></i></span></a>
+    <a href="{{ route('manage.division.custom.cups.create',['division' => $division ]) }}"><span><i class="fas fa-plus"></i></span> New cup</a>
 @endsection
 
 @section('right')

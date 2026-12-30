@@ -1,11 +1,14 @@
-@extends('layouts.auth.selection')
+@extends('layouts.manager')
 
-@push('header-content')
-    @include('partials.auth.header')
-@endpush
 
 @push('page-scripts')
 <script type="text/javascript" src="{{ asset('js/manager/divisions/join_league.js') }}"></script>
+@endpush
+
+@push('header-content')
+    <ul class="top-navigation-bar">
+        <li><a href="{{ route('manage.division.join.league.select') }}"><span><i class="fas fa-chevron-left mr-2"></i></span>Back</a></li>
+    </ul>
 @endpush
 
 @section('content')
@@ -14,23 +17,6 @@
         <div class="auth-card">
             <div class="auth-card-body">
                 <div class="auth-card-content">
-                    <div class="auth-card-header">
-                        <div class="row">
-                            <div class="col-12">
-                                <ul class="top-navigation-bar">
-                                    <li>
-                                        <a href="{{ route('manage.division.join.league.select') }}">
-                                            <span><i class="fas fa-chevron-left mr-2"></i></span>Back
-                                        </a>
-                                    </li>
-                                    <li class="text-center">Join a Social League</li>
-                                    <li class="text-right">
-                                        @include('partials.manager.more_menu')
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
                     <div class="auth-card-content-body">
                         <div class="row justify-content-center">
                             <div class="col-12 col-md-10 col-lg-8 col-xl-8">
