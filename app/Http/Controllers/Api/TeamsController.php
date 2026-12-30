@@ -26,6 +26,7 @@ use App\Events\Manager\Divisions\TeamIgnoreEvent;
 use App\Events\Manager\Divisions\TeamApprovalEvent;
 use App\Http\Requests\Api\TeamBudget\UpdateRequest;
 use App\Http\Resources\PredefinedCrest as PredefinedCrestResource;
+use App\Support\Payments;
 
 class TeamsController extends Controller
 {
@@ -91,7 +92,7 @@ class TeamsController extends Controller
             $team->isPaid = $team->isPaid();
             $team->isStrike = $team->isPaid === 'strike' ? true : false;
 
-            $team->outstanding = (float) $division->getPrize();
+            $team->outstanding = Payments::areOn() ? (float) $division->getPrize() : 0.0;
             if ($team->isPaid === 'strike') {
                 $team->free = $price - $team->outstanding;
             }

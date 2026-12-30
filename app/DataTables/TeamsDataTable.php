@@ -4,6 +4,7 @@ namespace App\DataTables;
 
 use App\Models\Team;
 use App\Models\Season;
+use App\Support\Payments;
 use Yajra\DataTables\Services\DataTable;
 
 class TeamsDataTable extends DataTable
@@ -48,6 +49,10 @@ class TeamsDataTable extends DataTable
                 return '';
             }
 
+            if (! Payments::areOn()) {
+                return 'Active';
+            }
+
             $isPaid = $this->isPaid($data);
 
             if ($isPaid == 1) {
@@ -76,7 +81,7 @@ class TeamsDataTable extends DataTable
             }
 
             $isPaid = $this->isPaid($data);
-            if ($isPaid == 1) {
+            if (Payments::areOn() && $isPaid == 1) {
                 return true;
             }
 

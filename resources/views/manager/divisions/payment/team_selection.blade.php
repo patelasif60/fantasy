@@ -1,8 +1,6 @@
 @extends('layouts.manager')
 
 @push('page-scripts')
-<script type="text/javascript" src="{{ asset('themes/codebase/js/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('themes/codebase/js/plugins/jquery-validation/additional-methods.js') }}"></script>
 <script type="text/javascript" src="{{ asset('js/manager/divisions/payment/team_selection.js')}}"></script>
 @endpush
 @push('header-content')
@@ -15,81 +13,55 @@
                     </li>
                     <li class="text-center">
                         {{  $division->name }}</li>
-                    <li>
-                        @can('update', $division)
-                            <a href="{{ route('manage.division.settings',['division' => $division ,'via']) }}"> Settings &nbsp;&nbsp;<span><i class="fas fa-chevron-right"></i></span></a>
-                        @endcan
-                    </li>
+                    <li></li>
                 </ul>
             </div>
         </div>
     </div>
 @endpush
 @section('content')
-    <div class="row align-items-center justify-content-center">
-        <div class="col-12 col-md-10 col-lg-8 col-xl-8">
-            <div class="container-wrapper">
-                <div class="container-body">
-                    <div class="row mt-1">
-                        <div class="col-12">
-                            <form class="js-league-team-selection-form" action="{{route('manage.division.payment.checkout', ['division' => $division])}}"  id = "js-league-team-selection-form" method="post" >
-                                <input type='hidden' name='selectedTeam' value='{{$teamId}}' />
-                                <input type='hidden' name='selectPrize' id="selectPrize" value='{{$prize}}' />
-					        {{ csrf_field() }}
-                            @foreach($unpaidTeams as $team)
-                            @if($team->team->isPaid() === true)
-                            @else
-                           <label class="team-management-stepper team-payment-block block_{{$loop->iteration}} @if($team->manager_id == $user->consumer->id)
-                            firstBlock d-none
-                            @endif">
-                                <div class="team-management-block">
-
-
-                                        <div class="team-detail-wrapper">
-                                            <p class="team-title">
-                                               {{ $team->team->consumer->user->first_name }} {{ $team->team->consumer->user->last_name }} <span class="font-weight-normal small pl-1"> {{ $team->team->name }} </span>
-                                            </p>
-                                        @if(!$team->team->isPaid())
-                                                <p class="team-amount text-dark mb-0">£{{$price}} outstanding</p>
-                                            </div>
-                                            <div class="team-selection-payment">
-                                                <div class="custom-control custom-checkbox">
-                                                    <input {{ $team->team->id == $teamId ? 'checked' : ' '}} value="{{$price}}" type="checkbox" class="custom-control-input teams"  name="teams[{{$team->team->id}}]{{$team->team->id}}" id="team-{{$team->team->id}}" >
-                                                    <label class="custom-control-label" for="team-{{$team->team->id}}"></label>
-                                                </div>
-                                            </div>
-                                        @elseif($team->team->isPaid() === true)
-                                            {{-- <p class="paid-team text-dark mb-0">
-                                                Paid <span class="ml-1"><i class="fas fa-check-circle"></i></span>
-                                            </p>
-                                            </div>
-                                            <div class="team-selection-payment"></div> --}}
-                                        @else
-                                             <p class="paid-team text-dark mb-0">
-                                                 <span class="ml-1"></span> <strike>£ {{$price}}</strike> Free  £ {{ $team->team->getPrize()>0 ? $team->team->getPrize().' outstanding' : '' }}
-                                             </p>
-
-                                            </div>
-                                            <div class="team-selection-payment">
-                                                @if($team->team->getPrize()>0)
-                                                    <div class="custom-control custom-checkbox">
-                                                        <input {{ $team->team->id == $teamId ? 'checked' : ' '}} value="{{ $team->team->getPrize() }}" type="checkbox" class="custom-control-input teams"  name="teams[{{$team->team->id}}]{{$team->team->id}}" id="team-{{$team->team->id}}" >
-                                                        <label class="custom-control-label" for="team-{{$team->team->id}}"></label>
-                                                    </div>
-                                                @endif
-                                            </div>
-                                        @endif
-                                </div>
-                            </label>
-                            @endif
-                            @endforeach
-                            <input type = "hidden" id = "price" name = "price" value = "">
-							<button type="submit" class="btn btn-primary btn-block" id = "makePayment" data-form="#js-league-team-selection-form">Checkout - £<span id = "lblAmount"  name = "lblAmount">{{ $prize>0?$prize:'0.00' }}</span></button>
-                            </form>
+<form class="js-league-team-selection-form pay" action="{{ route('manage.division.payment.checkout', ['division' => $division]) }}" method="get">
+    <div class="pay-main">
+        <h2>Which teams are you paying for?</h2>
+        <p class="soft">Tick your own team, and any others you want to pay for now.</p>
+        @foreach ($places as $place)
+            @php($due = $division->amountDue($place))
+            <label class="team-management-stepper team-payment-block">
+                <div class="team-management-block">
+                    <img class="pay-shirt" src="{{ \App\Support\Shirt::url($place->team->shirtName()) }}" alt="">
+                    <div class="team-detail-wrapper">
+                        <p class="team-title">{{ $place->team->name }}</p>
+                        <p class="team-owner">{{ $place->team->consumer->user->first_name }} {{ $place->team->consumer->user->last_name }}</p>
+                    </div>
+                    <p class="team-amount">
+                        @if ($place->is_free)
+                            {{-- A free place only pays for the prize pack --}}
+                            <s>£{{ number_format((float) $division->getPrice(), 2) }}</s>
+                        @endif
+                        £{{ number_format($due, 2) }}
+                        <small>to pay</small>
+                    </p>
+                    <div class="team-selection-payment">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input teams" name="teams[]" value="{{ $place->team_id }}" data-price="{{ $due }}" id="team-{{ $place->team_id }}" aria-label="Pay for {{ $place->team->name }}" @checked($chosen && $chosen->is($place))>
+                            <label class="custom-control-label" for="team-{{ $place->team_id }}"></label>
                         </div>
                     </div>
-
                 </div>
-        </div>
-</div>
+            </label>
+        @endforeach
+    </div>
+    <aside class="pay-sum">
+        <h2>Your order</h2>
+        <dl>
+            <div><dt>{{ $division->package->display_name ?: $division->package->name }} package</dt><dd>{{ $division->package->price > 0 ? '£'.number_format($division->package->price, 2) : 'Free' }}</dd></div>
+            @if ($division->prizePack)
+                <div><dt>{{ $division->prizePack->name }} prize pack</dt><dd>{{ $division->prizePack->price > 0 ? '£'.number_format($division->prizePack->price, 2) : 'Free' }}</dd></div>
+            @endif
+        </dl>
+        <p class="soft">Prices are for one team.</p>
+        <p class="pay-total"><span>Total</span><strong>£<span id="lblAmount">{{ number_format($chosen ? $division->amountDue($chosen) : 0, 2) }}</span></strong></p>
+        <button type="submit" class="btn btn-primary btn-block" id="makePayment">Continue to payment</button>
+    </aside>
+</form>
 @endsection

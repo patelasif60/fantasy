@@ -127,22 +127,7 @@ class TeamsController extends Controller
             
             $team = $division->divisionTeams()->where('manager_id', $request->user()->consumer->id);
             if ($team->count() > 0) {
-                $price = $prize = $division->getPrice();
-                $teamPayment = $checkPaymentForSocialLeague = $this->leaguePaymentService->checkPaymentForSocialLeague($request->user()->consumer->id, $division);
-                $team = team::find($teamPayment->team_id);
-                $via = 'social';
-                $teamId = $teamPayment->team_id;
-                if ($teamPayment->payment_id > 0) {
-                    return redirect(route('manage.division.join.already.social-league'));
-                } else {
-                    $teamId = $teamPayment->team_id;
-
-                    return  view(
-                    'manager.divisions.payment.checkout',
-                     $this->leaguePaymentService->getCheckoutData(['teams'=>[$teamId => $prize], '_token'=>csrf_token()], $division, $request->user()),
-                     compact('team', 'via', 'teamId', 'prize')
-                    );
-                }
+                return redirect($this->leaguePaymentService->checkoutUrl($division, $team->first()) ?? route('manage.division.join.already.social-league'));
             }
         }
         $preUrl = parse_url(url()->previous());
@@ -206,19 +191,13 @@ class TeamsController extends Controller
             $via = $request->get('via');
         }
 
-        if ($request->user()->isNewUser() && $via != 'social') {
-            return redirect(route('manage.division.app.info', ['division' => $division, 'via' => $via]));
+        // A social league is paid for straight away, the others before their auction
+        if ($via == 'social' && $checkout = $this->leaguePaymentService->checkoutUrl($division, $team)) {
+            return redirect($checkout);
         }
 
-        if ($request->user()->isNewUser() && $via == 'social') {
-            $teamId = $team->id;
-            $prize = $division->getPrice();
-
-            return view(
-                'manager.divisions.payment.checkout',
-                $this->leaguePaymentService->getCheckoutData(['teams'=>[$team->id => $prize], '_token'=>$data['_token']], $division, $request->user()),
-                compact('team', 'via', 'teamId', 'prize')
-            );
+        if ($request->user()->isNewUser()) {
+            return redirect(route('manage.division.app.info', ['division' => $division, 'via' => $via]));
         }
 
         return redirect(route('manage.division.info', ['division' => $division, 'team' => $team, 'via' => $via]));
@@ -259,19 +238,10 @@ class TeamsController extends Controller
         } else {
             flash(__('messages.data.saved.error'))->error();
         }
-        if ($team->divisionTeam->payment_id == null) {
-            $via = 'social';
-            $teamId = $team->id;
-            $prize = $division->getPrice();
+        // Choosing a pitch comes next, and after that the checkout if the team has not been paid for
+        $via = $division->package->private_league == YesNoEnum::NO ? ['via' => 'social'] : [];
 
-            return view(
-                'manager.divisions.payment.checkout',
-                $this->leaguePaymentService->getCheckoutData(['teams'=>[$team->id => $prize], '_token'=>$data['_token']], $division, $request->user()),
-                compact('team', 'via', 'teamId', 'prize')
-            );
-        }
-
-        return redirect(route('manage.division.select.pitch', ['division' => $division, 'team' => $team]));
+        return redirect(route('manage.division.select.pitch', ['division' => $division, 'team' => $team] + $via));
     }
 
     public function selectPitch(Request $request, Division $division, Team $team)
@@ -304,7 +274,7 @@ class TeamsController extends Controller
         $div = $request->user()->consumer->divisions->where('id', $division->id)->count();
 
         if ($request->get('via') && $request->get('via') == 'social') {
-            return redirect(route('manage.division.payment.teams', ['division'=>$division, 'via'=>'social']));
+            return redirect($this->leaguePaymentService->checkoutUrl($division, $team) ?? route('manage.division.app.info', ['division' => $division, 'via' => 'social']));
         }
 
         return redirect(route('manage.teams.index', ['division' => $division]));

@@ -27,6 +27,9 @@ Route::namespace('Auth')->group(function () {
 
 Route::get('/app/details', 'BasicController@index');
 
+// Stripe tells us here that a payment has gone through
+Route::post('/stripe/webhook', 'StripeWebhookController@handle')->name('api.stripe.webhook');
+
 // Protected routes
 Route::middleware('auth:api')->get('/user', function (Request $request) {
     return $request->user();

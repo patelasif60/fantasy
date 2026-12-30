@@ -1,10 +1,5 @@
 @extends('layouts.manager')
 
-@push('page-scripts')
-    <script type="text/javascript" src="{{ asset('js/manager/divisions/payment/team_selection.js')}}"></script>
-@endpush
-
-
 @push('header-content')
     <div class="container">
         <div class="row">
@@ -44,137 +39,43 @@
                                 <div class="auction-listing">
                                     <div class="auction-list-group">
                                         @foreach($allTeams as $divTeam)
-                                            @if($divTeam->team->isPaid() === true)
-                                                <div class="auction-list-group-item">
-                                                    <div class="auction-items">
-                                                        <div class="item">
-                                                            <div class="league-crest">
-                                                                <img class="lazyload league-crest" src="{{ asset('assets/frontend/img/default/square/default-thumb-100.png')}}" data-src="{{ $divTeam->team->getCrestImageThumb() }}"  alt="{{ $divTeam->team->name }}\'s Badge">
-                                                            </div>
-                                                            <div>
-                                                                @can('isChairmanOrManager', [$division, $divTeam->team])
-                                                                    <a class="team-name" href="{{ route('manage.teams.settings',['division' => $division, 'team'=> $divTeam->team->id]) }}">{{ $divTeam->team->name }}</a>
-                                                                @else
-                                                                    <div class="team-name">{{ $divTeam->team->name }}</div>
-                                                                @endcan
-                                                                <div class="owner-name">{{ $divTeam->team->consumer->user->first_name }} {{ $divTeam->team->consumer->user->last_name }}</div>
-                                                            </div>
+                                            <div class="auction-list-group-item">
+                                                <div class="auction-items">
+                                                    <div class="item">
+                                                        <div class="league-crest">
+                                                            <img class="lazyload league-crest" src="{{ asset('assets/frontend/img/default/square/default-thumb-100.png')}}" data-src="{{ $divTeam->team->getCrestImageThumb() }}"  alt="{{ $divTeam->team->name }}\'s Badge">
                                                         </div>
-                                                        <div class="item">
-                                                            <div class="status is-paid">
-                                                                @if($division->package->private_league=='Yes')
-                                                                    <span><i class="fas fa-check-circle"></i></span>
-                                                                    <span class="status-text">Paid</span>
-                                                                @endif
-                                                            </div>
+                                                        <div>
+                                                            @can('isChairmanOrManager', [$division, $divTeam->team])
+                                                                <a class="team-name" href="{{ route('manage.teams.settings',['division' => $division, 'team'=> $divTeam->team->id]) }}">{{ $divTeam->team->name }}</a>
+                                                            @else
+                                                                <div class="team-name">{{ $divTeam->team->name }}</div>
+                                                            @endcan
+                                                            <div class="owner-name">{{ $divTeam->team->consumer->user->first_name }} {{ $divTeam->team->consumer->user->last_name }}</div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                            @elseif($divTeam->team->isPaid() == 'strike')
-                                                @if($division->getPrize() > 0)
-                                                    <div class="auction-list-group-item">
-                                                        <div class="auction-items">
-                                                            <div class="item">
-                                                                <div class="league-crest">
-                                                                    <img class="lazyload league-crest" src="{{ asset('assets/frontend/img/default/square/default-thumb-100.png')}}" data-src="{{ $divTeam->team->getCrestImageThumb() }}"  alt="{{ $divTeam->team->name }}\'s Badge">
-                                                                </div>
-                                                                <div>
-                                                                    @can('isChairmanOrManager', [$division, $divTeam->team])
-                                                                        <a class="team-name" href="{{ route('manage.teams.settings',['division' => $division, 'team'=>$divTeam->team->id]) }}">{{$divTeam->team->name }} </a>
-                                                                    @else
-                                                                        <div class="team-name">{{ $divTeam->team->name }}</div>
-                                                                    @endcan
-                                                                    <div class="owner-name">{{ $divTeam->team->consumer->user->first_name }} {{ $divTeam->team->consumer->user->last_name }} </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="item">
-                                                                @if($division->package->private_league == 'Yes')
-                                                                    <form class="mt-0" action="{{ route('manage.division.payment.teams', ['division' => request('division')]) }}" method="POST">
-                                                                        @csrf
-                                                                        <input type="hidden" value="{{$divTeam->team->id}}" id="teamId" name="teamId">
-                                                                        @if($division->package->private_league == 'Yes')
-                                                                            @can('isChairmanOrManager', [$division, $divTeam->team])
-                                                                                <a href="{{ route('manage.teams.payment.remove', ['team' => $divTeam->team->id]) }}" title="Delete" class="status is-delete delete-confirmation-button"> <span><i class="fa fa-trash"></i></span> <span class="status-text">Delete</span> </a>
-                                                                            @endcan
-                                                                        @endif
-                                                                        <button type="submit" class="status is-unpaid">
-                                                                            <span><i class="fas fa-exclamation-circle"></i></span>
-                                                                            <span class="status-text">£ {{ $division->getPrize()}} <span class="d-none d-md-inline-block">Outstanding</span></span>
-                                                                        </button>
-                                                                        <div class="status is-paid is-strike">
-                                                                            <span><i class="fas fa-check-circle"></i></span>
-                                                                            <span class="status-text"><strike>£ {{$price - $division->getPrize() }}</strike> <span class="d-none d-md-inline-block">Free</span></span>
-                                                                        </div>
-                                                                    </form>
+                                                    <div class="item">
+                                                        @if($division->package->private_league == 'Yes')
+                                                            @can('delete', $divTeam->team)
+                                                                <a href="{{ route('manage.teams.payment.remove', ['team' => $divTeam->team->id]) }}" title="Delete" class="status is-delete delete-confirmation-button"><span><i class="fa fa-trash"></i></span><span class="status-text">Delete</span></a>
+                                                            @endcan
+                                                            @php($due = $division->amountDue($divTeam))
+                                                            @if($due > 0)
+                                                                @if($divTeam->is_free)
+                                                                    <div class="status is-paid is-strike"><span class="status-text"><s>£{{ number_format((float) $price, 2) }}</s></span></div>
                                                                 @endif
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                @else
-                                                    <div class="auction-list-group-item">
-                                                        <div class="auction-items">
-                                                            <div class="item">
-                                                                <div class="league-crest">
-                                                                    <img class="lazyload league-crest" src="{{ asset('assets/frontend/img/default/square/default-thumb-100.png')}}" data-src="{{ $divTeam->team->getCrestImageThumb() }}"  alt="{{$divTeam->team->name }}\'s Badge">
-                                                                </div>
-                                                                <div>
-                                                                    @can('isChairmanOrManager', [$division, $divTeam->team])
-                                                                        <a class="team-name" href="{{ route('manage.teams.settings',['division' => $division, 'team'=>$divTeam->team->id]) }}">{{$divTeam->team->name }}</a>
-                                                                    @else
-                                                                        <div class="team-name">{{$divTeam->team->name }}</div>
-                                                                    @endcan
-                                                                    <div class="owner-name">{{ $divTeam->team->consumer->user->first_name }} {{ $divTeam->team->consumer->user->last_name }}</div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="item">
-                                                                @if($division->package->private_league == 'Yes')
-                                                                    @can('isChairmanOrManager', [$division, $divTeam->team])
-                                                                        <a href="{{ route('manage.teams.payment.remove', ['team' => $divTeam->team->id]) }}" title="Delete" class="status is-delete delete-confirmation-button"> <span><i class="fa fa-trash"></i></span> <span class="status-text">Delete</span> </a>
-                                                                    @endcan
-                                                                <div class="status is-paid  is-strike">
-                                                                    <span><i class="fas fa-check-circle"></i></span>
-                                                                    <span class="status-text"><strike>£ {{$price - $division->getPrize() }}</strike> <span class="d-none d-md-inline-block">Free</span></span>
-                                                                </div>
-                                                                @endif
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                @endif
-                                            @else
-                                                <div class="auction-list-group-item">
-                                                    <div class="auction-items">
-                                                        <div class="item">
-                                                            <div class="league-crest">
-                                                                <img class="lazyload league-crest" src="{{ asset('assets/frontend/img/default/square/default-thumb-100.png')}}" data-src="{{ $divTeam->team->getCrestImageThumb() }}"  alt="{{$divTeam->team->name }}\'s Badge">
-                                                            </div>
-                                                            <div>
                                                                 @can('isChairmanOrManager', [$division, $divTeam->team])
-                                                                    <a class="team-name" href="{{ route('manage.teams.settings',['division' => $division, 'team'=>$divTeam->team->id]) }}">{{$divTeam->team->name }}</a>
+                                                                    <a href="{{ route('manage.division.payment.teams', ['division' => $division, 'teamId' => $divTeam->team->id]) }}" class="status is-unpaid" aria-label="Pay for {{ $divTeam->team->name }}"><span class="status-text">Pay £{{ number_format($due, 2) }}</span></a>
                                                                 @else
-                                                                    <div class="team-name">{{ $divTeam->team->name }}</div>
+                                                                    <div class="status"><span class="status-text">£{{ number_format($due, 2) }} to pay</span></div>
                                                                 @endcan
-                                                                <div class="owner-name">{{ $divTeam->team->consumer->user->first_name }} {{ $divTeam->team->consumer->user->last_name }}</div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="item">
-                                                            @if($division->package->private_league == 'Yes')
-                                                            <form class="mt-0" action="{{ route('manage.division.payment.teams', ['division' => request('division')]) }}" method="POST" >
-                                                                @csrf
-                                                                @can('isChairmanOrManager', [$division, $divTeam->team])
-                                                                    <a href="{{ route('manage.teams.payment.remove', ['team' => $divTeam->team->id]) }}" title="Delete" class="delete-confirmation-button status is-delete"> <span><i class="fa fa-trash mr-2"></i></span> <span class="status-text">Delete</span> </a>
-                                                                @endcan
-                                                                <input type="hidden" value="{{$divTeam->team->id}}" id="teamId" name="teamId">
-                                                                @can('isChairmanOrManager', [$division, $divTeam->team])
-                                                                    <button type="submit" class="status is-unpaid"> <span><i class="fas fa-exclamation-circle"></i></span> <span class="status-text">£ {{$price}} <span class="d-none d-md-inline-block">Outstanding</span></span> </button>
-                                                                @else
-                                                                    <button type="button" class="status is-unpaid"> <span><i class="fas fa-exclamation-circle"></i></span> <span class="status-text">£ {{$price}} <span class="d-none d-md-inline-block">Outstanding</span></span> </button>
-                                                                @endcan
-                                                            </form>
+                                                            @elseif($price > 0 && \App\Support\Payments::areOn())
+                                                                <div class="status is-paid"><span><i class="fas fa-check-circle"></i></span><span class="status-text">{{ $divTeam->payment_id ? 'Paid' : 'Free place' }}</span></div>
                                                             @endif
-                                                        </div>
+                                                        @endif
                                                     </div>
                                                 </div>
-                                            @endif
+                                            </div>
                                         @endforeach
                                     </div>
                                 </div>

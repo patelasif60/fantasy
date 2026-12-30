@@ -10,6 +10,7 @@ use App\Services\AuctionService;
 use App\Services\DivisionService;
 use App\Services\InviteService;
 use App\Services\LeaguePaymentService;
+use App\Support\Payments;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -34,7 +35,7 @@ class PreauctionController extends Controller
 
         $teams->each(function ($item, $key) use ($price) {
             $item->is_paid = false;
-            if ($price == 0) {
+            if (! Payments::areOn() || $price == 0) {
                 $item->is_paid = true;
             } else {
                 $item->is_paid = ($item->payment_id) ? true : false;

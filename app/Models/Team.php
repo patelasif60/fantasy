@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Support\Shirt;
 use App\Enums\TransferTypeEnum;
+use App\Support\Payments;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -182,7 +183,7 @@ class Team extends Model implements HasMedia
     {
         $price = Division::find($this->teamDivision->first()->id)->getPrice();
 
-        if ($price == 0) {
+        if (! Payments::areOn() || $price == 0) {
             return true;
         }
 

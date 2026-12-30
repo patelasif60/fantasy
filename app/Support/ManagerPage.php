@@ -64,7 +64,12 @@ class ManagerPage
         'division.auction.pdfdownloads' => ['auction', 'Auction pack', 'Print these for an auction around a table.', 'pack'],
         'division.auction.pendingpayment' => ['auction', 'Nearly auction time', 'Pay for the league and the auction can start.', 'pads'],
         'division.package.change' => ['auction', 'Change package', 'Pick what your league needs. You can change it until the auction.', 'pads'],
-        'division.payment.*' => ['auction', 'Payments', 'See who has paid before the season starts.', 'pegs'],
+        'league.search.league' => ['', 'Choose a league', 'Pick the league you want to join.', ''],
+        'division.team.approvals' => ['league', 'Join requests', 'Choose who can join your league.', 'pegs'],
+        'division.payment.teams' => ['auction', 'Checkout', '', 'pegs'],
+        'division.payment.checkout' => ['auction', 'Checkout', '', 'pegs'],
+        'division.payment.result' => ['auction', 'Payment', '', 'pegs'],
+        'division.payment.index' => ['auction', 'Payments', 'See who has paid before the season starts.', 'pegs'],
 
         // transfers
         'transfer.index' => ['transfers', 'Transfers', 'Everything you can do with your squad between auctions.', 'swap'],
@@ -172,6 +177,8 @@ class ManagerPage
             $page->title = $name === 'division.custom.cups.edit' ? 'Edit '.$cup->name : $cup->name;
         } elseif ($name === 'division.settings.edit') {
             $page->title = static::SETTINGS[$route->parameter('name')] ?? $page->title;
+        } elseif ($name === 'division.payment.index' && ! Payments::areOn()) {
+            [$page->title, $page->lead] = ['League teams', 'See who is in, and invite your friends.'];
         } elseif ($page->title === null) {
             $shown = $page->section === 'league' ? $page->division : (is_object($team) ? $team : null);
             $page->title = $shown ? $shown->name : ($page->section === 'league' ? 'Your league' : 'Your team');

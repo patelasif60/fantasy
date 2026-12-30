@@ -6,14 +6,14 @@
             <div class="col-12">
                 <ul class="top-navigation-bar text-center">
                     <li>
-                        @if($payment['message'] != 'SUCCESS')
+                        @if($state !== 'paid')
                             <a href="{{ route('manage.division.index') }}"><span><i class="fas fa-chevron-left"></i></span> &nbsp;&nbsp;Back</a>
                         @endif
                     </li>
 
                     <li class="text-center">
 			Payment
-                       @if($payment['message'] == 'SUCCESS') Complete @else Error @endif
+                       {{ ['paid' => 'Complete', 'busy' => 'Checking', 'failed' => 'Error'][$state] }}
                     </li>
                     <li>
                         @can('update', $division)
@@ -26,84 +26,41 @@
     </div>
 @endpush
 @section('content')
-
-    <div class="row align-items-center justify-content-center">
-        <div class="col-12 col-md-10 col-lg-8 col-xl-8">
-            <div class="container-wrapper">
-                @if($payment['message'] != 'SUCCESS')
-                    <div class="custom-alert alert-danger">
-                        <div class="alert-text">
-                            An error occured in your payment. Please go back and try again!
-                        </div>
-                    </div>
-                @else
-                <div class="container-body">
-                    <div class="row mt-1">
-                        <div class="col-12">
-                            <div class="payment-text text-white">
-                                <p class="mb-4">Thank you for your recent payment to Fantasy League.Your payment has been securely processed.The details of your purchase appear below:</p>
-
-                                <p class="mb-0">Date:  {{carbon_format_to_time($payment['divisionPaymentDetail']->created_at)}}</p>
-                                <p class="mb-0">Reference: {{$payment['divisionPaymentDetail']->worldpay_ordercode}}</p>
-                                <p>Items:</p>
-                                    <ol>
-                                        @foreach($payment['teams'] as $team)
-                                            @if(count($payment['teams']) != ($payment['teams']['freeCount']+1))
-                                                <li>
-                                                    {{$team->team->divisionTeam->division->package->name}} (£{{$team->team->divisionTeam->division->package->price}}) &#10005  {{count($payment['teams'])-($payment['teams']['freeCount']+1)}} teams.
-                                                </li>
-                                            @endif
-                                            @if($team->team->divisionTeam->division->prize_pack)
-                                                <li>{{$team->team->divisionTeam->division->prizePack->name}} (£{{$team->team->divisionTeam->division->prizePack->price}}) &#10005  {{count($payment['teams'])-1}} teams.</li>
-                                            @endif
-                                        @break
-                                        @endforeach
-                                    </ol>
-                                <p class="mb-0">Total : £{{$payment['divisionPaymentDetail']->amount}}</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                 <div class="container-body">
-                    {{-- <ul class="custom-list-group list-group-white mb-3">
-                    @foreach($division->divisionTeamsWithoutPivot as $divisionTeam)
-                    @foreach($payment['teams'] as $team)
-                     @if($divisionTeam->team_id == $team->team_id)
-                        <li>
-                            <div class="list-element">
-                                @foreach($division->divisionTeams as $devTeam)
-                                     @if($devTeam->id == $team->team_id)
-                                        <span>{{$devTeam->name}} - {{$division->package->name}} (£{{$division->package->price}}) {{$division->prize_pack?'- Prize(£'.$division->getPrize().')' :' '}}</span>
-                                    @endif
-                                @endforeach
-                                @if($divisionTeam->is_free)
-                                    <span>£{{$division->prizePack->price}}</span>
-                                @else
-                                    <span>£{{$payment['price']}}</span>
-                                @endif
-
-                            </div>
-                        </li>
-                       @endif
-                      @endforeach
-                    @endforeach
-                        <li class="font-weight-bold">
-                            <div class="list-element">
-                                <span>Total</span>
-                                <span>£{{$payment['divisionPaymentDetail']->amount}}</span>
-                            </div>
-                        </li>
-                    </ul> --}}
-                    <div class="receipt-number text-white">{{-- Receipt #{{$payment['divisionPaymentDetail']->id}} --}}</div>
-                        <div class="row my-3 justify-content-center">
-                            <div class="col-md-4">
-                                <a href = "{{ route('manage.division.payment.index',['division' => $division,'type'=>'league'])}}?via={{$via}}" type="button" class="btn btn-primary btn-block" id = "makePayment" data-form="#js-league-team-selection-form">Done</a>
-                            </div>
-                        </div>
-                   </div>
-                 </div>
-                @endif
-        </div>
-    </div>
-</div>
+@php($back = route('manage.division.payment.index', ['division' => $division, 'type' => 'league']))
+@if ($state === 'failed')
+    <section class="pay-done is-bad">
+        <span class="pay-mark">@include('partials.theme.icon', ['name' => 'x'])</span>
+        <h2>Your payment did not go through</h2>
+        <p>Nothing has been charged. Please try again, or choose another way to pay.</p>
+        <a href="{{ route('manage.division.payment.checkout', array_filter(['division' => $division, 'teams' => $teamIds, 'via' => $via])) }}" class="btn btn-primary btn-block">Try again</a>
+        <a class="pay-back" href="{{ $back }}">Back to payments</a>
+    </section>
+@elseif ($state === 'busy')
+    <section class="pay-done is-busy">
+        <span class="pay-mark">@include('partials.theme.icon', ['name' => 'clock'])</span>
+        <h2>We are checking your payment</h2>
+        <p>This can take a few minutes. Please do not pay again: open this page once more to see the result.</p>
+        <a href="{{ url()->full() }}" class="btn btn-primary btn-block">Check again</a>
+        <a class="pay-back" href="{{ $back }}">Back to payments</a>
+    </section>
+@else
+    <section class="pay-done">
+        <span class="pay-mark">@include('partials.theme.icon', ['name' => 'check'])</span>
+        <h2>Thank you, your payment is in</h2>
+        <p>Here is your receipt for {{ $division->name }}.</p>
+        <dl>
+            <div><dt>Date</dt><dd>{{ carbon_format_to_time($payment->created_at) }}</dd></div>
+            <div><dt>Reference</dt><dd>{{ $payment->token }}</dd></div>
+            @foreach ($lines as [$item, $price, $count])
+                <div><dt>{{ $item }}, £{{ number_format($price, 2) }} each</dt><dd>{{ $count }} {{ $count == 1 ? 'team' : 'teams' }}</dd></div>
+            @endforeach
+        </dl>
+        <p class="pay-total"><span>Total paid</span><strong>£{{ number_format((float) $payment->amount, 2) }}</strong></p>
+        @if ($via === 'social')
+            <a href="{{ route('manage.division.app.info', ['division' => $division, 'via' => 'social']) }}" class="btn btn-primary btn-block">Continue</a>
+        @else
+            <a href="{{ $back }}" class="btn btn-primary btn-block">Back to payments</a>
+        @endif
+    </section>
+@endif
 @endsection

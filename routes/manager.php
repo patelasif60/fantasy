@@ -110,9 +110,10 @@ Route::middleware(['auth', 'role:user'])->group(function () {
                 //League payment routes
                 Route::get('/division/{division}/{type}/payment/index', 'LeaguePaymentsController@index')->name('manage.division.payment.index');
                 Route::get('/division/{division}/{type}/preauction/index', 'LeaguePaymentsController@auctionIndex')->name('manage.auction.payment.index');
-                Route::post('/division/{division}/payment/teams', 'LeaguePaymentsController@select')->name('manage.division.payment.teams');
-                Route::post('/division/{division}/payment/checkout', 'LeaguePaymentsController@checkout')->name('manage.division.payment.checkout');
-                Route::post('/division/{division}/payment/', 'LeaguePaymentsController@payment')->name('manage.division.payment');
+                Route::get('/division/{division}/payment/teams', 'LeaguePaymentsController@select')->name('manage.division.payment.teams');
+                Route::get('/division/{division}/payment/checkout', 'LeaguePaymentsController@checkout')->name('manage.division.payment.checkout');
+                Route::post('/division/{division}/payment/', 'LeaguePaymentsController@payment')->middleware('throttle:30,1')->name('manage.division.payment');
+                Route::get('/division/{division}/payment/{payment}/result', 'LeaguePaymentsController@result')->name('manage.division.payment.result');
                 //Settings legue
                 Route::get('/leagues/{division}/settings', 'DivisionsController@leagueSettings')->name('manage.division.settings');
                 Route::get('/leagues/{division}/custom/cups', 'CustomCupsController@index')->name('manage.division.custom.cups.index');

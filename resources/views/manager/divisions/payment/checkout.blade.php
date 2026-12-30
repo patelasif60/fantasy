@@ -1,7 +1,7 @@
 @extends('layouts.manager')
 
 @push('page-scripts')
-<script type="text/javascript" src="https://cdn.worldpay.com/v1/worldpay.js"></script>
+<script type="text/javascript" src="https://js.stripe.com/endive/stripe.js"></script>
 <script type="text/javascript" src="{{ asset('js/manager/divisions/payment/payment_league.js')}}"></script>
 
 @endpush
@@ -28,25 +28,38 @@
     </div>
 @endpush
 @section('content')
-<div class="row justify-content-center div-continer division-make-payment">
-	<div class="col-12 col-sm-12 col-md-6 col-xl-4">
-		<div class="block text-white">
-		<form class="js-league-checkout-payment-form" action="{{route('manage.division.payment', ['division' => $division])}}?via={{$via}}"  id = "paymentForm" method="post" data-clientkey={{$clientKey}}>
-			{{ csrf_field() }}
-			<div class="block-content block-content-full">
-				<div class="row d-flex justify-content-center">
-					<div id='paymentSection'></div>
-				</div>
-			</div>
-			<div class="block-content block-content-full block-content-sm bg-body-light text-center">
-			  <div class="form-group">
-				<label for="name" class="required"><h3>Amount - £{{ number_clean($amount) }} </h3></label>
-				<button type="submit" class="btn btn-primary btn-block" id = "makePayment" data-form="#paymentForm">Make Payment</button>
-              </div>
-			</div>
-		</form>
-		</div>
-	</div>
-</div>
-
+<form class="pay" action="{{ route('manage.division.payment', ['division' => $division]) }}" id="paymentForm" method="post" data-key="{{ config('services.stripe.key') }}" data-currency="{{ \App\Support\Payments::currency() }}" data-without="{{ implode(',', \App\Support\Payments::SLOW) }}">
+    @csrf
+    <input type="hidden" name="via" value="{{ $via }}">
+    {{-- Only to notice a price that changed meanwhile: the server works out what is charged --}}
+    <input type="hidden" name="total" value="{{ \App\Support\Payments::pence($amount) }}">
+    @foreach ($places as $place)
+        <input type="hidden" name="teams[]" value="{{ $place->team_id }}">
+    @endforeach
+    <div class="pay-main">
+        <h2>How do you want to pay?</h2>
+        @if (\App\Support\Payments::areTest())
+            <p class="pay-test"><b>Test mode: no real money is taken.</b> To try a card, use number 4242 4242 4242 4242, any future date and any three digits.</p>
+        @endif
+        <div class="pay-card">
+            <div id="paymentSection"></div>
+            <p class="pay-wait">@include('partials.theme.icon', ['name' => 'card'])<span>Opening the ways to pay…</span></p>
+            <p class="pay-wait pay-off" role="status">@include('partials.theme.icon', ['name' => 'card'])<span><b>Payments are not available right now.</b> Nothing has been charged. Please try again later or ask your chairman.</span></p>
+        </div>
+        <p class="pay-problem" id="paymentProblem" role="alert" hidden></p>
+        <p class="pay-note">@include('partials.theme.icon', ['name' => 'lock'])Payments are handled by Stripe. We never see your card or bank details.</p>
+    </div>
+    <aside class="pay-sum">
+        <h2>Your order</h2>
+        <ul>
+            @foreach ($places as $place)
+                <li><img class="pay-shirt" src="{{ \App\Support\Shirt::url($place->team->shirtName()) }}" alt=""><span><b>{{ $place->team->name }}</b>{{ $place->team->consumer->user->first_name }} {{ $place->team->consumer->user->last_name }}</span></li>
+            @endforeach
+        </ul>
+        <p class="soft">{{ $division->name }}</p>
+        <p class="pay-total"><span>Total</span><strong>£{{ number_format($amount, 2) }}</strong></p>
+        <button type="submit" class="btn btn-primary btn-block" id="makePayment" disabled>Pay £{{ number_format($amount, 2) }}</button>
+        <a class="pay-back" href="{{ route('manage.division.payment.index', ['division' => $division, 'type' => 'league']) }}">Back to payments</a>
+    </aside>
+</form>
 @endsection

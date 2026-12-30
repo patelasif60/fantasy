@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Repositories\DivisionTeamRepository;
 use App\Repositories\LeaguePaymentRepository;
 
 class LeaguePaymentService
@@ -15,46 +14,30 @@ class LeaguePaymentService
     protected $leaguePaymentRepository;
 
     /**
-     * The DivisionTeamRepository repository instance.
-     *
-     * @var DivisionTeamRepository
-     */
-    protected $divisionTeamRepository;
-
-    /**
      * Create a new service instance.
      *
      * @param LeaguePaymentRepository $leaguePaymentRepository
      */
-    public function __construct(LeaguePaymentRepository $leaguePaymentRepository, DivisionTeamRepository $divisionTeamRepository)
+    public function __construct(LeaguePaymentRepository $leaguePaymentRepository)
     {
         $this->leaguePaymentRepository = $leaguePaymentRepository;
-        $this->divisionTeamRepository = $divisionTeamRepository;
     }
 
-    public function getCheckoutData($data, $division, $user)
+    /**
+     * The checkout for a team that has just joined a league, or null when it has nothing to pay.
+     */
+    public function checkoutUrl($division, $team)
     {
-        return $this->leaguePaymentRepository->getCheckoutData($data, $division, $user);
-    }
+        if (! app(StripePaymentService::class)->unpaidPlaces($division)->contains('team_id', $team->id)) {
+            return null;
+        }
 
-    public function makePayment($data, $division, $user)
-    {
-        return $this->leaguePaymentRepository->makePayment($data, $division, $user);
+        return route('manage.division.payment.checkout', ['division' => $division, 'teams' => [$team->id], 'via' => 'social']);
     }
 
     public function getLeaguePaymentStatus($division, $consumer)
     {
         return $this->leaguePaymentRepository->getLeaguePaymentStatus($division, $consumer);
-    }
-
-    public function getLeagueUnpaidTeamsList($division)
-    {
-        return $this->leaguePaymentRepository->getUnpaidLeagueTeams($division->id)->get()->pluck('team_id')->all();
-    }
-
-    public function isLeagueAccessible($division)
-    {
-        return $this->leaguePaymentRepository->isLeagueAccessible($division);
     }
 
     public function getUnpaidLeagues()
@@ -70,10 +53,5 @@ class LeaguePaymentService
     public function getTeamsSortByUser($data, $division)
     {
         return $this->leaguePaymentRepository->getTeamsSortByUser($data, $division);
-    }
-
-    public function checkPaymentForSocialLeague($id, $division)
-    {
-        return $this->leaguePaymentRepository->checkPaymentForSocialLeague($id, $division);
     }
 }

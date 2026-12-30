@@ -57,7 +57,7 @@ class OnlineSealedBidsAuctionRoundSocialLeagues extends Command
         $this->info('Social league round and auction start process start.');
 
         foreach ($divisions as $division) {
-            $isPaid = $division->divisionTeams()->Approve()->whereNotNull('payment_id')->count();
+            $isPaid = $division->paidTeamsCount();
 
             $this->info('Found Paid Teams '.$isPaid);
 

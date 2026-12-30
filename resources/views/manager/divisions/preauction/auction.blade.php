@@ -47,9 +47,9 @@
                                     </div>
                                     <div class="alert-text text-dark">
                                         @can('ownLeagues',$division)
-                                            <div><a href="{{ route('manage.division.payment.index',['division' => $division,'type' => 'league']) }}">Click here</a>&nbsp;to pay for your team, remove teams or invite other managers.</div>
+                                            <div><a href="{{ route('manage.division.payment.index',['division' => $division,'type' => 'league']) }}">Click here</a>&nbsp;to {{ \App\Support\Payments::areOn() ? 'pay for your team, ' : '' }}remove teams or invite other managers.</div>
                                         @else
-                                            <div><a href="{{ route('manage.division.payment.index',['division' => $division,'type' => 'league']) }}">Click here</a>&nbsp;to pay for your team or invite other managers.</div>
+                                            <div><a href="{{ route('manage.division.payment.index',['division' => $division,'type' => 'league']) }}">Click here</a>&nbsp;to {{ \App\Support\Payments::areOn() ? 'pay for your team' : 'see the teams' }} or invite other managers.</div>
                                         @endcan
                                     </div>
                                 </div>

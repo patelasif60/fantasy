@@ -37,12 +37,12 @@
                                         @if($division->package->private_league == 'Yes')
                                             Once you have completed the auction, you will have access to your team.
                                         @else
-                                        Once there are more than five paid teams in this league your online sealed bids auction will commence at 12:00 UK time on Friday. The first round bid deadline will be 12:00 UK time the following Monday (allowing you 72 hours to place your first round bids), with bidding rounds every 24 hours thereafter until the auction is complete – which usually takes four or five rounds. We will notify you when the auction is live.
+                                        Once there are at least five {{ \App\Support\Payments::areOn() ? 'paid ' : '' }}teams in this league your online sealed bids auction will commence at 12:00 UK time on Friday. The first round bid deadline will be 12:00 UK time the following Monday (allowing you 72 hours to place your first round bids), with bidding rounds every 24 hours thereafter until the auction is complete – which usually takes four or five rounds. We will notify you when the auction is live.
                                         @endif
                                     @elsecan('ownTeamInParentAssociatedLeague', $division)
                                         You do not currently have a team in this division. Please navigate to your own division via the top navigation before selecting TEAM.
                                     @else
-                                        Once all teams have paid and your auction is complete, you will have access to your team.
+                                        Once {{ \App\Support\Payments::areOn() ? 'all teams have paid and ' : '' }}your auction is complete, you will have access to your team.
                                     @endcan
                                 </div>
                             </div>

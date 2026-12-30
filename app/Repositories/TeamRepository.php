@@ -389,7 +389,6 @@ class TeamRepository
             'amount' => null,
             'status' => 'SUCCESS',
             'token' => 'By admin mark as paid',
-            'worldpay_ordercode' => 'By admin mark as paid',
         ]);
 
         return $division->pivot->fill(['payment_id' => $divisionPaymentDetail->id])->save();

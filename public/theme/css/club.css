@@ -331,6 +331,13 @@ body.cu{margin:0;padding:0;background:#fff!important;color:var(--ink);font:400 1
 .cu .page .team-management-stepper,.cu .fm .team-management-stepper{padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
 .cu .page .team-management-stepper:has(.team-crest-wrapper){height:100%}
 
+/* cards that lead somewhere: icon, text and arrow share one centre line, on every page and screen size */
+.cu .team-management-stepper .team-management-block:not(:has(.team-crest-wrapper)){align-items:center!important;min-height:76px;padding:16px 20px}
+.cu .team-management-stepper .team-management-block.has-icon:not(:has(.team-crest-wrapper)){padding-right:60px}
+.cu .team-management-stepper .team-management-block.has-icon::after{top:50%;right:20px;margin:0;transform:translateY(-50%)}
+.cu .cta-block-stepper-options .content-wrapper>*{margin:0;padding-right:0!important}.cu .cta-block-stepper-options .content-wrapper p{margin-top:4px}.cu .cta-block-stepper-options .img-cup{display:block}
+@media(max-width:700px){.cu .team-management-stepper .team-management-block:not(:has(.team-crest-wrapper)){padding:14px 16px}.cu .team-management-stepper .team-management-block.has-icon:not(:has(.team-crest-wrapper)){padding-right:52px}.cu .team-management-stepper .team-management-block.has-icon::after{right:16px}}
+
 .cu .badge:empty{display:none}
 
 /* weeks and rounds to choose from */
@@ -630,6 +637,58 @@ body.cu-admin{--deep:#1a1720;--field:#d9d2de;--on:#1a1720;--tint:#f8f6f9;--tint2
 @media(max-width:700px){.cu-admin .form-group.row>[class*=col-],.cu-admin .js-filter-form [class*=col-]{flex:0 0 100%;max-width:100%}.cu-admin .form-group.row>[class*=col-]+[class*=col-]{margin-top:16px}.cu-admin .js-filter-form [class*=col-]+[class*=col-]{margin-top:0}.cu-admin .js-filter-form label:empty{display:none}}
 .cu-admin .form-group>.btn+.btn,.cu-admin .form-group a.btn+button.btn,.cu-admin .form-group button.btn+a.btn{margin-left:8px}
 @media(max-width:700px){.cu-admin form .row>[class*=col-]{flex:0 0 100%;max-width:100%}.cu-admin .block-options{flex:0 1 auto}}
+
+/* league cards with a line under the name: the whole card is the link, and the line sits inside it */
+.cu .cta-block-stepper-options.team-management-stepper:has(>.team-management-block+p){position:relative;display:block;padding:16px 60px 16px 20px!important;border:1.5px solid var(--line)!important;border-radius:18px!important;background:#fff!important}
+.cu .cta-block-stepper-options.team-management-stepper:has(>.team-management-block+p):hover{border-color:var(--deep)!important;background:var(--tint)!important}
+.cu .cta-block-stepper-options.team-management-stepper>.team-management-block:has(+p){position:static!important;min-height:0;padding:0;border:0!important;background:none!important;font-size:18px;font-weight:750;line-height:1.25}
+.cu .cta-block-stepper-options.team-management-stepper>.team-management-block+p{margin:3px 0 0!important;padding:0;color:var(--soft);font-size:14px;font-weight:400;line-height:1.45}
+
+/* cards with a tick box: a team to pay for, a league to link */
+.cu label.team-payment-block{display:block;margin:0 0 12px!important;cursor:pointer}
+.cu .team-payment-block .team-management-block:not(:has(.team-crest-wrapper)){gap:16px}
+.cu .team-payment-block:has(input:checked) .team-management-block{border-color:var(--deep)!important;background:var(--tint)!important}
+.cu label.team-payment-block .team-detail-wrapper{flex:1;min-width:0}.cu label.team-payment-block .team-title{font-size:18px}
+.cu label.team-payment-block .team-detail-wrapper p:not(.team-title){margin:3px 0 0;color:var(--soft)!important;font-size:14px;line-height:1.4}
+.cu .team-payment-block .team-amount{flex:none;margin:0;font-size:20px;font-weight:800;line-height:1.15;text-align:right;white-space:nowrap}
+.cu .team-amount small{display:block;margin-top:2px;color:var(--soft);font-size:13px;font-weight:500}.cu .team-amount s{margin-right:4px;color:var(--soft);font-size:15px;font-weight:500}
+.cu .team-selection-payment .custom-control{width:28px;height:28px;min-height:0;padding:0}.cu .team-selection-payment .custom-control-label{display:block;width:28px;height:28px;padding:0}
+.cu .team-selection-payment .custom-control-label::before,.cu .team-selection-payment .custom-control-label::after{left:0;top:0;width:28px;height:28px}
+
+/* who has paid: one card per team, with the amount to pay as a button */
+.cu .auction-listing .auction-list-group .auction-list-group-item{margin:0 0 12px;padding:16px 20px}.cu .auction-listing .auction-list-group .auction-list-group-item:last-child{margin-bottom:0}
+.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items{flex-wrap:wrap;gap:12px 16px}.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item:first-child{flex:1 1 170px;min-width:0;gap:16px}.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item:not(:first-child){margin-left:auto}.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item>form{gap:10px;margin:0}
+.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item .league-crest{flex:none;width:52px;height:52px;margin:0}.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item .league-crest img{width:100%;height:100%;margin:0;object-fit:contain}
+.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item .team-name{font-size:18px;line-height:1.25}.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item .owner-name{margin-top:3px;color:var(--soft);font-size:14px;line-height:1.4}
+.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item .status{flex-direction:row;align-items:center;gap:8px;min-height:40px;padding:0;color:var(--soft)}.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item .status i{font-size:16px}.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item .status .status-text{font-size:14px;font-weight:650;line-height:1.2}
+.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item .status.is-paid:not(.is-strike){color:var(--good)}
+.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item .status.is-delete{padding:0 10px;color:var(--soft)}.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item .status.is-delete:hover{color:var(--bad);opacity:1}
+.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item a.status.is-unpaid{padding:0 16px;border:0;border-radius:999px;background:var(--deep);color:#fff}.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item a.status.is-unpaid i{color:inherit}.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item a.status.is-unpaid:hover{color:#fff;opacity:.88}
+
+.cu .cta-block-preauction .cta-title{margin-bottom:6px;font-size:22px;line-height:1.2}.cu .cta-block-preauction .cta-link a{font-size:15px;line-height:1.7;text-underline-offset:4px}.cu .cta-block-preauction .icon-add img{width:24px;height:24px}
+.cu .custom-alert .alert-text{display:block!important;flex:1;min-width:0;text-align:left}.cu .custom-alert .alert-text .has-icon{display:inline;padding:0}.cu .custom-alert .alert-text a{display:inline;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+
+/* someone asking to join the league */
+.cu .approval-block{padding:24px;border:1.5px solid var(--line);border-radius:18px;background:#fff;box-shadow:none}.cu .approval-block .manager-name{display:block;font-size:20px;line-height:1.25}
+@media(max-width:700px){.cu .auction-listing .auction-list-group .auction-list-group-item{padding:14px 16px}.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item:first-child{gap:12px}.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item .league-crest{width:42px;height:42px}.cu .auction-listing .auction-list-group .auction-list-group-item .auction-items .item .team-name{font-size:16px}.cu .approval-block{padding:18px 16px}}
+
+/* paying: what you choose on the left, your order on the right */
+.pay{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px 48px;align-items:start}.pay>*{min-width:0}
+.cu .pay h2,.cu .pay-done h2{margin:0;font-size:clamp(22px,2vw,28px);line-height:1.12}.pay h2+.soft{margin:8px 0 22px}
+.pay-shirt{flex:none;width:52px;height:52px;object-fit:contain}
+.pay-sum{position:sticky;top:96px;padding:28px;border-radius:22px;background:var(--tint2)}.pay-sum .soft{margin:14px 0 0;font-size:14px}
+.pay-sum dl,.pay-done dl{margin:20px 0 0}.pay-sum dl div,.pay-done dl div{display:flex;justify-content:space-between;gap:20px;padding:9px 0}.pay-sum dt,.pay-done dt{font-weight:500}.pay-sum dd,.pay-done dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.pay-sum ul{display:grid;gap:12px;margin:20px 0 0;padding:0;list-style:none}.pay-sum li{display:flex;align-items:center;gap:14px;color:var(--soft);font-size:14px;line-height:1.35}.pay-sum li b{display:block;color:var(--ink);font-size:16px}
+.cu .pay-total{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:20px 0 22px;padding-top:18px;border-top:1.5px solid color-mix(in srgb,var(--deep) 22%,transparent);font-size:17px;font-weight:650}.pay-total strong{font-size:34px;font-weight:800;font-variation-settings:var(--wide);line-height:1;letter-spacing:-.02em}
+.cu .pay-back{display:block;margin-top:16px;font-weight:650;text-align:center;text-underline-offset:4px}
+.pay-card{margin-top:20px;padding:28px;border:1.5px solid var(--line);border-radius:18px}
+.cu .pay-wait{display:flex;gap:16px;margin:0;color:var(--soft)}.pay-wait .ic{width:32px;height:32px;color:var(--deep)}.pay-wait b{display:block;color:var(--ink)}#paymentSection:not(:empty)~.pay-wait,.cu .pay:not(.is-offline) .pay-off,.cu .pay.is-offline .pay-wait:not(.pay-off){display:none}
+.cu .pay-test{margin:16px 0 0;padding:14px 18px;border-radius:14px;background:var(--tint2);font-size:15px;line-height:1.5}
+.cu .pay-problem{margin:16px 0 0;padding:14px 18px;border:1.5px solid var(--bad);border-radius:14px;color:var(--bad);font-weight:650}.pay-done.is-busy .pay-mark{background:var(--deep)}.pay-done.is-busy .btn{margin-top:24px}
+.cu .pay-note{display:flex;align-items:center;gap:8px;margin:14px 0 0;color:var(--soft);font-size:14px}.pay-note .ic{width:18px;height:18px}
+.pay-done{max-width:600px;padding:36px;border-radius:22px;background:var(--tint2)}.cu .pay-done h2+p{margin:8px 0 0}.pay-mark{display:grid;place-items:center;width:56px;height:56px;margin-bottom:20px;border-radius:50%;background:var(--good);color:#fff}.pay-mark .ic{width:28px;height:28px;stroke-width:2.6}.pay-done.is-bad .pay-mark{background:var(--bad)}.pay-done.is-bad .btn{margin-top:24px}
+@media(max-width:960px){.pay{grid-template-columns:minmax(0,1fr);gap:28px}.pay-sum{position:static}}
+@media(max-width:700px){.pay-shirt{width:42px;height:42px}.cu .team-payment-block .team-management-block:not(:has(.team-crest-wrapper)){gap:12px}.cu label.team-payment-block .team-title{font-size:16px}.cu .team-payment-block .team-amount{font-size:17px}.pay-sum,.pay-card{padding:20px}.pay-done{padding:24px 20px}.pay-total strong{font-size:30px}.cu .cta-block-stepper-options.team-management-stepper:has(>.team-management-block+p){padding:14px 52px 14px 16px!important}}
 
 .cu [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Intervention\Image\ImageManager;
+use Stripe\StripeClient;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -29,6 +30,10 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->singleton(ImageManager::class, function () {
             return ImageManager::gd();
+        });
+
+        $this->app->bind(StripeClient::class, function () {
+            return new StripeClient(['api_key' => config('services.stripe.secret') ?: null, 'max_network_retries' => 2]);
         });
 
         if (! class_exists('FantasyLeague')) {

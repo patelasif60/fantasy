@@ -42,7 +42,8 @@ class TeamPolicy
                 || $user->consumer->ownLeagues($team->teamDivision->first())
                 || $user->consumer->coChairmanOwnLeagues($team->teamDivision->first())
             ) {
-                return (! $team->isPaid()) ? true : false;
+                // A team that has been paid for can not be removed
+                return ! $team->isOnlyPaid();
             }
 
             return false;

@@ -18,6 +18,8 @@
     'x' => '<path d="M6 6l12 12M18 6 6 18"/>',
     'cup' => '<path d="M7 4h10v5a5 5 0 0 1-10 0ZM7 5H3c0 4 2 5 4 5M17 5h4c0 4-2 5-4 5M12 14v4M8 21h8M9 18h6"/>',
     'edit' => '<path d="M4 20l1-4L16 5l3 3L8 19Z"/>',
+    'lock' => '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    'card' => '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3 10h18M7 15h4"/>',
     'menu' => '<path d="M4 7h16M4 12h16M4 17h16"/>',
 ])
 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{!! $shapes[$name] !!}</svg>

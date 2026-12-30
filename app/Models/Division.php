@@ -11,6 +11,7 @@ use App\Enums\PlayerContractPosition\MergeDefenderDefensiveMidfielderEnum;
 use App\Enums\PlayerContractPosition\MergeDefenderNoDefensiveMidfielderEnum;
 use App\Enums\PlayerContractPosition\UnMergeDefenderDefensiveMidfielderEnum;
 use App\Enums\PlayerContractPosition\UnMergeDefenderNoDefensiveMidfielderEnum;
+use App\Support\Payments;
 
 class Division extends Model
 {
@@ -143,9 +144,21 @@ class Division extends Model
         return Arr::has($this->prizePack, 'price') ? number_format((float) $this->package->price + $this->prizePack->price, 2, '.', '') : $this->package->price;
     }
 
+    /**
+     * What still has to be paid for a team in this league, in pounds. A free place only pays for the prize pack.
+     */
+    public function amountDue(DivisionTeam $place)
+    {
+        if (! Payments::areOn() || $place->payment_id) {
+            return 0.0;
+        }
+
+        return round((float) ($place->is_free ? $this->getPrize() : $this->getPrice()), 2);
+    }
+
     public function isPaid()
     {
-        if ($this->getPrice() == 0) {
+        if (! Payments::areOn() || $this->getPrice() == 0) {
             return true;
         }
 
@@ -212,7 +225,7 @@ class Division extends Model
 
     public function paidTeamsCount()
     {
-        if ($this->getPrice() > 0) {
+        if (Payments::areOn() && $this->getPrice() > 0) {
             if ($this->getPrize() == 0) {
                 return $this->divisionTeams()->approve()->where(function ($query) {
                     $query->whereNotNull('payment_id')->orWhere('is_free', 1);

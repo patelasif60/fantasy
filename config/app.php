@@ -243,8 +243,6 @@ return [
         'Validator' => Illuminate\Support\Facades\Validator::class,
         'View' => Illuminate\Support\Facades\View::class,
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
-        'Worldpay' => Worldpay\Worldpay::class,
-        'WorldpayException' => Worldpay\WorldpayException::class,
         'PDF' => Barryvdh\Snappy\Facades\SnappyPdf::class,
         'Profanity' => Askedio\Laravel5ProfanityFilter\ProfanityFilter::class,
         'Setting' => Anlutro\LaravelSettings\Facade::class,

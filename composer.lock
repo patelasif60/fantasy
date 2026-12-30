@@ -4,15 +4,15 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6084adec116ba8a038394aee4b7b5b2e",
+    "content-hash": "68d7663fd940d01e64c4f4442fc566a2",
     "packages": [
         {
             "name": "aecor/laravel-master-password",
-            "version": "dev-laravel-13",
+            "version": "dev-upgrade-laravel-13",
             "dist": {
                 "type": "path",
                 "url": "packages/aecor/laravel-master-password",
-                "reference": "9192ee5caa6c946a492c534f14057e7efd37f852"
+                "reference": "05cd099c6a919d2a2f055fe89bfedc124f90259d"
             },
             "require": {
                 "php": "^8.2"
@@ -73,11 +73,11 @@
         },
         {
             "name": "aecor/opta-sdapi-php",
-            "version": "dev-laravel-13",
+            "version": "dev-upgrade-laravel-13",
             "dist": {
                 "type": "path",
                 "url": "packages/aecor/opta-sdapi-php",
-                "reference": "928344e5c46e02c5298a419db4526b1e16af046d"
+                "reference": "3a9b505b780a151651251a930d38d00b1a687a22"
             },
             "require": {
                 "guzzlehttp/guzzle": "^7.0"
@@ -8702,6 +8702,69 @@
             "time": "2026-12-16T10:29:14+00:00"
         },
         {
+            "name": "stripe/stripe-php",
+            "version": "v24.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/stripe/stripe-php.git",
+                "reference": "de33b89b68a161a0792323fe369f1eb6a33a8568"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/stripe/stripe-php/zipball/de33b89b68a161a0792323fe369f1eb6a33a8568",
+                "reference": "de33b89b68a161a0792323fe369f1eb6a33a8568",
+                "shasum": ""
+            },
+            "require": {
+                "ext-curl": "*",
+                "ext-json": "*",
+                "ext-mbstring": "*",
+                "php": ">=7.4.0"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "3.94.0",
+                "phpstan/phpstan": "^1.2",
+                "phpunit/phpunit": "^8.0 || ^9.0",
+                "symfony/var-dumper": "^5.4 || ^6.4 || ^7.4 || ^8.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "2.0-dev"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "lib/version_check.php"
+                ],
+                "psr-4": {
+                    "Stripe\\": "lib/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Stripe and contributors",
+                    "homepage": "https://github.com/stripe/stripe-php/contributors"
+                }
+            ],
+            "description": "Stripe PHP Library",
+            "homepage": "https://stripe.com/",
+            "keywords": [
+                "api",
+                "payment processing",
+                "stripe"
+            ],
+            "support": {
+                "issues": "https://github.com/stripe/stripe-php/issues",
+                "source": "https://github.com/stripe/stripe-php/tree/v24.0.0"
+            },
+            "time": "2026-12-17T20:04:04+00:00"
+        },
+        {
             "name": "symfony/clock",
             "version": "v7.4.21",
             "source": {
@@ -12155,55 +12218,6 @@
                 "source": "https://github.com/dwightwatson/active/tree/7.3.0"
             },
             "time": "2026-03-18T10:04:30+00:00"
-        },
-        {
-            "name": "worldpay/worldpay-lib-php",
-            "version": "2.1.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/Worldpay/worldpay-lib-php.git",
-                "reference": "19995ee5a685b83986ac64e1e44561ea8b1a1c86"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/Worldpay/worldpay-lib-php/zipball/19995ee5a685b83986ac64e1e44561ea8b1a1c86",
-                "reference": "19995ee5a685b83986ac64e1e44561ea8b1a1c86",
-                "shasum": ""
-            },
-            "require": {
-                "ext-curl": "*",
-                "php": ">=5.3.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Worldpay\\": "lib/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Worldpay",
-                    "homepage": "https://online.worldpay.com"
-                }
-            ],
-            "description": "Worldpay PHP Library",
-            "homepage": "https://online.worldpay.com",
-            "keywords": [
-                "api",
-                "payments",
-                "uiisthebest",
-                "worldpay"
-            ],
-            "support": {
-                "issues": "https://github.com/Worldpay/worldpay-lib-php/issues",
-                "source": "https://github.com/Worldpay/worldpay-lib-php/tree/v2.1.2"
-            },
-            "abandoned": true,
-            "time": "2016-09-19T10:24:16+00:00"
         },
         {
             "name": "yajra/laravel-datatables",

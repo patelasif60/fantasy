@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Events\Manager\Divisions\LeaguePaymentReminderEvent;
 use App\Services\LeaguePaymentService;
+use App\Support\Payments;
 use Illuminate\Console\Command;
 
 class SendLeaguePaymentReminderEmail extends Command
@@ -41,6 +42,12 @@ class SendLeaguePaymentReminderEmail extends Command
      */
     public function handle()
     {
+        if (! Payments::areOn()) {
+            $this->info('Payments are not set up, so no reminders were sent.');
+
+            return;
+        }
+
         $unpaidTeams = $this->service->getUnpaidLeagues();
 
         $emailDetails = [];

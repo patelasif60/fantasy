@@ -59,10 +59,4 @@ return [
         'project_id' => env('FCM_PROJECT_ID'),
         'credentials' => env('FCM_CREDENTIALS'),
     ],
-
-    'worldpay' => [
-        'client_key'  => env('WORLDPAY_CLIENT_KEY'),
-        'service_key' => env('WORLDPAY_SERVICE_KEY'),
-        'merchant_id' => env('WORLDPAY_MERCHANT_ID'),
-    ],
 ];
