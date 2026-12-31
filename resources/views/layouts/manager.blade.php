@@ -72,7 +72,7 @@
         @stack('plugin-scripts')
         @routes
         <script src="{{ asset('js/manager/realtime.js') }}"></script>
-        <script src="{{ asset('js/manager/global.js')}}"></script>
+        <script src="{{ asset('js/manager/global.js') }}?v={{ filemtime(public_path('js/manager/global.js')) }}"></script>
         @include('partials.theme.scripts')
         @stack('page-scripts')
         @include('partials.google_analytics')

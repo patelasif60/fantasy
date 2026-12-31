@@ -7,13 +7,16 @@ use Validator;
 use App\Models\Team;
 use App\Models\Player;
 use App\Models\Division;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use App\Services\AuctionRules;
 use App\Services\AuctionService;
 use App\Services\PackageService;
 use App\Http\Controllers\Controller;
 use App\Enums\TeamPointsPositionEnum;
 use App\Services\ValidateFormationService;
 use App\Enums\PlayerContractPosition\AllPositionEnum;
+use Illuminate\Support\Arr;
 
 class LiveOfflineAuctionController extends Controller
 {
@@ -32,8 +35,14 @@ class LiveOfflineAuctionController extends Controller
      */
     protected $packageService;
 
-    public function __construct(AuctionService $service, ValidateFormationService $validateFormationService, PackageService $packageService)
+    /**
+     * @var AuctionRules
+     */
+    protected $rules;
+
+    public function __construct(AuctionService $service, ValidateFormationService $validateFormationService, PackageService $packageService, AuctionRules $rules)
     {
+        $this->rules = $rules;
         $this->service = $service;
         $this->validateFormationService = $validateFormationService;
         $this->packageService = $packageService;
@@ -72,34 +81,49 @@ class LiveOfflineAuctionController extends Controller
     {
         $this->authorize('isChairmanOrManagerAndOwnDivision', [$division, $team]);
 
-        $teamPlayers = $this->service->getTeamPlayersPositionWise($division, $team);
         $clubs = $this->service->getClubs();
         $positions = $this->service->getPositions($division);
-        $totalTeamPlayers = $team->teamPlayers->count();
-
-        $availablePostions = $this->validateFormationService->getEnabledPositions($division, $this->service->getTeamPlayerPostions($team));
-        $formatedAvailablePostions = collect($availablePostions)->map(function ($position) {
-            return player_position_short($position);
-        })->toArray();
+        $canEnterBids = auth()->user()->can('enterOfflineBids', $division);
+        $state = $this->teamState($division, $team);
 
         JavaScript::put([
             'defaultSquadSize' => $division->getOptionValue('default_squad_size'),
-            'teamBudget' => $team->team_budget,
             'team' => $team,
-            'teamClubsPlayer' => $this->service->getTeamClubsPlayer($team),
             'maxClubPlayers' => $division->getOptionValue('default_max_player_each_club'),
             'division' => $division,
-            'totalTeamPlayers' => $totalTeamPlayers,
+            'canEnterBids' => $canEnterBids,
             'mergeDefenders' => $division->getOptionValue('merge_defenders'),
             'defensiveMidfields' => $division->getOptionValue('defensive_midfields'),
-            'availablePostions' => $formatedAvailablePostions,
             'assetUrl' => asset('assets/frontend'),
             'playerPositions' => TeamPointsPositionEnum::asSelectArray(),
             'allPositionEnum' => ALLPositionEnum::asArray(),
             'bidIncrement' => $division->getOptionValue('pre_season_auction_bid_increment'),
-        ]);
+        ] + Arr::except($state, 'pitch'));
 
-        return view('manager.live_offline_auction.team', compact('division', 'team', 'teamPlayers', 'clubs', 'positions', 'totalTeamPlayers', 'division'));
+        return view('manager.live_offline_auction.team', compact('division', 'team', 'clubs', 'positions', 'canEnterBids', 'state'));
+    }
+
+    /**
+     * What changes on the page when the team changes.
+     */
+    protected function teamState(Division $division, Team $team)
+    {
+        $availablePostions = $this->validateFormationService->getEnabledPositions($division, $this->service->getTeamPlayerPostions($team));
+
+        return [
+            'teamBudget' => $team->team_budget,
+            'totalTeamPlayers' => $team->teamPlayers->count(),
+            'teamClubsPlayer' => $this->service->getTeamClubsPlayer($team),
+            'availablePostions' => collect($availablePostions)->map(function ($position) {
+                return player_position_short($position);
+            })->values(),
+            'pitch' => view('manager.live_offline_auction.partials.pitch', [
+                'division' => $division,
+                'team' => $team,
+                'teamPlayers' => $this->service->getTeamPlayersPositionWise($division, $team),
+                'canEnterBids' => auth()->user()->can('enterOfflineBids', $division),
+            ])->render(),
+        ];
     }
 
     public function getPlayers(Request $request, Division $division, Team $team)
@@ -115,132 +139,89 @@ class LiveOfflineAuctionController extends Controller
 
     public function create(Request $request, Division $division, Team $team)
     {
-        $this->authorize('isChairmanOrManager', [$division, $team]);
+        $this->authorize('isChairmanOrManagerAndOwnDivision', [$division, $team]);
 
-        $validator = Validator::make($request->all(), [
-            'amount' => 'required|numeric',
-            'player_id' => 'required|numeric',
-            'club_id' => 'required|numeric',
-        ]);
+        $error = $this->oneAtATime($division, $team, function () use ($request, $division, $team) {
+            return $this->invalid($request, ['amount', 'player_id', 'club_id'])
+                ?? $this->rules->entryError($division)
+                ?? $this->rules->purchaseError($division, $team, $request->all())
+                ?? ($this->service->create($division, $team, $request->all()) ? null : __('messages.data.saved.error'));
+        });
 
-        if ($validator->fails()) {
-            flash(__('Invalid request'))->error();
-
-            return redirect()->back();
-        }
-
-        $defaultSquadSize = $division->getOptionValue('default_squad_size');
-        $maxClubPlayer = $division->getOptionValue('default_max_player_each_club');
-        $bidIncrement = $division->getOptionValue('pre_season_auction_bid_increment');
-        $teamClubPlayers = $this->service->getTeamClubPlayers($team->id, $request['club_id']);
-        $playerPosition = $this->service->getplayerPosition($division, $request['club_id'], $request['player_id']);
-
-        $availablePostions = $this->validateFormationService->getEnabledPositions($division, $this->service->getTeamPlayerPostions($team));
-
-        $amount = $request->get('amount');
-        if (! check_number_is_divisible($bidIncrement, $amount)) {
-            flash('Bid must be a multiple of '.$bidIncrement.'m')->error();
-
-            return redirect()->back();
-        }
-
-        if ($team->team_budget < $amount) {
-            flash('Team budget is not enough')->error();
-
-            return redirect()->back();
-        }
-        if ($defaultSquadSize <= $team->teamPlayers->count()) {
-            flash('Default squad size error')->error();
-
-            return redirect()->back();
-        }
-        if ($maxClubPlayer <= $teamClubPlayers) {
-            flash('Club quota is full')->error();
-
-            return redirect()->back();
-        }
-        if (! collect($availablePostions)->contains($playerPosition)) {
-            flash('Invalid formation')->error();
-
-            return redirect()->back();
-        }
-
-        $playerInAnotherTeam = $this->service->checkAuctionPlayerInAnotherTeam($division, $request->get('player_id'));
-
-        if ($playerInAnotherTeam > 0) {
-            flash('Auction player already in other team')->error();
-
-            return redirect()->back();
-        }
-
-        if (! $this->service->create($division, $team, $request->all())) {
-            flash(__('messages.data.saved.error'))->error();
-
-            return redirect()->back();
-        }
-
-        flash(__('messages.data.saved.success'))->success();
-
-        return redirect()->back();
+        return $this->answer($request, $division, $team, $request->get('player_id'), $error, __('messages.data.saved.success'));
     }
 
     public function edit(Request $request, Division $division, Team $team)
     {
-        $this->authorize('isChairmanOrManager', [$division, $team]);
+        $this->authorize('isChairmanOrManagerAndOwnDivision', [$division, $team]);
 
-        $validator = Validator::make($request->all(), [
-            'old_amount' => 'required|numeric',
-            'amount' => 'required|numeric',
-            'player_id' => 'required|numeric',
-        ]);
+        $error = $this->oneAtATime($division, $team, function () use ($request, $division, $team) {
+            return $this->invalid($request, ['amount', 'player_id'])
+                ?? $this->rules->entryError($division)
+                ?? $this->rules->changeError($division, $team, $request->all())
+                ?? ($this->service->edit($division, $team, $request->all()) ? null : __('messages.data.saved.error'));
+        });
 
-        if ($validator->fails()) {
-            flash(__('Invalid request'))->error();
-
-            return redirect()->back();
-        }
-
-        $teamBudget = $team->team_budget + $request['old_amount'];
-
-        $bidIncrement = $division->getOptionValue('pre_season_auction_bid_increment');
-        $amount = $request->get('amount');
-
-        if (! check_number_is_divisible($bidIncrement, $amount)) {
-            flash('Bid must be a multiple of '.$bidIncrement.'m')->error();
-
-            return redirect()->back();
-        }
-
-        if ($teamBudget < $amount) {
-            flash('Team budget is not enough')->error();
-
-            return redirect()->back();
-        }
-        if (! $this->service->edit($division, $team, $request->all())) {
-            flash(__('messages.data.saved.error'))->error();
-
-            return redirect()->back();
-        }
-
-        flash(__('messages.data.saved.success'))->success();
-
-        return redirect()->back();
+        return $this->answer($request, $division, $team, $request->get('player_id'), $error, __('messages.data.saved.success'));
     }
 
-    public function destroy(Division $division, Team $team, Player $player)
+    public function destroy(Request $request, Division $division, Team $team, Player $player)
     {
-        $this->authorize('isChairmanOrManager', [$division, $team]);
+        $this->authorize('isChairmanOrManagerAndOwnDivision', [$division, $team]);
 
-        if ($this->service->destroy($division, $team, $player)) {
+        $error = $this->oneAtATime($division, $team, function () use ($division, $team, $player) {
+            return $this->rules->entryError($division)
+                ?? $this->rules->closedError($division)
+                ?? ($this->service->destroy($division, $team, $player) ? null : __('messages.data.deleted.error'));
+        });
 
-            flash(__('messages.data.deleted.success'))->success();
+        return $this->answer($request, $division, $team, $player->id, $error, __('messages.data.deleted.success'));
+    }
 
-        } else {
+    protected function invalid(Request $request, array $numbers)
+    {
+        $validator = Validator::make($request->all(), array_fill_keys($numbers, 'required|numeric'));
 
-            flash(__('messages.data.deleted.error'))->error();
+        return $validator->fails() ? $validator->errors()->first() : null;
+    }
+
+    /**
+     * Two quick bids must not use the same money or the same player, so a league makes one change at a time.
+     */
+    protected function oneAtATime(Division $division, Team $team, callable $change)
+    {
+        return DB::transaction(function () use ($division, $team, $change) {
+            Division::whereKey($division->id)->lockForUpdate()->first();
+            $team->refresh();
+
+            return $change();
+        });
+    }
+
+    /**
+     * The page asks in the background and gets the team as it is now. A normal form post goes back to the page.
+     */
+    protected function answer(Request $request, Division $division, Team $team, $playerId, $error, $success)
+    {
+        if (! $request->expectsJson()) {
+            $error ? flash($error)->error() : flash($success)->success();
+
+            return redirect()->back();
         }
 
-        return redirect()->back();
+        $team = $team->fresh();
+        $bid = $error ? null : $this->service->getAuctionBid($team, $playerId);
+
+        return response()->json([
+            'message' => $error ?? $success,
+            'team' => $this->teamState($division, $team),
+            'player' => [
+                'id' => (int) $playerId,
+                'bid' => $bid ? $bid->transfer_value : null,
+                'team_id' => $bid ? $team->id : null,
+                'team_name' => $bid ? $team->name : null,
+            ],
+        ], $error ? 422 : 200);
     }
 
     public function close(Division $division)

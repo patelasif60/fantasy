@@ -237,13 +237,17 @@ class AuctionService
 
     public function edit($division, $team, $data)
     {
-        $teamBudget = $team->team_budget;
-        $teamBudget += $data['old_amount'];
-        if ($teamBudget < $data['amount']) {
+        $bid = $this->getAuctionBid($team, $data['player_id']);
+        if (! $bid || $team->team_budget + $bid->transfer_value < $data['amount']) {
             return false;
         }
 
         return $this->repository->edit($data, $team);
+    }
+
+    public function getAuctionBid($team, $playerId)
+    {
+        return $this->repository->getAuctionBid($team, $playerId);
     }
 
     public function getTeamClubsPlayer($team)

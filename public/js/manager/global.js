@@ -100,17 +100,23 @@ var Global = function() {
     var initConfirmationOnDelete = function() {
         $('body').on('click', '.delete-confirmation-button', function(event) {
             event.preventDefault();
-            var deleteUrl = $(this).attr('href');
+            var button = $(this);
+            var deleteUrl = button.attr('href');
             sweet.alert({
-                title: 'Are you sure?',
-                text: 'This information will be permanently deleted!',
+                titleText: $(this).data('title') || 'Are you sure?',
+                text: $(this).data('text') || 'This information will be permanently deleted!',
                 type: 'warning',
                 showCancelButton: true,
-                confirmButtonText: 'Yes, delete it!',
+                confirmButtonText: $(this).data('confirm') || 'Yes, delete it!',
                 html: false,
             }).then(function(result) {
                 if (result.value) {
-                    submitDeleteResourceForm(deleteUrl);
+                    // A page that removes in the background handles this event
+                    var confirmed = $.Event('delete-confirmed');
+                    button.trigger(confirmed);
+                    if (!confirmed.isDefaultPrevented()) {
+                        submitDeleteResourceForm(deleteUrl);
+                    }
                 }
             });
         });

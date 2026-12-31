@@ -59,28 +59,28 @@ class LiveOnlineAuctionController extends Controller
         ]);
     }
 
-    public function playerSold(Request $request, $division)
+    public function playerSold(Request $request, Division $division)
     {
         $response = $this->service->playerSold($request, $division);
 
         return response()->json($response, 200);
     }
 
-    public function updateSoldPlayer(Request $request, $division)
+    public function updateSoldPlayer(Request $request, Division $division)
     {
         $response = $this->service->updateSoldPlayer($request, $division);
 
         return response()->json($response, 200);
     }
 
-    public function deleteSoldPlayer(Request $request, $division)
+    public function deleteSoldPlayer(Request $request, Division $division)
     {
         $response = $this->service->deleteSoldPlayer($request, $division);
 
         return response()->json($response, 200);
     }
 
-    public function getSoldPlayersOfTeam(Request $request, $division, $team)
+    public function getSoldPlayersOfTeam(Request $request, Division $division, $team)
     {
         $playersList = $this->service->getSoldPlayersOfTeam($request, $division, $team);
 

@@ -9,6 +9,7 @@ use App\Models\Division;
 use Illuminate\Http\Request;
 use App\Services\ClubService;
 use Illuminate\Http\JsonResponse;
+use App\Services\AuctionRules;
 use App\Services\AuctionService;
 use App\Services\ValidateFormationService;
 use App\Http\Controllers\Api\Controller as BaseController;
@@ -27,8 +28,14 @@ class LiveOfflineAuctionController extends BaseController
 
     protected $clubService;
 
-    public function __construct(AuctionService $service, ValidateFormationService $validateFormationService, ClubService $clubService)
+    /**
+     * @var AuctionRules
+     */
+    protected $rules;
+
+    public function __construct(AuctionService $service, ValidateFormationService $validateFormationService, ClubService $clubService, AuctionRules $rules)
     {
+        $this->rules = $rules;
         $this->service = $service;
         $this->clubService = $clubService;
         $this->validateFormationService = $validateFormationService;
@@ -116,9 +123,14 @@ class LiveOfflineAuctionController extends BaseController
             return response()->json(['status' => 'success', 'message' => 'Auction closed.', 'is_auction_closed' => true ], JsonResponse::HTTP_OK);
         }
 
-        if (! $request->user()->can('isChairmanOrManager', [$division, $team]) || $division->isPostAuctionState()) {
+        if (! $request->user()->can('isChairmanOrManagerAndOwnDivision', [$division, $team]) || $division->isPostAuctionState()) {
 
             return response()->json(['status' => 'error', 'message' => 'Not authorized.'], JsonResponse::HTTP_FORBIDDEN);
+        }
+
+        if ($error = $this->rules->entryError($division)) {
+
+            return response()->json(['status' => 'error', 'message' => $error], JsonResponse::HTTP_FORBIDDEN);
         }
 
         $data = $request->all();
@@ -134,39 +146,9 @@ class LiveOfflineAuctionController extends BaseController
             return response()->json(['status' => 'error', 'message' => $validator->errors()], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        $defaultSquadSize = $division->getOptionValue('default_squad_size');
-        $maxClubPlayer = $division->getOptionValue('default_max_player_each_club');
-        $teamClubPlayers = $this->service->getTeamClubPlayers($team->id, $request['club_id']);
-        $availablePostions = $this->validateFormationService->getEnabledPositions($division, $this->service->getTeamPlayerPostions($team));
-        $playerPosition = $this->service->getplayerPosition($division, $request['club_id'], $request['player_id']);
-        $bidIncrement = $division->getOptionValue('pre_season_auction_bid_increment');
+        if ($error = $this->rules->purchaseError($division, $team, $data)) {
 
-        if (! check_number_is_divisible($bidIncrement, $data['amount'])) {
-
-            return response()->json(['status' => 'error', 'message' => 'Bid must be a multiple of '.$bidIncrement.'m'], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
-        }
-        if ($team->team_budget < $data['amount']) {
-
-            return response()->json(['status' => 'error', 'message' => 'Team budget is not enough'], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
-        }
-        if ($defaultSquadSize <= $team->teamPlayers->count()) {
-
-            return response()->json(['status' => 'error', 'message' => 'Default squad size error'], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
-        }
-        if ($maxClubPlayer <= $teamClubPlayers) {
-
-            return response()->json(['status' => 'error', 'message' => 'Club quota is full'], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
-        }
-        if (! collect($availablePostions)->contains($playerPosition)) {
-
-            return response()->json(['status' => 'error', 'message' => 'Invalid formation'], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        $playerInAnotherTeam = $this->service->checkAuctionPlayerInAnotherTeam($division, $request->get('player_id'));
-
-        if ($playerInAnotherTeam > 0) {
-
-            return response()->json(['status' => 'error', 'message' => 'Auction player already in other team'], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
+            return response()->json(['status' => 'error', 'message' => $error], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         if (! $this->service->create($division, $team, $data)) {
@@ -184,15 +166,19 @@ class LiveOfflineAuctionController extends BaseController
             return response()->json(['status' => 'success', 'message' => 'Auction closed.', 'is_auction_closed' => true ], JsonResponse::HTTP_OK);
         }
 
-        if (! $request->user()->can('isChairmanOrManager', [$division,$team]) || $division->isPostAuctionState()) {
+        if (! $request->user()->can('isChairmanOrManagerAndOwnDivision', [$division, $team]) || $division->isPostAuctionState()) {
 
             return response()->json(['status' => 'error', 'message' => 'Not authorized.'], JsonResponse::HTTP_FORBIDDEN);
+        }
+
+        if ($error = $this->rules->entryError($division)) {
+
+            return response()->json(['status' => 'error', 'message' => $error], JsonResponse::HTTP_FORBIDDEN);
         }
 
         $data = $request->all();
 
         $validator = Validator::make($data, [
-            'old_amount' => 'required|numeric',
             'amount' => 'required|numeric',
             'player_id' => 'required|numeric',
         ]);
@@ -201,17 +187,9 @@ class LiveOfflineAuctionController extends BaseController
             return response()->json(['status' => 'error', 'message' => $validator->errors()], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        $teamBudget = $team->team_budget + $request['old_amount'];
+        if ($error = $this->rules->changeError($division, $team, $data)) {
 
-        $bidIncrement = $division->getOptionValue('pre_season_auction_bid_increment');
-
-        if (! check_number_is_divisible($bidIncrement, $data['amount'])) {
-
-            return response()->json(['status' => 'error', 'message' => 'Bid must be a multiple of '.$bidIncrement.'m'], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
-        }
-        if ($teamBudget < $data['amount']) {
-
-            return response()->json(['status' => 'error', 'message' => 'Team budget is not enough'], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
+            return response()->json(['status' => 'error', 'message' => $error], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         if (! $this->service->edit($division, $team, $data)) {
@@ -229,9 +207,19 @@ class LiveOfflineAuctionController extends BaseController
             return response()->json(['status' => 'success', 'message' => 'Auction closed.', 'is_auction_closed' => true ], JsonResponse::HTTP_OK);
         }
 
-        if (! $request->user()->can('isChairmanOrManager', [$division, $team]) || $division->isPostAuctionState()) {
+        if (! $request->user()->can('isChairmanOrManagerAndOwnDivision', [$division, $team]) || $division->isPostAuctionState()) {
 
             return response()->json(['status' => 'error', 'message' => 'Not authorized.'], JsonResponse::HTTP_FORBIDDEN);
+        }
+
+        if ($error = $this->rules->entryError($division)) {
+
+            return response()->json(['status' => 'error', 'message' => $error], JsonResponse::HTTP_FORBIDDEN);
+        }
+
+        if ($error = $this->rules->closedError($division)) {
+
+            return response()->json(['status' => 'error', 'message' => $error], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         if ($this->service->destroy($division, $team, $player)) {

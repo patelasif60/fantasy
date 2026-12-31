@@ -24,7 +24,7 @@
                                 <div class="mb-3">
                                     <div class="form-group mb-3{{ $errors->has('amount') ? ' is-invalid' : '' }}">
                                         <label for="amount">Enter bid amount (&pound;m)</label>
-                                        <input type="text" class="form-control" id="amount" name="amount" value="{{ floatval(old('amount')) }}" placeholder="e.g. 0.5">
+                                        <input type="text" inputmode="decimal" autocomplete="off" class="form-control" id="amount" name="amount" value="{{ floatval(old('amount')) }}" placeholder="e.g. 0.5">
                                         @if ($errors->has('amount'))
                                             <span class="invalid-feedback animated fadeInDown" role="alert">
                                                 <strong>{{ $errors->first('amount') }}</strong>

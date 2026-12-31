@@ -248,11 +248,17 @@ class AuctionRepository
             ->pluck('total', 'club_id');
     }
 
+    public function getAuctionBid($team, $playerId)
+    {
+        return Transfer::where('team_id', $team->id)
+            ->where('player_in', $playerId)
+            ->where('transfer_type', TransferTypeEnum::AUCTION)
+            ->first();
+    }
+
     public function edit($data, $team)
     {
-        $transfer = Transfer::where('team_id', $team->id)
-            ->where('player_in', $data['player_id'])
-            ->first();
+        $transfer = $this->getAuctionBid($team, $data['player_id']);
 
         $teamBudget = $team->team_budget + $transfer->transfer_value;
 

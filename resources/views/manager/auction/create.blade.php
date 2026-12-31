@@ -293,7 +293,7 @@
                                     @endif
                                 </div>
                                 <div>
-                                    <label>When enabled, managers may enter their own winnning bids for their team in the app.</label>
+                                    <label>When enabled, managers may enter the winning bids for their own team. When disabled, only the chairman can.</label>
                                 </div>
                             </div>
 

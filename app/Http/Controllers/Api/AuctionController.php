@@ -83,7 +83,7 @@ class AuctionController extends BaseController
 
     public function update(UpdateRequest $request, Division $division)
     {
-        if (! $request->user()->can('accessAuctionSettings', $division) && $division->isPostAuctionState()) {
+        if (! $request->user()->can('accessAuctionSettings', $division)) {
 
             return response()->json(['status' => 'error', 'message' => 'Not authorized.'], JsonResponse::HTTP_FORBIDDEN);
         }
@@ -182,7 +182,7 @@ class AuctionController extends BaseController
     public function reset(Division $division, Request $request)
     {
         
-        if (! $request->user()->can('accessAuctionSettings', $division) && $division->isPostAuctionState()) {
+        if (! $request->user()->can('accessAuctionSettings', $division)) {
 
             return response()->json(['status' => 'error', 'message' => 'Not authorized.'], JsonResponse::HTTP_FORBIDDEN);
         }

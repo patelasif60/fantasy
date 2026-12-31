@@ -8,7 +8,7 @@
                     </div>
                     <div class="auction-body">
                         <p class="font-weight-bold m-0">{{$team->name}}</p>
-                        <p class="m-0 small">{{$totalTeamPlayers}} / {{$division->getOptionValue('default_squad_size')}} players</p>
+                        <p class="m-0 small js-team-size">{{ $state['totalTeamPlayers'] }} / {{$division->getOptionValue('default_squad_size')}} players</p>
                     </div>
                 </div>
 

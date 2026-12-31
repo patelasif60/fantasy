@@ -237,17 +237,17 @@ Route::middleware('auth:api')->group(function () {
 
     //////////////////////////////// Live Online Auction ///////////////////////////
 
-    Route::get('/league/{division}/lonauction/start', 'LiveOnlineAuctionController@start')->name('api.manage.live.online.auction.start');
-    Route::get('/league/{division}/lonauction/search/player', 'LiveOnlineAuctionController@searchPlayers')->name('api.manage.live.online.auction.search.players');
-    Route::get('/league/{division}/player', 'LiveOnlineAuctionController@getPlayers')->name('api.manage.live.online.auction.players');
-    Route::post('/league/{division}/player/sold', 'LiveOnlineAuctionController@playerSold')->name('api.manage.live.online.auction.player.sold');
-    Route::post('/league/{division}/update/sold/player', 'LiveOnlineAuctionController@updateSoldPlayer')->name('api.manage.lonauction.update.sold.player');
-    Route::post('/league/{division}/delete/sold/player', 'LiveOnlineAuctionController@deleteSoldPlayer')->name('api.manage.lonauction.delete.sold.player');
-    Route::get('/league/{division}/sold/player/team/{team}', 'LiveOnlineAuctionController@getSoldPlayersOfTeam')->name('api.manage.lonauction.team.sold.player');
-    Route::get('/league/{division}/club/{club}/players/team/{team}', 'LiveOnlineAuctionController@getTeamPlayerCountForClub')->name('api.manage.lonauction.team.club.players.count');
+    Route::get('/league/{division}/lonauction/start', 'LiveOnlineAuctionController@start')->middleware('can:followLiveOnlineAuction,division')->name('api.manage.live.online.auction.start');
+    Route::get('/league/{division}/lonauction/search/player', 'LiveOnlineAuctionController@searchPlayers')->middleware('can:followLiveOnlineAuction,division')->name('api.manage.live.online.auction.search.players');
+    Route::get('/league/{division}/player', 'LiveOnlineAuctionController@getPlayers')->middleware('can:followLiveOnlineAuction,division')->name('api.manage.live.online.auction.players');
+    Route::post('/league/{division}/player/sold', 'LiveOnlineAuctionController@playerSold')->middleware('can:runLiveOnlineAuction,division')->name('api.manage.live.online.auction.player.sold');
+    Route::post('/league/{division}/update/sold/player', 'LiveOnlineAuctionController@updateSoldPlayer')->middleware('can:runLiveOnlineAuction,division')->name('api.manage.lonauction.update.sold.player');
+    Route::post('/league/{division}/delete/sold/player', 'LiveOnlineAuctionController@deleteSoldPlayer')->middleware('can:runLiveOnlineAuction,division')->name('api.manage.lonauction.delete.sold.player');
+    Route::get('/league/{division}/sold/player/team/{team}', 'LiveOnlineAuctionController@getSoldPlayersOfTeam')->middleware('can:followLiveOnlineAuction,division')->name('api.manage.lonauction.team.sold.player');
+    Route::get('/league/{division}/club/{club}/players/team/{team}', 'LiveOnlineAuctionController@getTeamPlayerCountForClub')->middleware('can:followLiveOnlineAuction,division')->name('api.manage.lonauction.team.club.players.count');
     Route::get('/get/server_time', 'LiveOnlineAuctionController@getServerTime')->name('api.manage.lonauction.get.server.time');
-    Route::post('/end/{division}/lonauction', 'LiveOnlineAuctionController@endLonAuction')->name('api.end.lonauction');
-    Route::post('/check/{division}/lon/isclosed', 'LiveOnlineAuctionController@isLonAuctionTeamsSquadFull')->name('api.check.lon.isclosed');
+    Route::post('/end/{division}/lonauction', 'LiveOnlineAuctionController@endLonAuction')->middleware('can:runLiveOnlineAuction,division')->name('api.end.lonauction');
+    Route::post('/check/{division}/lon/isclosed', 'LiveOnlineAuctionController@isLonAuctionTeamsSquadFull')->middleware('can:followLiveOnlineAuction,division')->name('api.check.lon.isclosed');
 
     //////////////////////////////// Live Online Auction ///////////////////////////
 

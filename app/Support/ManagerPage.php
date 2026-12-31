@@ -55,7 +55,7 @@ class ManagerPage
         // auction
         'auction.index' => ['auction', 'Auction', '', 'pads'],
         'auction.payment.index' => ['auction', 'Before the auction', 'What everyone needs to know before the bidding.', 'pads'],
-        'auction.division.team' => ['auction', null, 'Enter the players this team bought.', '', 'pitch'],
+        'auction.division.team' => ['auction', null, 'The players this team bought.', '', 'pitch'],
         'auction.offline.index' => ['auction', 'Enter the squads', 'Choose a team and enter the players it bought.', 'pads'],
         'auction.online.sealed.bid.index' => ['auction', 'Sealed bid auction', 'Everyone bids in secret, round after round.', 'env'],
         'auction.online.sealed.bid.teams' => ['auction', null, 'Sealed bids for this round.', '', 'pitch'],

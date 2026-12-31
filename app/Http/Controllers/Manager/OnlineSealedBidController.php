@@ -218,7 +218,7 @@ class OnlineSealedBidController extends Controller
                         ->whereNull('status');
                 }),
             ],
-            'amount' => 'required|numeric',
+            'amount' => 'required|numeric|min:0',
         ]);
 
         if ($validator->fails()) {
@@ -239,19 +239,19 @@ class OnlineSealedBidController extends Controller
 
         $validator->after(function ($validator) use ($budget, $team, $defaultSquadSize, $maxClubPlayer, $teamClubPlayers, $availablePostions, $playerPosition, $bidIncrement, $sealBidCount) {
             if (! check_number_is_divisible($bidIncrement, request()->get('amount'))) {
-                $validator->errors()->add('amount', 'Bid must be a multiple of '.$bidIncrement.'m');
+                $validator->errors()->add('amount', __('auction.step', ['step' => (float) $bidIncrement]));
             }
             if ($budget < request()->get('amount')) {
-                $validator->errors()->add('amount', 'Team budget is not enough');
+                $validator->errors()->add('amount', __('sealbid.auction.budget'));
             }
             if ($defaultSquadSize <= ($sealBidCount + $team->teamPlayers->count())) {
-                $validator->errors()->add('amount', 'Default squad size error');
+                $validator->errors()->add('amount', __('sealbid.auction.squad_size'));
             }
             if ($maxClubPlayer <= $teamClubPlayers) {
-                $validator->errors()->add('amount', 'Club quota is full');
+                $validator->errors()->add('amount', __('sealbid.auction.club_quota'));
             }
             if (! collect($availablePostions)->contains($playerPosition)) {
-                $validator->errors()->add('amount', 'Invalid formation');
+                $validator->errors()->add('amount', __('sealbid.auction.formation'));
             }
         });
 
@@ -279,7 +279,7 @@ class OnlineSealedBidController extends Controller
         $round = $this->auctionRoundService->getActiveRound($division);
 
         $validator = Validator::make($request->all(), [
-            'bid_id' => 'required|numeric',
+            'bid_id' => ['required', 'numeric', Rule::exists('online_sealed_bids', 'id')->where('team_id', $team->id)],
             'player_id' => [
                 'required',
                 'numeric',
@@ -289,7 +289,7 @@ class OnlineSealedBidController extends Controller
                         ->whereNull('status');
                 })->ignore($onlineSealedBidId),
             ],
-            'amount' => 'required|numeric',
+            'amount' => 'required|numeric|min:0',
         ]);
 
         if ($validator->fails()) {
@@ -308,19 +308,19 @@ class OnlineSealedBidController extends Controller
 
         $validator->after(function ($validator) use ($budget, $team, $defaultSquadSize, $maxClubPlayer, $teamClubPlayers, $availablePostions, $playerPosition, $bidIncrement) {
             if (! check_number_is_divisible($bidIncrement, request()->get('amount'))) {
-                $validator->errors()->add('amount', 'Bid must be a multiple of '.$bidIncrement.'m');
+                $validator->errors()->add('amount', __('auction.step', ['step' => (float) $bidIncrement]));
             }
             if ($budget < request()->get('amount')) {
-                $validator->errors()->add('amount', 'Team budget is not enough');
+                $validator->errors()->add('amount', __('sealbid.auction.budget'));
             }
             if ($defaultSquadSize <= $team->teamPlayers->count()) {
-                $validator->errors()->add('amount', 'Default squad size error');
+                $validator->errors()->add('amount', __('sealbid.auction.squad_size'));
             }
             if ($maxClubPlayer <= $teamClubPlayers) {
-                $validator->errors()->add('amount', 'Club quota is full');
+                $validator->errors()->add('amount', __('sealbid.auction.club_quota'));
             }
             if (! collect($availablePostions)->contains($playerPosition)) {
-                $validator->errors()->add('amount', 'Invalid formation');
+                $validator->errors()->add('amount', __('sealbid.auction.formation'));
             }
         });
 

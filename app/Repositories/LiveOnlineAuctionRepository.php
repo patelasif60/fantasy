@@ -9,10 +9,12 @@ use App\Models\Club;
 use App\Models\Division;
 use App\Models\Player;
 use App\Models\PlayerAuctionBid;
+use App\Models\PlayerContract;
 use App\Models\Season;
 use App\Models\Team;
 use App\Models\TeamPlayerContract;
 use App\Models\Transfer;
+use App\Services\AuctionRules;
 use App\Services\AuctionService;
 use App\Services\SealedBidTransferService;
 use App\Services\TransferService;
@@ -21,6 +23,7 @@ use Auth;
 use DB;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Arr;
+use Validator;
 
 class LiveOnlineAuctionRepository
 {
@@ -258,6 +261,13 @@ class LiveOnlineAuctionRepository
             foreach ($availablePostions as $key => $value) {
                 $availablePostions[$key] = player_position_short($value);
             }
+
+            // Formations count defensive midfielders as midfielders, and in some leagues all defenders as one
+            foreach (['MF' => ['DMF', 'DM'], 'DF' => ['CB', 'FB']] as $group => $members) {
+                if (in_array($group, $availablePostions)) {
+                    $availablePostions = array_merge($availablePostions, $members);
+                }
+            }
         }
 
         return $availablePostions;
@@ -349,90 +359,121 @@ class LiveOnlineAuctionRepository
 
     public function playerSold($request, $division)
     {
-        $divisionData = Division::find($division);
-        $result = $this->getTeamPlayerCountForClub($request, $divisionData, $request->get('club_id'), $request->get('team_id'));
+        $data = $request->all();
+        $validator = Validator::make($data, [
+            'team_id' => 'required|integer',
+            'player_id' => 'required|integer',
+            'club_id' => 'required|integer',
+            'round' => 'required|integer',
+            'high_bid_value' => 'required|numeric',
+            'opening_bid_manager_id' => 'required|integer',
+            'opening_bid' => 'required|numeric|min:0',
+        ]);
 
-        if ($result['success'] == false) {
-            return $result;
+        if ($validator->fails()) {
+            return ['success' => false, 'message' => $validator->errors()->first()];
         }
 
-        if (in_array($request->get('position'), $result['availablePostions'])) {
-            $data['season_id'] = Season::getLatestSeason();
-            $data['division_id'] = $division;
-            $data['team_id'] = $request->get('team_id');
-            $data['player_id'] = $request->get('player_id');
-            $data['position'] = $request->get('position');
-            $data['round'] = $request->get('round');
-            $data['club_id'] = $request->get('club_id');
-            $data['high_bidder_id'] = $request->get('high_bidder_id');
-            $data['high_bid'] = $request->get('high_bid_value');
-            $data['opening_bidder_id'] = $request->get('opening_bid_manager_id');
-            $data['opening_bid'] = $request->get('opening_bid');
-
-            $response = PlayerAuctionBid::create($data);
-
-            $returnResponse = [];
-
-            if ($response) {
-                $returnResponse = ['success' => true];
-            } else {
-                $returnResponse = ['success' => false, 'message' => 'Error... Please try after sometime'];
-            }
-        } else {
-            $returnResponse = ['success' => false, 'message' => 'Invalid formation'];
-        }
-
-        return $returnResponse;
+        return $this->saveSale($division, new PlayerAuctionBid([
+            'season_id' => Season::getLatestSeason(),
+            'division_id' => $division->id,
+            'player_id' => $data['player_id'],
+            'club_id' => $data['club_id'],
+            'round' => $data['round'],
+            'opening_bidder_id' => $data['opening_bid_manager_id'],
+            'opening_bid' => $data['opening_bid'],
+        ]), $data['team_id'], $data['high_bid_value']);
     }
 
     public function updateSoldPlayer($request, $division)
     {
-        $divisionData = Division::find($division);
+        $data = $request->all();
+        $validator = Validator::make($data, [
+            'team_id' => 'required|integer',
+            'player_id' => 'required|integer',
+            'bid_price' => 'required|numeric',
+        ]);
 
-        $result = $this->getTeamPlayerCountForClub($request, $divisionData, $request->get('club_id'), $request->get('team_id'));
-
-        if ($result['success'] == false) {
-            return $result;
+        if ($validator->fails()) {
+            return ['success' => false, 'message' => $validator->errors()->first()];
         }
 
-        if (in_array($request->get('position'), $result['availablePostions'])) {
-            $condition = ['player_id' => $request->get('player_id'), 'division_id' => $division, 'season_id' => Season::getLatestSeason()];
-            $playerRecord = PlayerAuctionBid::where($condition)->first();
+        $sale = $this->sales($division)->firstWhere('player_id', $data['player_id']);
 
-            $playerRecord->team_id = $request->get('team_id');
-            $playerRecord->high_bidder_id = $request->get('bidder_id');
-            $playerRecord->high_bid = $request->get('bid_price');
-            $response = $playerRecord->save();
-
-            $returnResponse = [];
-
-            if ($response) {
-                $returnResponse = ['success' => true];
-            } else {
-                $returnResponse = ['success' => false, 'message' => 'Error... Please try after sometime'];
-            }
-        } else {
-            $returnResponse = ['success' => false, 'message' => 'Invalid formation'];
-        }
-
-        return $returnResponse;
+        return $sale
+            ? $this->saveSale($division, $sale, $data['team_id'], $data['bid_price'])
+            : ['success' => false, 'message' => __('auction.not_sold')];
     }
 
     public function deleteSoldPlayer($request, $division)
     {
-        $condition = ['player_id' => $request->get('player_id'), 'division_id' => $division, 'season_id' => Season::getLatestSeason(), 'club_id' => $request->get('club_id'), 'position' => $request->get('position'), 'high_bidder_id' => $request->get('bidder_id')];
+        $sale = $this->sales($division)->firstWhere('player_id', $request->get('player_id'));
 
-        $response = PlayerAuctionBid::where($condition)->delete();
-
-        $returnResponse = [];
-
-        if ($response) {
-            $returnResponse = ['success' => true];
-        } else {
-            $returnResponse = ['success' => false, 'message' => 'Error... Please try after sometime'];
+        if (! $sale) {
+            return ['success' => false, 'message' => __('auction.not_sold')];
         }
 
-        return $returnResponse;
+        return ['success' => (bool) $sale->delete()];
+    }
+
+    /**
+     * All sales of the league in this season.
+     */
+    protected function sales($division)
+    {
+        return PlayerAuctionBid::where('division_id', $division->id)->where('season_id', Season::getLatestSeason())->get();
+    }
+
+    /**
+     * Save a new or changed sale, if the rules of the league allow it.
+     */
+    protected function saveSale($division, PlayerAuctionBid $sale, $teamId, $amount)
+    {
+        return DB::transaction(function () use ($division, $sale, $teamId, $amount) {
+            // Several auctioneers can have the page open: one sale at a time, so nobody sells a player twice
+            Division::whereKey($division->id)->lockForUpdate()->first();
+
+            $team = $division->divisionTeams()->find($teamId);
+            $position = $this->auctionService->getplayerPosition($division, $sale->club_id, $sale->player_id);
+
+            if ($error = $this->saleError($division, $sale, $team, $position, $amount)) {
+                return ['success' => false, 'message' => $error];
+            }
+
+            $sale->fill([
+                'team_id' => $team->id,
+                'high_bidder_id' => $team->manager_id,
+                'high_bid' => $amount,
+            ]);
+            if (! $sale->exists) {
+                $sale->position = player_position_short(PlayerContract::where('player_id', $sale->player_id)->where('club_id', $sale->club_id)->value('position'));
+            }
+
+            return ['success' => $sale->save()];
+        });
+    }
+
+    protected function saleError($division, $sale, $team, $position, $amount)
+    {
+        if (! $team) {
+            return __('auction.team_not_in_league');
+        }
+
+        $others = $this->sales($division)->where('id', '!=', $sale->id);
+        if ($others->contains('player_id', $sale->player_id)) {
+            return __('auction.player_taken');
+        }
+
+        $players = $others->where('team_id', $team->id);
+        $positions = $players->countBy(function ($player) {
+            return player_position_full($player->position);
+        })->all();
+
+        // The budget of a team is only lowered when the auction ends
+        $rules = app(AuctionRules::class);
+
+        return $rules->amountError($amount, $team->team_budget - $players->sum('high_bid'))
+            ?? $rules->roomError($division, $position, $players->count(), $players->where('club_id', $sale->club_id)->count(), $positions);
     }
 
     public function getSoldPlayersOfTeam($request, $division, $team)
@@ -441,7 +482,7 @@ class LiveOnlineAuctionRepository
                                         ->where([
                                             'season_id' => Season::getLatestSeason(),
                                             'team_id' => $team,
-                                            'division_id' => $division,
+                                            'division_id' => $division->id,
                                         ])
                                         ->get();
         $playersList = [];

@@ -376,7 +376,7 @@ class DivisionRepository
             'remote_bidding_time_limit' =>  Arr::get($data, 'auction_types') == AuctionTypesEnum::LIVE_ONLINE_AUCTION ? Arr::get($data, 'allow_passing_on_nominations') == 'Yes' ? Arr::get($data, 'remote_bidding_time_limit') : null : null,
             'manual_bid' => Arr::get($data, 'auction_types') == AuctionTypesEnum::ONLINE_SEALED_BIDS_AUCTION ? array_get($data, 'manual_bid') : null,
             'tie_preference' => Arr::get($data, 'tie_preference') ? $data['tie_preference'] : $division->tie_preference,
-            'allow_managers_to_enter_own_bids' => Arr::get($data, 'auction_types') == AuctionTypesEnum::OFFLINE_AUCTION ? Arr::get($data, 'allow_managers_to_enter_own_bids') ? $data['allow_managers_to_enter_own_bids'] : $division->tie_preference : null,
+            'allow_managers_to_enter_own_bids' => Arr::get($data, 'auction_types') == AuctionTypesEnum::OFFLINE_AUCTION ? Arr::get($data, 'allow_managers_to_enter_own_bids') ? $data['allow_managers_to_enter_own_bids'] : $division->allow_managers_to_enter_own_bids : null,
         ]);
         $division->save();
 

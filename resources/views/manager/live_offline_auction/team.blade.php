@@ -18,7 +18,7 @@
 @endpush
 
 @push('page-scripts')
-    <script src="{{ asset('js/manager/auction/player.js') }}"></script>
+    <script src="{{ asset('js/manager/auction/player.js') }}?v={{ filemtime(public_path('js/manager/auction/player.js')) }}"></script>
     <script src="{{ asset('/js/plugins/fitty/dist/fitty.min.js')}}"></script>
 @endpush
 
@@ -41,18 +41,16 @@
 @section('content')
 
     <div class="row align-items-center justify-content-center">
-        @if(!$team->teamPlayerContracts->count())
-        <div class="col-12 mt-3">
+        <div class="col-12 mt-3 @if($canEnterBids) js-empty-team @if($state['totalTeamPlayers']) d-none @endif @endif">
             <div class="custom-alert alert-tertiary">
                 <div class="alert-icon">
                     <img  src="{{ asset('/assets/frontend/img/cta/icon-whistle.svg') }}" alt="alert-img">
                 </div>
                 <div class="alert-text text-dark">
-                    <p class="mb-0">Click icon against position to select players.</p>
+                    <p class="mb-0">{{ $canEnterBids ? 'Click icon against position to select players.' : __('auction.chairman_enters') }}</p>
                 </div>
             </div>
         </div>
-        @endif
         <div class="col-12">
             <div class="container-wrapper">
                 <div class="container-body">
@@ -69,7 +67,7 @@
                                                     </div>
                                                     <div class="auction-body">
                                                         <p class="font-weight-bold m-0">{{$team->name}}</p>
-                                                        <p class="m-0 small">{{$totalTeamPlayers}} / {{$division->getOptionValue('default_squad_size')}} players</p>
+                                                        <p class="m-0 small js-team-size">{{ $state['totalTeamPlayers'] }} / {{$division->getOptionValue('default_squad_size')}} players</p>
                                                     </div>
                                                 </div>
 
@@ -98,46 +96,7 @@
                                     <div class="pitch-players-standing">
                                         <div class="pitch-player-position-wrapper">
                                             <div class="player-position-view">
-                                                @foreach($teamPlayers as $playerKey => $playerValue)
-
-                                                    @if($playerValue->count())
-                                                        <div class="player-position-grid gutters-tiny has-player">
-                                                            <div class="position-wrapper">
-                                                                <div class="position-action-area">
-                                                                    <div>
-                                                                        <span class="player-position-indicator">
-                                                                            <a href="javascript:void(0)" class="js-player-positions" data-position="{{$playerKey}}">
-                                                                                <img src="{{ asset('assets/frontend/img/auction/has-player.png')}}">
-                                                                            </a>
-                                                                        </span>
-                                                                        <span class="standing-view-player-position is-{{strtolower($playerKey)}} position-relative">{{$playerKey}}</span>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            @foreach($playerValue as $key => $value)
-                                                                @include('manager.live_offline_auction.partials.player')
-                                                            @endforeach
-                                                        </div>
-                                                    @else
-                                                        <div class="player-position-grid gutters-tiny has-no-player justify-content-between">
-                                                            <div class="position-wrapper">
-                                                                <div class="position-action-area">
-                                                                    <div>
-                                                                        <span class="player-position-indicator">
-                                                                            <a href="javascript:void(0)" class="js-player-positions" data-position="{{$playerKey}}">
-                                                                                <img src="{{ asset('assets/frontend/img/auction/no-player.png')}}">
-                                                                            </a>
-                                                                        </span>
-                                                                        <span class="standing-view-player-position is-{{strtolower($playerKey)}} position-relative">{{$playerKey}}</span>
-                                                                    </div>
-                                                                    <div>
-                                                                        <span class="standing-view-player-position info-text">This team does not have any {{ player_position_except_code($division->getPositionFullName($playerKey)) }}s</span>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    @endif
-                                                @endforeach
+                                                {!! $state['pitch'] !!}
                                             </div>
                                         </div>
                                     </div>
@@ -158,9 +117,11 @@
 @endsection
 
 @push('modals')
-    @include('manager.live_offline_auction.partials.detail')
-    @include('manager.live_offline_auction.partials.edit')
-    @include('manager.live_offline_auction.partials.create')
+    @if($canEnterBids)
+        @include('manager.live_offline_auction.partials.detail')
+        @include('manager.live_offline_auction.partials.edit')
+        @include('manager.live_offline_auction.partials.create')
+    @endif
     <div class="full-screen-modal" id="full-screen-modal" tabindex="-1" role="dialog" aria-labelledby="full-screen-modal" aria-hidden="true">
         <div class="modal-card" role="document">
             <div class="modal-card-head">

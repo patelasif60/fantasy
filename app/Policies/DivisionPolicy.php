@@ -238,7 +238,7 @@ class DivisionPolicy
 
     public function sealBidAuctionChairman(User $user, Division $division, Team $team)
     {
-        if ($this->isTeamManager($user, $team)) {
+        if ($this->isTeamManager($user, $team) && $this->checkIsDivisionTeam($user, $division, $team)) {
 
             return $this->isAuctionSealBid($user, $division) && $this->isAuctionActive($user, $division);
         }
@@ -248,7 +248,7 @@ class DivisionPolicy
 
     public function sealBidAuctionChairmanOrManager(User $user, Division $division, Team $team)
     {
-        if ($this->isChairmanOrManager($user, $division, $team)) {
+        if ($this->isChairmanOrManagerAndOwnDivision($user, $division, $team)) {
 
             return $this->isAuctionSealBid($user, $division) && $this->isAuctionActive($user, $division);
         }
@@ -312,6 +312,24 @@ class DivisionPolicy
     public function liveOnlineAuctionManager(User $user, Division $division)
     {
         return $user->can('ownTeam', $division) && $user->can('isAuctionLiveOnline', $division) && $user->can('isAuctionActive', $division);
+    }
+
+    /**
+     * Who runs a live online auction: the chairmen, and the manager who was chosen as auctioneer.
+     */
+    public function isAuctioneer(User $user, Division $division)
+    {
+        return $this->ownLeagues($user, $division) || ($division->auctioneer_id && $division->auctioneer_id == $user->consumer->id);
+    }
+
+    public function runLiveOnlineAuction(User $user, Division $division)
+    {
+        return $this->isAuctioneer($user, $division) && $this->isAuctionLiveOnline($user, $division) && $this->isAuctionActive($user, $division);
+    }
+
+    public function followLiveOnlineAuction(User $user, Division $division)
+    {
+        return $this->isAuctioneer($user, $division) || $this->ownTeam($user, $division) > 0;
     }
 
     public function liveOnlineAuctionChairmanOrManager(User $user, Division $division)
@@ -399,6 +417,17 @@ class DivisionPolicy
     {
         return $this->isChairmanOrManager($user, $division, $team) &&
                $this->checkIsDivisionTeam($user, $division, $team);
+    }
+
+    /**
+     * Who enters players and bids in the live offline auction: the chairmen, and the managers if the league allows it.
+     * A chairman who looks at the league as a manager stays a chairman here.
+     */
+    public function enterOfflineBids(User $user, Division $division)
+    {
+        return $division->getOptionValue('allow_managers_to_enter_own_bids') === YesNoEnum::YES
+            || $this->ownLeagues($user, $division)
+            || $this->ownLeaguesNav($user, $division);
     }
 
     public function isChairmanOrManagerOrParentleagueAndOwnDivision(User $user, Division $division, ?Team $team = null)
